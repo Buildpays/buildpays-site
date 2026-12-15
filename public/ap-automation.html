@@ -36,7 +36,7 @@
 
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4DGX8VDBNH"></script>
-<script src="/js/gtag.js"></script>
+<script src="/js/gtag.js?v=2"></script>
 <script src="/js/pixels.js"></script>
 <script type="application/ld+json">
 {
@@ -127,7 +127,7 @@
       <a class="nav-tel" href="tel:+61340616223"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>(03)&nbsp;4061&nbsp;6223</a>
       <span class="nav-act">
         <a class="btn hair" href="https://app.paykicker.com.au/" rel="noopener">Log in</a>
-        <a class="btn go" href="/pricing">Start free</a>
+        <a class="btn go" href="https://app.paykicker.com.au/signup?for=invoices" rel="noopener">Start free</a>
       </span>
     </nav>
   </div>
@@ -143,7 +143,7 @@
         <h1 id="h-hero">Supplier invoices, read and coded into Xero or MYOB.</h1>
         <p class="strap">Email a bill or drop in the PDF. GST and GST-free are split, every line coded, a bill split across two jobs, all automatically. Then a warning for anything that looks like fraud: a duplicate invoice, an ABN that fails, or bank details that differ from the ones in your books.</p>
         <div class="acts">
-          <a class="btn go big" href="https://app.paykicker.com.au/signup" rel="noopener">Start free</a>
+          <a class="btn go big" href="https://app.paykicker.com.au/signup?for=invoices" rel="noopener">Start free</a>
           <a class="btn hair big" href="/pricing#supplier-invoices">See pricing</a>
         </div>
         <p class="fine-dim">Or sign up straight from <a href="https://app.paykicker.com.au/signup?via=xero" rel="noopener">Xero</a> or <a href="https://app.paykicker.com.au/signup?via=myob" rel="noopener">MYOB</a>. Other apps start at $42&nbsp;+&nbsp;GST.</p>
@@ -251,7 +251,7 @@
       <p>Connect Xero or MYOB, send in real bills and watch them land coded. A card only when you keep going.</p>
     </div>
     <div class="acts">
-      <a class="btn go big" href="https://app.paykicker.com.au/signup" rel="noopener">Start free</a>
+      <a class="btn go big" href="https://app.paykicker.com.au/signup?for=invoices" rel="noopener">Start free</a>
       <a class="btn hair big" href="/pricing#supplier-invoices">See pricing</a>
     </div>
   </div>
@@ -278,6 +278,70 @@
       </ul>
       <p class="indep">PayKicker is independent software and is not affiliated with or endorsed by Xero or MYOB.</p>
     </div>
+  </div>
+</section>
+
+<!-- The home page's demo form (index.html #contact), for the Supplier bills ad visitors: Supplier invoices pre-ticked,
+     the crew-only fields (headcount, agreement) left out. js/lead.js fills the attribution fields and sends it. -->
+<section class="talk" id="contact" aria-labelledby="h-talk">
+  <div class="wrap talk-in">
+    <div class="talk-side">
+      <h2 id="h-talk">Rather see it first?</h2>
+      <p>Thirty minutes on a call. Bring a few supplier bills, and we post them into a test file in front of you.</p>
+      <p class="reach">Call <a href="tel:+61340616223">(03)&nbsp;4061&nbsp;6223</a><br>or email <a href="mailto:operations@paykicker.com.au">operations@paykicker.com.au</a></p>
+    </div>
+
+    <form id="demoForm" class="form" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="017008fb-99c0-4e95-802b-15c7392cb2cf">
+      <input type="hidden" name="subject" value="New PayKicker demo request (supplier invoices page)">
+      <input type="hidden" name="from_name" value="PayKicker website">
+      <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off">
+      <!-- Attribution: filled in by JS at submit time so the enquiry email says where the lead came from. -->
+      <input type="hidden" name="lead_source" id="f_lead_source">
+      <input type="hidden" name="utm_source" id="f_utm_source">
+      <input type="hidden" name="utm_medium" id="f_utm_medium">
+      <input type="hidden" name="utm_campaign" id="f_utm_campaign">
+      <input type="hidden" name="utm_term" id="f_utm_term">
+      <input type="hidden" name="utm_content" id="f_utm_content">
+      <input type="hidden" name="gclid" id="f_gclid">
+      <input type="hidden" name="fbclid" id="f_fbclid">
+      <input type="hidden" name="ttclid" id="f_ttclid">
+      <input type="hidden" name="li_fat_id" id="f_li_fat_id">
+      <input type="hidden" name="referrer" id="f_referrer">
+      <input type="hidden" name="landing_page" id="f_landing_page">
+      <input type="hidden" name="first_seen" id="f_first_seen">
+      <!-- Which email recipient this is (?ref= on an outreach link: the send list's number, never a name). -->
+      <input type="hidden" name="ref" id="f_ref">
+      <div class="f-grid">
+        <label>Your name *<input required name="name" autocomplete="name"></label>
+        <label>Company *<input required name="company" autocomplete="organization"></label>
+        <label>Email *<input required type="email" name="email" autocomplete="email"></label>
+        <label>Phone<input type="tel" name="phone" autocomplete="tel"></label>
+        <fieldset class="picks full">
+          <legend>What are you after? <small>Tick any</small></legend>
+          <div class="opts">
+            <label class="pick"><input type="checkbox" name="modules" value="Supplier invoices" data-key="invoices" checked><span>Supplier invoices</span></label>
+            <label class="pick"><input type="checkbox" name="modules" value="Square sales sync" data-key="square"><span>Square sales sync</span></label>
+            <label class="pick"><input type="checkbox" name="modules" value="Bank coding" data-key="bank"><span>Bank coding</span></label>
+            <label class="pick"><input type="checkbox" name="modules" value="The crew system (rostering, dockets, EBA payroll)" data-key="all"><span>The crew system<small>rostering, dockets, EBA payroll</small></span></label>
+            <label class="pick"><input type="checkbox" name="modules" value="Referral partnership" data-key="partner"><span>Referral partnership</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="picks full three">
+          <legend>Your accounting software</legend>
+          <div class="opts">
+            <label class="pick"><input type="radio" name="payroll_software" value="MYOB" data-key="myob"><span>MYOB</span></label>
+            <label class="pick"><input type="radio" name="payroll_software" value="Xero" data-key="xero"><span>Xero</span></label>
+            <label class="pick"><input type="radio" name="payroll_software" value="Other" data-key="other"><span>Other</span></label>
+          </div>
+        </fieldset>
+        <label class="full">What's taking the time?<textarea name="pain" rows="3" placeholder="Bills, the pay run, Square, the bank feed…"></textarea></label>
+      </div>
+      <div class="h-captcha" data-captcha="true"></div>
+      <button type="submit" id="demoBtn" class="btn go big">Book a demo</button>
+      <p id="demoMsg" role="status"></p>
+      <p class="f-fine">We reply within one business day. Your details stay with us: no lists, no spam.</p>
+    </form>
   </div>
 </section>
 
@@ -317,5 +381,7 @@
 <!-- /shell:footer -->
 
 <script src="/js/invoices.js?v=2" defer></script>
+<script src="https://web3forms.com/client/script.js" async defer></script>
+<script src="/js/lead.js?v=4" defer></script>
 </body>
 </html>
