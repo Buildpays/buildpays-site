@@ -14,7 +14,7 @@ Everything between a pair is replaced by the template in scripts/shell/nav.html 
 Per page, the stamp fills in:
   {{demo}}             "#contact" when the page carries the demo form (id="demoForm"), else "/#contact"
   aria-current="page"  on the nav and footer links whose href is this page's own path
-  AD_PAGES             the ad landing pages' header Start free and footer Book a demo (see below)
+  AD_PAGES             the ad landing pages' header Start free (see below)
 
 Files are read and written as BYTES and keep their own line endings (Windows text mode would
 rewrite them). Pages without markers (the legacy set-out pages) are left alone and listed by --check.
@@ -29,14 +29,13 @@ TPL = pathlib.Path(__file__).resolve().parent / "shell"
 BLOCKS = ("nav", "footer")
 
 # The Google Ads landing pages (15 Dec 2026): the header's "Start free" goes straight to the app's sign-up for the ad's
-# product, and the footer's "Book a demo" to the demo form for that product. Every other page keeps the template as is.
+# product. The footer's crew "Book a demo" stays on /construction. Every other page keeps the template as is.
 START = b'<a class="btn go" href="/pricing">Start free</a>'
-DEMO = b'<a href="/construction#contact">Book a demo</a>'
 SIGNUP = "https://app.paykicker.com.au/signup?for="
 AD_PAGES = {
-    "/ap-automation": (SIGNUP + "invoices", "#contact"),
-    "/compare/lightyear-alternative": (SIGNUP + "invoices", "/ap-automation#contact"),
-    "/compare/amaka-alternative": (SIGNUP + "square&amp;offer=switch", "/square-sync#contact"),
+    "/ap-automation": SIGNUP + "invoices",
+    "/compare/lightyear-alternative": SIGNUP + "invoices",
+    "/compare/amaka-alternative": SIGNUP + "square&amp;offer=switch",
 }
 
 
@@ -53,13 +52,10 @@ def render(name: str, page: bytes, path: str, eol: bytes) -> bytes:
     t = (TPL / f"{name}.html").read_bytes().replace(b"\r\n", b"\n").rstrip(b"\n")
     demo = b"#contact" if b'id="demoForm"' in page else b"/#contact"
     t = t.replace(b"{{demo}}", demo)
-    if path in AD_PAGES:
-        start, demo_href = AD_PAGES[path]
-        swap = {"nav": (START, f'<a class="btn go" href="{start}" rel="noopener">Start free</a>'.encode()),
-                "footer": (DEMO, f'<a href="{demo_href}">Book a demo</a>'.encode())}[name]
-        if swap[0] not in t:
-            raise SystemExit(f"shell/{name}.html no longer carries {swap[0].decode()}: update AD_PAGES in shell.py")
-        t = t.replace(swap[0], swap[1])
+    if path in AD_PAGES and name == "nav":
+        if START not in t:
+            raise SystemExit(f"shell/nav.html no longer carries {START.decode()}: update AD_PAGES in shell.py")
+        t = t.replace(START, f'<a class="btn go" href="{AD_PAGES[path]}" rel="noopener">Start free</a>'.encode())
     href = f'href="{path}"'.encode()
     t = t.replace(href + b">", href + b' aria-current="page">')
     return t.replace(b"\n", eol)
