@@ -16,6 +16,7 @@
      competes with /guides/square-to-myob or /integrations; the header is the logo and the phone only, on purpose.
      The page has no shell markers: scripts/shell.py leaves it alone (its --check lists it as "legacy", which is expected).
      Every Start free is a plain link to app.paykicker.com.au/signup, so js/gtag.js counts the click as "Start free click".
+     The demo form at the foot (#contact, 15 Dec 2026) is the home page's; /compare/amaka-alternative's Book a demo lands on it.
      Facts checked against the app repo (origin/main, 23 Nov 2026): _shared/squareTiers.js (bands), _shared/switchOffer.js
      (the switch offer), _shared/square/post.js + postingStart.js + failMail.js (what posts, when, retries), screens/Signup.jsx
      ("No card to start"). -->
@@ -37,7 +38,7 @@
 <link rel="stylesheet" href="/css/board.css?v=1307c09c">
 <script src="/js/board.js?v=17"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4DGX8VDBNH"></script>
-<script src="/js/gtag.js"></script>
+<script src="/js/gtag.js?v=2"></script>
 <script src="/js/pixels.js"></script>
 <style>
 /* Page-only: the ad landing page's slim header and footer, the call line, the lists. Tokens from board.css. */
@@ -195,6 +196,70 @@
   </div>
 </section>
 
+<!-- The home page's demo form (index.html #contact), for the Square sync ad visitors: Square sales sync pre-ticked,
+     the crew-only fields (headcount, agreement) left out. js/lead.js fills the attribution fields and sends it. -->
+<section class="talk" id="contact" aria-labelledby="h-talk">
+  <div class="wrap talk-in">
+    <div class="talk-side">
+      <h2 id="h-talk">Rather see it first?</h2>
+      <p>Thirty minutes on a call. Bring your Square account, and we post your sales into a test file in front of you.</p>
+      <p class="reach">Call <a href="tel:+61340616223">(03)&nbsp;4061&nbsp;6223</a><br>or email <a href="mailto:operations@paykicker.com.au">operations@paykicker.com.au</a></p>
+    </div>
+
+    <form id="demoForm" class="form" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="017008fb-99c0-4e95-802b-15c7392cb2cf">
+      <input type="hidden" name="subject" value="New PayKicker demo request (Square sync page)">
+      <input type="hidden" name="from_name" value="PayKicker website">
+      <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off">
+      <!-- Attribution: filled in by JS at submit time so the enquiry email says where the lead came from. -->
+      <input type="hidden" name="lead_source" id="f_lead_source">
+      <input type="hidden" name="utm_source" id="f_utm_source">
+      <input type="hidden" name="utm_medium" id="f_utm_medium">
+      <input type="hidden" name="utm_campaign" id="f_utm_campaign">
+      <input type="hidden" name="utm_term" id="f_utm_term">
+      <input type="hidden" name="utm_content" id="f_utm_content">
+      <input type="hidden" name="gclid" id="f_gclid">
+      <input type="hidden" name="fbclid" id="f_fbclid">
+      <input type="hidden" name="ttclid" id="f_ttclid">
+      <input type="hidden" name="li_fat_id" id="f_li_fat_id">
+      <input type="hidden" name="referrer" id="f_referrer">
+      <input type="hidden" name="landing_page" id="f_landing_page">
+      <input type="hidden" name="first_seen" id="f_first_seen">
+      <!-- Which email recipient this is (?ref= on an outreach link: the send list's number, never a name). -->
+      <input type="hidden" name="ref" id="f_ref">
+      <div class="f-grid">
+        <label>Your name *<input required name="name" autocomplete="name"></label>
+        <label>Company *<input required name="company" autocomplete="organization"></label>
+        <label>Email *<input required type="email" name="email" autocomplete="email"></label>
+        <label>Phone<input type="tel" name="phone" autocomplete="tel"></label>
+        <fieldset class="picks full">
+          <legend>What are you after? <small>Tick any</small></legend>
+          <div class="opts">
+            <label class="pick"><input type="checkbox" name="modules" value="Supplier invoices" data-key="invoices"><span>Supplier invoices</span></label>
+            <label class="pick"><input type="checkbox" name="modules" value="Square sales sync" data-key="square" checked><span>Square sales sync</span></label>
+            <label class="pick"><input type="checkbox" name="modules" value="Bank coding" data-key="bank"><span>Bank coding</span></label>
+            <label class="pick"><input type="checkbox" name="modules" value="The crew system (rostering, dockets, EBA payroll)" data-key="all"><span>The crew system<small>rostering, dockets, EBA payroll</small></span></label>
+            <label class="pick"><input type="checkbox" name="modules" value="Referral partnership" data-key="partner"><span>Referral partnership</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="picks full three">
+          <legend>Your accounting software</legend>
+          <div class="opts">
+            <label class="pick"><input type="radio" name="payroll_software" value="MYOB" data-key="myob"><span>MYOB</span></label>
+            <label class="pick"><input type="radio" name="payroll_software" value="Xero" data-key="xero"><span>Xero</span></label>
+            <label class="pick"><input type="radio" name="payroll_software" value="Other" data-key="other"><span>Other</span></label>
+          </div>
+        </fieldset>
+        <label class="full">What's taking the time?<textarea name="pain" rows="3" placeholder="Bills, the pay run, Square, the bank feed…"></textarea></label>
+      </div>
+      <div class="h-captcha" data-captcha="true"></div>
+      <button type="submit" id="demoBtn" class="btn go big">Book a demo</button>
+      <p id="demoMsg" role="status"></p>
+      <p class="f-fine">We reply within one business day. Your details stay with us: no lists, no spam.</p>
+    </form>
+  </div>
+</section>
+
 </main>
 
 <footer class="foot lp-foot">
@@ -208,5 +273,7 @@
     </div>
   </div>
 </footer>
+<script src="https://web3forms.com/client/script.js" async defer></script>
+<script src="/js/lead.js?v=4" defer></script>
 </body>
 </html>

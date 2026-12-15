@@ -56,3 +56,52 @@ window.PK_SIGNUP_LABEL = "6qQOCPWXrqodEL-b2odF";   // "Start free click" (Google
     }
   }, true);
 })();
+
+/* ---------------------------------------------------------------------------
+   The ad click's tags ride onto every sign-up link (15 Dec 2026: 33 ad clicks, 0 leads, and no way to tell an ad
+   sign-up from any other). The tags come from this page's address when it carries any (utm_*, gclid, or another
+   ad click id), else from the session's attribution that js/lead.js keeps in sessionStorage "bp_attribution", so a
+   visitor who clicks around first still takes them along. A link that already names a utm_source keeps its own
+   (square-sync's hard-coded ones). Changes hrefs only; the click handler above reads a.href as before. Never throws.
+--------------------------------------------------------------------------- */
+(function () {
+  "use strict";
+  var KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid"];
+  var CLICK_IDS = ["utm_source", "gclid", "fbclid", "ttclid", "li_fat_id"];   // lead.js's "tagged": this address wins over the stored one
+  function pick(get) {
+    var out = null;
+    for (var i = 0; i < KEYS.length; i++) {
+      var v = get(KEYS[i]);
+      if (v) { out = out || {}; out[KEYS[i]] = String(v).slice(0, 200); }
+    }
+    return out;
+  }
+  function tags() {
+    try {
+      var q = new URLSearchParams(location.search);
+      for (var i = 0; i < CLICK_IDS.length; i++) if (q.get(CLICK_IDS[i])) return pick(function (k) { return q.get(k); });
+    } catch (e) {}
+    try {
+      var s = JSON.parse(sessionStorage.getItem("bp_attribution") || "null");
+      if (s && typeof s === "object") return pick(function (k) { return s[k]; });
+    } catch (e) {}
+    return null;
+  }
+  function decorate() {
+    try {
+      var t = tags();
+      if (!t) return;
+      var links = document.querySelectorAll('a[href^="https://app.paykicker.com.au/signup"]');
+      for (var i = 0; i < links.length; i++) {
+        try {
+          var u = new URL(links[i].href);
+          if (!/^\/signup(\/|$)/.test(u.pathname) || u.searchParams.get("utm_source")) continue;
+          for (var k in t) if (!u.searchParams.has(k)) u.searchParams.set(k, t[k]);
+          links[i].href = u.toString();
+        } catch (e) {}
+      }
+    } catch (e) {}
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", decorate);
+  else decorate();
+})();
