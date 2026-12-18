@@ -103,7 +103,11 @@ mark.hi,.hi{background:var(--hi);color:inherit}
 .pick input,.form input[type=checkbox],.form input[type=radio]{accent-color:var(--ink)}
 
 /* Read mode (guides, compare, legal): a calm column in the text face */
-.paper,.text{font-size:1.0625rem;line-height:1.65}
+.paper{line-height:1.7}   /* board's size kept (TR, 26 Oct 2026: passage body smaller) */
+.paper :is(h2,h3){text-wrap:balance}
+.paper h2{font-stretch:108%}
+.text .src{padding-top:.875rem;border-top:1px solid var(--border)}
+.paper :is(td,th){font-variant-numeric:tabular-nums}
 .toc{border-color:var(--border)}
 .tbl th{font-family:var(--f);font-weight:600;color:var(--ink-2)}
 
