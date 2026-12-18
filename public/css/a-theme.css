@@ -1,0 +1,112 @@
+/* PayKicker direction A, site-wide (Dec 2026). Loads after css/board.css on every page that still uses the board
+   components: it re-points board's tokens at the bright ground, swaps the type to Archivo (display) and Public Sans
+   (text), both SIL OFL and self-hosted in /fonts, and quiets the parts the A direction drops (window dots, the dark
+   band, square buttons). Board stays the component library; this file is the look. The logo orange is kept for the
+   one primary action per view (a step deeper, #c8461a, so white lettering on it passes 4.5:1). */
+
+@font-face{font-family:"Archivo";src:url("/fonts/archivo-var-latin.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Public Sans";src:url("/fonts/public-sans-var-latin.woff2") format("woff2");font-weight:100 900;font-display:swap}
+
+:root{
+  color-scheme:light;
+  --bg:#fafaf8;
+  --card:#ffffff;
+  --surface:#f1f1ed;
+  --field:#fafaf8;
+  --ink:#121a22;
+  --ink-2:#4a545e;
+  --ink-3:#646d77;
+  --border:#e2e2dd;
+  --border-2:#cfd1d0;
+  --border-h:#8d9399;
+  --orange:#c8461a;
+  --orange-h:#ab3912;
+  --on-orange:#ffffff;
+  --on-ink:#ffffff;
+  --ink-h:#2a3440;
+  /* The band: once the one dark strip of the page, now a calm steel field. */
+  --navy:#e9eef2;
+  --on-navy:#121a22;
+  --on-navy-2:#4a545e;
+  --navy-line:rgba(18,26,34,.12);
+  --green:#245a2f; --green-bg:#e3efe4;
+  --amber:#7a5200; --amber-bg:#f6ecd6;
+  --grey:#4a545e;  --grey-bg:#eceeef;
+  --red:#8a2a12;   --red-bg:#f7e4df;
+  --hi:rgba(200,70,26,.12);
+  --ul:rgba(18,26,34,.3);
+  --ring:rgba(18,26,34,.12);
+  --ph:#6e7780;
+  --dot:transparent;
+  --nav-bg:rgba(250,250,248,.94);
+  --nav-bg-s:rgba(250,250,248,.84);
+  --lb-bg:rgba(250,250,248,.97);
+  --panel-shadow:0 24px 44px -30px rgba(18,26,34,.32);
+  --shadow:0 1px 0 rgba(18,26,34,.04);
+  --shadow-hi:0 1px 0 rgba(18,26,34,.04);
+  --r:1rem;
+  --r-sm:.625rem;
+  --f:"Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --fd:"Archivo","Arial Narrow",sans-serif;
+  --pk-navy:#12293f;
+}
+
+html{scrollbar-color:#b8bcbf transparent}
+body{caret-color:var(--orange);font-kerning:normal}
+::selection{background:var(--pk-navy);color:#fff}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* type: one display face for headings, one workhorse for the rest */
+h1,h2,h3,.h3{font-family:var(--fd);font-stretch:112%;font-weight:680;letter-spacing:-.034em;line-height:1.03}
+h3,.h3{font-stretch:106%;font-weight:640;letter-spacing:-.022em;line-height:1.15}
+h4{font-family:var(--f);font-weight:600;letter-spacing:-.005em}
+p a:not(.btn):not(.tl),li a:not(.btn):not(.tl),td a:not(.btn),dd a:not(.btn){text-decoration-color:var(--ul)}
+:is(.tbl,.rows,.ps-facts,.tiers) :is(td,dd,b){font-variant-numeric:tabular-nums}
+
+/* controls: pill buttons, ink for second choices, orange only for the primary */
+.btn{border-radius:999px;padding:0 1.375rem;transition:background-color .2s,border-color .2s,color .2s,transform .2s cubic-bezier(.16,1,.3,1)}
+.btn.go{box-shadow:0 6px 16px -8px rgba(200,70,26,.55)}
+.btn.hair{background:var(--card);border-color:var(--border-2)}
+.btn.hair:hover{border-color:var(--ink)}
+.eyebrow{background:transparent;border-color:var(--border-2)}
+
+/* nav: the light logo (scripts/shell/nav.html); its Start free is ink, so the page's own action keeps the orange */
+.nav{background:var(--nav-bg)}
+.nav .brand img{width:9.75rem}
+.links>a{color:var(--ink-2);font-weight:500}
+.links>a:hover,.links>a[aria-current="page"]{color:var(--ink)}
+.nav-act .btn.go{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:none}
+.nav-act .btn.go:hover{background:var(--ink-h);border-color:var(--ink-h)}
+.nav.quiet .nav-act .btn.go{background:var(--card);color:var(--ink);border-color:var(--border-2)}
+.menu-btn,.js .nav-call{border-radius:999px}
+@media (max-width:640px){.nav .brand img{width:9.25rem}}
+
+/* windows onto the app: no fake window chrome; the captures sit on a calm field */
+.shot-bar i,.win-dots{display:none}
+.win,.shot .win{box-shadow:0 30px 60px -32px rgba(18,26,34,.3),0 2px 6px -2px rgba(18,26,34,.08)}
+
+/* the band and the closing band: a steel field, not a dark strip */
+.band,.dark,.why,.band-cta{background:var(--navy)}
+:is(.dark,.why,.band-cta) :is(p,li,td,dd) a:not(.btn):not(.tl){text-decoration-color:rgba(18,26,34,.4)}
+:is(.dark,.why,.band-cta) .btn.hair{background:var(--card);color:var(--ink);border-color:var(--border-2)}
+
+/* the money wash under a price fact */
+mark.hi,.hi{background:var(--hi);color:inherit}
+
+/* footer: a quieter ground, the light logo (scripts/shell/footer.html) */
+.foot{background:#f0f0ec;border-top:0}
+.legal-id img{filter:none}
+
+/* forms */
+.form input:not([type=checkbox]):not([type=radio]),.form select,.form textarea{background:var(--field)}
+.form input:focus,.form select:focus,.form textarea:focus{background:#fff}
+.pick input,.form input[type=checkbox],.form input[type=radio]{accent-color:var(--ink)}
+
+/* Read mode (guides, compare, legal): a calm column in the text face */
+.paper,.text{font-size:1.0625rem;line-height:1.65}
+.toc{border-color:var(--border)}
+.tbl th{font-family:var(--f);font-weight:600;color:var(--ink-2)}
+
+/* the wide display cut runs larger than Geist did: one step down so long product headlines stay on three lines */
+h1{font-size:clamp(2.375rem,4.1*var(--vw),4rem)}
+h2{font-size:clamp(1.875rem,2.9*var(--vw),2.75rem)}
