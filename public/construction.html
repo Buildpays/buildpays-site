@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/paykicker-icon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/paykicker-icon-180.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#0b0f14">
+<meta name="theme-color" content="#fafaf8">
 <link rel="canonical" href="https://paykicker.com.au/construction">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
@@ -28,10 +28,12 @@
 <meta name="twitter:description" content="Roster the crew, sign the docket before knock-off, and send the pay run and the invoice to Xero or MYOB in one click.">
 <meta name="twitter:image" content="https://paykicker.com.au/paykicker-og.png">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+<link rel="preload" href="/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/public-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/board.css?v=1307c09c">
+<link rel="stylesheet" href="/css/a-theme.css?v=3">
+<link rel="stylesheet" href="/css/a-parts.css?v=3">
+<script src="/js/a-theatre.js?v=1" defer></script>
 <script src="/js/board.js?v=17"></script>
 
 <!-- Google Analytics 4 -->
@@ -96,6 +98,7 @@
 <!-- shell:nav -->
 <svg class="sprite" aria-hidden="true" focusable="false">
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"/></symbol>
@@ -111,7 +114,7 @@
 
 <header class="nav" id="top">
   <div class="wrap nav-in">
-    <a class="brand" href="/" aria-label="PayKicker home"><img src="/paykicker-logo-reversed.svg" alt="PayKicker" width="200" height="30"></a>
+    <a class="brand" href="/" aria-label="PayKicker home"><img src="/paykicker-logo.svg" alt="PayKicker" width="200" height="30"></a>
     <a class="nav-call" href="tel:+61340616223" aria-label="Call (03) 4061 6223"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navlinks"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg><span>Menu</span></button>
     <nav class="links" id="navlinks" aria-label="Main">
@@ -136,12 +139,12 @@
   <div class="wrap">
     <div class="hero-split">
       <div class="hero-copy">
-        <h1 id="h-hero">Run the site.<br>Sign the docket.<br>Nail the pay run.</h1>
+        <h1 id="h-hero">A day on the tools becomes the right pay line on your EBA.</h1>
         <p class="strap">Roster the crew, sign dayworks dockets on site, and send EBA-correct payroll to Xero or MYOB in one click.</p>
         <p class="mods-line"><b>Each module can be taken separately:</b> dockets alone, rostering alone, dockets + rostering, or rostering + payroll. Onboarding and tickets come with every plan.</p>
         <div class="acts">
           <a class="btn go big" href="#contact">Book a demo</a>
-          <a class="btn hair big" href="/pricing#crew-system">See pricing</a>
+          <a class="tl" href="/pricing#crew-system">See pricing<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
         <p class="fine-dim">No self-serve trial for payroll: if it fits, the pilot period is on us. Or call <a href="tel:+61340616223"><b>(03)&nbsp;4061&nbsp;6223</b></a>.</p>
         <div class="price-strip">
@@ -155,23 +158,41 @@
       </div>
 
       <div class="hero-shot">
-        <!-- One worker's day as the pay lines sent to Xero or MYOB (example data). -->
-        <div class="tcard">
-          <p class="tcard-top"><b>Xero / MYOB pay run</b><span>D003 · Mon 12 Oct</span></p>
-          <table class="tbl" aria-label="Example pay lines sent to Xero or MYOB, generated from one timesheet" aria-describedby="pay-note">
-            <thead><tr><th scope="col">Pay category</th><th scope="col">From the timesheet</th><th scope="col" class="n">Units</th><th scope="col">Status</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Base hourly</th><td class="c-why">8&nbsp;hrs, 0.80&nbsp;to&nbsp;the&nbsp;RDO&nbsp;bank</td><td class="n u">7.20</td><td class="s"><span class="pill st-coded">Coded</span></td></tr>
-              <tr><th scope="row">Overtime 2.0x</th><td class="c-why"><span class="tag">EBA rule</span>&gt;8 hrs</td><td class="n u">2.00</td><td class="s"><span class="pill st-coded">Coded</span></td></tr>
-              <tr><th scope="row">Site allowance Tower</th><td class="c-why"><span class="tag">EBA rule</span>10.70 per&nbsp;hr, 7.20&nbsp;+&nbsp;2</td><td class="n u">9.20</td><td class="s"><span class="pill st-coded">Coded</span></td></tr>
-              <tr><th scope="row">Fares &amp; travel</th><td class="c-why">Daily</td><td class="n u">1.00</td><td class="s"><span class="pill st-coded">Coded</span></td></tr>
-              <tr><th scope="row">Meal allowance O/T</th><td class="c-why">Auto, OT ≥1.5h</td><td class="n u">1.00</td><td class="s"><span class="pill st-coded">Coded</span></td></tr>
-              <tr><th scope="row">Job costing</th><td class="c-why">Labour onto the job</td><td class="n u">T1</td><td class="s"><span class="pill st-coded">Coded</span></td></tr>
-            </tbody>
-          </table>
-          <p class="tcard-note" id="pay-note"><b>One tap from the worker. Every rule from the agreement. Zero spreadsheets.</b> One worker, one day. Lines marked EBA rule are applied from the agreement.</p>
+        <!-- The office's home screen, the whole capture, from the app harness (synthetic data). Provenance: /screens/office-day.json -->
+        <figure class="a-stage door-crews">
+          <img src="/screens/office-day.webp" width="1271" height="1080" fetchpriority="high" decoding="async" alt="PayKicker's home screen for the office, example data: Monday 12 October, 8 things need you, 37 crew, 13 sites, 36 timesheets to approve and 237 to export; Needs you (a casual conversion, pay items to name, timesheets to approve, dockets awaiting signature, leave requests, workers onboarding, tickets to verify and tickets expiring); today on site by crew; hours this week, upcoming leave, the week's roster and dockets this week.">
+          <figcaption><span>Office · the day</span><span class="ex">Example data</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="door door-crews a-door" aria-labelledby="h-day">
+  <div class="wrap door-head">
+    <h2 id="h-day">One tap from the worker, every rule from the agreement.</h2>
+    <p>Built by someone who runs CFMEU EBA crews in Melbourne. The day comes in from the phone and leaves as pay lines with the agreement already applied.</p>
+  </div>
+  <div class="theatre theatre-phone" data-theatre>
+    <div class="t-pin">
+      <div class="wrap t-grid">
+        <figure class="t-shot t-phone">
+          <img src="/screens/timesheet-phone.webp" width="390" height="912" loading="lazy" decoding="async" alt="A worker's phone, example data: Enter today's hours, site Tower, start 06:00 AM, finish 04:30 PM, 10.00 hours with a 30 minute lunch deducted, did you work in the rain today, special allowances, and Submit day.">
+          <figcaption><span>A worker's phone</span><span class="ex">Example data</span></figcaption>
+        </figure>
+        <div class="mech" aria-label="One worker's day as the pay lines sent to Xero or MYOB, example data" aria-describedby="pay-note">
+          <p class="m-from">From the phone, Mon 12 Oct</p>
+          <p class="raw raw-solo"><span class="r-a">Tower · 06:00 AM to 04:30 PM</span><b>10.00 hrs</b></p>
+          <ol class="m-rows m-rows-pay">
+            <li style="--i:0"><p class="coded"><span class="c-l">Base hourly</span><span class="c-w">8&nbsp;hrs, 0.80&nbsp;to&nbsp;the&nbsp;RDO&nbsp;bank</span><span class="c-u">7.20</span></p></li>
+            <li style="--i:1"><p class="coded"><span class="c-l">Overtime 2.0x</span><span class="c-w"><i class="c-rule">EBA rule</i>&gt;8 hrs</span><span class="c-u">2.00</span></p></li>
+            <li style="--i:2"><p class="coded"><span class="c-l">Site allowance Tower</span><span class="c-w"><i class="c-rule">EBA rule</i>10.70 per&nbsp;hr, 7.20&nbsp;+&nbsp;2</span><span class="c-u">9.20</span></p></li>
+            <li style="--i:3"><p class="coded"><span class="c-l">Fares &amp; travel</span><span class="c-w">Daily</span><span class="c-u">1.00</span></p></li>
+            <li style="--i:4"><p class="coded"><span class="c-l">Meal allowance O/T</span><span class="c-w">Auto, OT ≥1.5h</span><span class="c-u">1.00</span></p></li>
+            <li style="--i:5"><p class="coded"><span class="c-l">Job costing</span><span class="c-w">Labour onto the job</span><span class="c-u">T1</span></p></li>
+          </ol>
+          <p class="m-to" id="pay-note">Xero / MYOB pay run · D003 · Mon 12 Oct. One worker, one day. Lines marked EBA rule are applied from the agreement.</p>
         </div>
-        <p class="hero-ex">Example data</p>
       </div>
     </div>
   </div>
@@ -282,7 +303,7 @@
 <section class="gate" id="pricing" aria-labelledby="h-price">
   <div class="wrap">
     <div class="gate-head">
-      <h2 id="h-price">Pay for people you pay.<br>Nothing else.</h2>
+      <h2 id="h-price">You pay for the people you pay, and nothing else.</h2>
     </div>
     <div class="panel price-panel">
       <div>
@@ -411,7 +432,7 @@
     <!-- Entity identity. The ABN also appears in the Organization schema on the homepage
          as a PropertyValue identifier: keep the two in step. -->
     <div class="legal">
-      <p class="legal-id"><img src="/paykicker-logo-reversed.svg" alt="PayKicker" width="106" height="16"><b>PAYKICKER PTY LTD · ABN 91 700 949 944</b></p>
+      <p class="legal-id"><img src="/paykicker-logo.svg" alt="PayKicker" width="108" height="16"><b>PAYKICKER PTY LTD · ABN 91 700 949 944</b></p>
       <p>Software, not legal, tax, accounting or industrial relations advice. Check EBA pay rules against your FWC-approved agreement. Xero, MYOB, Square and Shopify are trademarks of their owners; no affiliation implied.</p>
     </div>
   </div>

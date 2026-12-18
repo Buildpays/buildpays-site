@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/paykicker-icon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/paykicker-icon-180.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#0b0f14">
+<meta name="theme-color" content="#fafaf8">
 <link rel="canonical" href="https://paykicker.com.au/integrations">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
@@ -28,10 +28,12 @@
 <meta name="twitter:description" content="Square sales, supplier invoices, Shopify and bank lines, posted into Xero or MYOB, coded.">
 <meta name="twitter:image" content="https://paykicker.com.au/paykicker-og.png">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+<link rel="preload" href="/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/public-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/board.css?v=1307c09c">
+<link rel="stylesheet" href="/css/a-theme.css?v=3">
+<link rel="stylesheet" href="/css/a-parts.css?v=3">
+<script src="/js/a-theatre.js?v=1" defer></script>
 <script src="/js/board.js?v=17"></script>
 
 <!-- Google Analytics 4 -->
@@ -74,6 +76,7 @@
 <!-- shell:nav -->
 <svg class="sprite" aria-hidden="true" focusable="false">
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"/></symbol>
@@ -89,7 +92,7 @@
 
 <header class="nav" id="top">
   <div class="wrap nav-in">
-    <a class="brand" href="/" aria-label="PayKicker home"><img src="/paykicker-logo-reversed.svg" alt="PayKicker" width="200" height="30"></a>
+    <a class="brand" href="/" aria-label="PayKicker home"><img src="/paykicker-logo.svg" alt="PayKicker" width="200" height="30"></a>
     <a class="nav-call" href="tel:+61340616223" aria-label="Call (03) 4061 6223"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navlinks"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg><span>Menu</span></button>
     <nav class="links" id="navlinks" aria-label="Main">
@@ -114,11 +117,11 @@
   <div class="wrap">
     <div class="hero-split">
       <div class="hero-copy">
-        <h1 id="h-hero">One connection.<br>Coded into Xero or MYOB.</h1>
+        <h1 id="h-hero">Every connection writes into Xero or MYOB, coded.</h1>
         <p class="strap">Each connection reads what your business already produces and writes it into Xero or MYOB, coded.</p>
         <div class="acts">
           <a class="btn go big" href="https://app.paykicker.com.au/signup?for=square" rel="noopener">Start free</a>
-          <a class="btn hair big" href="/pricing#square">See pricing</a>
+          <a class="tl" href="/pricing#square">See pricing<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
         <p class="fine-dim">Xero or MYOB stays your books. PayKicker never moves money.</p>
         <p class="fine-dim">In New Zealand: supplier invoices into Xero NZ and MYOB Business NZ are live; Shopify is opening soon; Square is not available there. <a href="/nz/">See /nz/</a>.</p>
@@ -178,6 +181,38 @@
         <p class="note-dim">Switching from Amaka? <a href="/compare/amaka-alternative">How to switch in a week, with nothing posted twice</a></p>
       </div>
     </div>
+  </div>
+  <div class="a-door door-square a-inline">
+  <div class="theatre" data-theatre>
+      <div class="t-pin">
+        <div class="wrap t-grid">
+          <figure class="t-shot">
+            <img src="/screens/sales-days.webp" width="1144" height="972" loading="lazy" decoding="async" alt="The same Day Summaries screen, example data: each October day's orders, sales, refunds, GST, card and cash, with its MYOB invoice number once posted.">
+            <figcaption><span>Sales · Day summaries, October</span><span class="ex">Example data</span></figcaption>
+          </figure>
+          <div class="mech" aria-label="How a Square day becomes a sales invoice, example data">
+            <p class="m-from">From Square, High Street Shop</p>
+            <ol class="m-rows">
+              <li style="--i:0">
+                <p class="raw"><span class="r-a">Thu 8 Oct</span><span class="r-b">43 orders</span><b>$1,873.00</b></p>
+                <p class="coded"><span class="c-k">MYOB #1201</span><span>GST $136.22</span><span>Card $1,558.36</span><span>Cash $337.14</span><span class="c-ok">Posted</span></p>
+              </li>
+              <li style="--i:1">
+                <p class="raw"><span class="r-a">Wed 7 Oct</span><span class="r-b">46 orders, one refund</span><b>$1,946.00</b></p>
+                <p class="coded"><span class="c-k">MYOB #1202</span><span>Refunds −$25.00</span><span>GST $141.53</span><span>Card $1,619.22</span><span class="c-ok">Posted</span></p>
+              </li>
+              <li style="--i:2">
+                <p class="raw"><span class="r-a">Tue 6 Oct</span><span class="r-b">49 orders</span><b>$2,019.00</b></p>
+                <p class="coded"><span class="c-k">Not posted</span><span>Tenders and orders don't add up</span><span class="c-hold">Needs you</span></p>
+              </li>
+            </ol>
+            <p class="m-to">Each payout is settled too, with Square's fees on their own account.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
     <div class="conn-body wide">
       <div>
         <h3>What it posts</h3>
@@ -202,12 +237,6 @@
           <p class="note-dim">Set it up for me uses the names Square's own connectors use (Square Balance, Square Fees and so on) and never makes an account whose name already exists.</p>
         </details>
       </div>
-      <figure class="exhibit conn-shot fit" style="--ar:1144/972">
-        <!-- The real Sales > Day Summaries screen, the whole capture, from the app harness (synthetic data).
-             Provenance: /screens/sales-days.json -->
-        <div class="win"><img src="/screens/sales-days.webp" width="1144" height="972" alt="PayKicker Sales screen, Day Summaries, example data: Square and MYOB connected for one shop, October's orders, net sales, GST and takings, one day needing attention, and each day with its sales, refunds, GST, card and cash, most posted to MYOB with their invoice numbers." loading="lazy" decoding="async"></div>
-        <figcaption><span class="ex-row">8 Oct · Square, 43 orders, High Street · 1,873.00 · MYOB #1201</span><span class="pill st-coded">Posted</span><span class="ex-label">Example data</span></figcaption>
-      </figure>
     </div>
 
     <div class="vs-wrap" id="vs-square">
@@ -321,7 +350,7 @@
     <p class="conn-name"><span>Supplier invoices</span><svg class="ic arrow" aria-hidden="true"><use href="#i-arrow"/></svg><span>MYOB / Xero</span>
       <span class="pill st-live">Live</span></p>
     <div class="gate-head">
-      <h2 id="h-inv">Forward the bill.<br>It lands coded.</h2>
+      <h2 id="h-inv">Forward the bill and it lands coded.</h2>
       <div class="gate-copy">
         <p class="lede">Email a bill or drop in the PDF. GST and GST-free are split, every line coded, a bill split across two jobs, all automatically. Then a warning for anything that looks like fraud: a duplicate invoice, an ABN that fails, or bank details that differ from the ones in your books.</p>
         <div class="price-strip">
@@ -464,7 +493,7 @@
     <!-- Entity identity. The ABN also appears in the Organization schema on the homepage
          as a PropertyValue identifier: keep the two in step. -->
     <div class="legal">
-      <p class="legal-id"><img src="/paykicker-logo-reversed.svg" alt="PayKicker" width="106" height="16"><b>PAYKICKER PTY LTD · ABN 91 700 949 944</b></p>
+      <p class="legal-id"><img src="/paykicker-logo.svg" alt="PayKicker" width="108" height="16"><b>PAYKICKER PTY LTD · ABN 91 700 949 944</b></p>
       <p>Software, not legal, tax, accounting or industrial relations advice. Check EBA pay rules against your FWC-approved agreement. Xero, MYOB, Square and Shopify are trademarks of their owners; no affiliation implied.</p>
     </div>
   </div>

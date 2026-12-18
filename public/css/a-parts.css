@@ -1,0 +1,130 @@
+/* PayKicker direction A: the shared product-theatre parts (Dec 2026), used by the homepage and the product pages.
+   A door's section head, the theatre (a pinned capture whose raw lines resolve into coded lines as the track
+   scrolls; js/a-theatre.js writes --p, CSS does the rest, default --p:1 = the finished state), the tinted capture
+   fields, the second "moment" and the price ledger. Loads after board.css (product pages) or before home-a.css. */
+:root{
+  --paper:#ffffff; --ink-3:#646d77; --rule:#e2e2dd; --rule-2:#cfd1d0; --pk-navy:#12293f;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --display:"Archivo","Arial Narrow",sans-serif; --text:"Public Sans",system-ui,sans-serif;
+  --t-square:#e8efe7; --a-square:#2d5a36;
+  --t-bills:#f1ece2;  --a-bills:#6a5322;
+  --t-crews:#e5ebf1;  --a-crews:#12293f;
+}
+.stage-shot img,.t-shot img,.moment-shot img{width:100%;border-radius:12px;background:#fff;box-shadow:0 30px 60px -28px rgba(18,26,34,.32),0 2px 6px -2px rgba(18,26,34,.1)}
+.stage-shot figcaption,.t-shot figcaption,.moment-shot figcaption{display:flex;justify-content:space-between;gap:16px;margin-top:14px;font-size:.8125rem;font-weight:500;color:var(--acc,var(--ink-2))}
+.ex{color:#58616a;font-weight:400}
+
+/* ---------------------------------------------------------------- a door's section */
+.door{--tint:var(--t-square);--acc:var(--a-square);padding-top:clamp(96px,13vw,176px);scroll-margin-top:var(--nav-h)}
+.door-bills{--tint:var(--t-bills);--acc:var(--a-bills)}
+.door-crews{--tint:var(--t-crews);--acc:var(--a-crews)}
+.door[hidden]{display:none}
+.door-head h2{font-size:clamp(2.25rem,3.8vw + .8rem,4.75rem);max-width:17ch}
+.door-head p{margin-top:28px;max-width:58ch;font-size:clamp(1.0625rem,.4vw + .95rem,1.25rem);color:var(--ink-2)}
+
+/* The theatre: a tall track with a pinned stage. js/home-a.js writes --p (0 to 1) as the track scrolls; every
+   state is a function of --p, and the default is 1, so without script (or with reduced motion) the finished
+   state shows: the whole screen beside its coded lines. */
+.theatre{--p:1;position:relative;height:250vh;margin-top:clamp(40px,6vw,72px)}
+.t-pin{position:sticky;top:var(--nav-h);height:calc(100svh - var(--nav-h));display:flex;align-items:center;overflow:clip}
+.t-grid{--a:clamp(0,(var(--p) - .04) * 4,1);display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:clamp(32px,4vw,64px);align-items:center}
+.t-shot{--ar:1.177;margin:0;justify-self:center;width:min(100%,calc((100svh - var(--nav-h) - 150px) * var(--ar)));padding:clamp(16px,2vw,30px) clamp(16px,2vw,30px) 12px;background:var(--tint);border-radius:26px;transform:translateX(calc((1 - var(--a)) * 37%)) scale(calc(1.035 - var(--a) * .035));transform-origin:50% 50%;will-change:transform}
+.t-phone{--ar:.43}
+.theatre-phone .t-grid{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.theatre-phone .t-shot{transform:translateX(calc((1 - var(--a)) * 80%))}
+.t-phone img{border-radius:22px}
+
+.mech{opacity:var(--a);transform:translateY(calc((1 - var(--a)) * 28px));font-variant-numeric:tabular-nums}
+.m-from{font-size:.8125rem;font-weight:600;color:var(--acc)}
+.m-rows{list-style:none;margin:14px 0 0;padding:0}
+.m-rows li{--r:clamp(0,(var(--p) - .3 - var(--i) * .1) * 6,1);position:relative;padding:14px 0 15px}
+.m-rows li::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--rule-2)}
+.m-rows li::after{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--ink);transform:scaleX(var(--r));transform-origin:0 0}
+.raw{display:flex;align-items:baseline;gap:12px;font-size:.9375rem;color:color-mix(in oklab,var(--ink-3) calc(var(--r,1) * 100%),var(--ink))}
+.raw .r-a{flex:1 1 auto;min-width:0}
+.raw .r-b{color:var(--ink-3);white-space:nowrap}
+.raw b{font-weight:600;white-space:nowrap}
+.raw-solo{margin-top:12px;padding:14px 16px;background:var(--paper);border-radius:12px;box-shadow:0 1px 0 var(--rule);font-size:1rem;color:var(--ink)}
+.coded{display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:9px;font-size:.8125rem;clip-path:inset(-4px calc((1 - var(--r)) * 100%) -4px -4px);opacity:calc(.15 + var(--r) * .85)}
+.coded span{display:inline-flex;align-items:center;min-height:26px;padding:0 9px;border-radius:7px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--rule)}
+.coded .c-k{font-weight:600;color:var(--ink)}
+.coded .c-job{background:var(--pk-navy);color:#fff;box-shadow:none}
+.coded .c-ok{background:#e3efe4;color:#245a2f;box-shadow:none}
+.coded .c-hold{background:#f7e4df;color:#8a2a12;box-shadow:none}
+.m-rows-attr .coded{margin-top:0;flex-wrap:nowrap;align-items:baseline}
+.m-rows-attr .coded span{background:none;box-shadow:none;padding:0;min-height:0;border-radius:0}
+.m-rows-attr .c-l{flex:none;width:4.2em;color:var(--ink-3);font-weight:500}
+.m-rows-attr .c-k{font-size:.9375rem;font-weight:500}
+.m-to{margin-top:18px;font-size:.9375rem;color:var(--ink-2);max-width:42ch;opacity:clamp(0,(var(--p) - .78) * 6,1)}
+.m-to b{color:var(--ink)}
+
+/* the crew section's second moment */
+.moment{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,80px);align-items:center;margin-top:clamp(72px,10vw,140px)}
+.moment-shot{margin:0;padding:clamp(16px,2.4vw,36px) clamp(16px,2.4vw,36px) 12px;background:var(--tint);border-radius:26px}
+.moment-copy h3{font-size:clamp(1.75rem,1.6vw + 1rem,2.75rem);max-width:16ch}
+.moment-copy p{margin-top:22px;color:var(--ink-2);max-width:46ch}
+
+/* price strip */
+.tiers{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin:0;border-top:1px solid var(--ink)}
+.tiers>div{padding:20px 24px 0 0}
+.tiers>div+div{padding-left:24px;border-left:1px solid var(--rule)}
+.tiers dt{font:640 clamp(1.5rem,1.2vw + .9rem,2.25rem)/1.05 var(--display);font-stretch:108%;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.tiers dd{margin:8px 0 0;font-size:.9375rem;color:var(--ink-2)}
+.tiers-note{margin-top:22px;font-size:.9375rem;color:var(--ink-3);max-width:62ch}
+.price-acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:32px}
+
+@media (max-width:1080px){
+  .t-grid,.theatre-phone .t-grid{grid-template-columns:minmax(0,1fr);gap:18px}
+  .theatre{height:auto}
+  .t-pin{position:static;height:auto;min-height:0;overflow:visible;display:block}
+  .t-shot,.theatre-phone .t-shot{transform:none;width:100%;padding:12px 12px 8px;border-radius:18px}
+  .t-phone,.theatre-phone .t-phone{width:min(78%,360px);padding:14px 14px 8px}
+  .t-phone figcaption{flex-wrap:wrap;gap:2px 12px}
+  .mech{margin-top:6px}
+  .m-rows{margin-top:8px}
+  .m-rows li{padding:9px 0 10px}
+  .raw{font-size:.875rem}
+  .coded{font-size:.75rem;margin-top:6px}
+  .coded span{min-height:22px;padding:0 7px}
+  .m-rows-attr .c-k{font-size:.875rem}
+  .m-to{margin-top:10px;font-size:.875rem}
+  .moment{grid-template-columns:minmax(0,1fr)}
+  .tiers-5{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row}
+}
+@media (max-width:640px){
+  .stage-shot figcaption,.t-shot figcaption,.moment-shot figcaption{font-size:.75rem}
+  .tiers{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tiers>div,.tiers>div+div{padding:16px 12px 14px 0;border-left:0;border-bottom:1px solid var(--rule)}
+  .tiers>div:nth-child(even){padding-left:14px;border-left:1px solid var(--rule)}
+  .tiers:not(.tiers-5)>div:last-child:nth-child(odd){grid-column:1/-1}
+  .tiers-5>div:first-child{grid-column:1/-1}
+  .tiers-5>div:first-child~div:nth-child(odd){padding-left:14px;border-left:1px solid var(--rule)}
+  .tiers-5>div:nth-child(even){padding-left:0;border-left:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .theatre{height:auto}
+  .t-pin{position:static;height:auto;padding-block:16px}
+  .t-grid,.mech,.t-shot{--p:1}
+}
+
+/* ---- on the product pages (board + a-theme): the hero hands the product to the theatre below it */
+.door-square{--tint:var(--t-square);--acc:var(--a-square)}
+.a-solo{grid-template-columns:minmax(0,1fr)!important}
+.a-solo h1{max-width:19ch;font-size:clamp(2.5rem,4.4*var(--vw),4.25rem)}
+.a-solo .strap{max-width:62ch}
+.a-door{padding-top:clamp(48px,6vw,96px)}
+.a-door .theatre{margin-top:clamp(28px,4vw,48px)}
+.a-inline{margin-block:clamp(24px,3vw,40px)}
+.a-inline .theatre{margin-top:0}
+.a-stage{margin:0;padding:clamp(14px,2vw,28px) clamp(14px,2vw,28px) 12px;background:var(--tint);border-radius:24px}
+.a-stage img{width:100%;border-radius:12px;background:#fff;box-shadow:0 30px 60px -28px rgba(18,26,34,.32),0 2px 6px -2px rgba(18,26,34,.1)}
+.a-stage figcaption{display:flex;justify-content:space-between;gap:16px;margin-top:12px;font-size:.8125rem;font-weight:500;color:var(--acc)}
+.a-stage figcaption .ex{color:#58616a;font-weight:400}
+/* a pay run's lines: category, why, units */
+.m-rows-pay .coded{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) 3.2em;gap:2px 14px;align-items:baseline;margin-top:0}
+.m-rows-pay .coded span{display:block;min-height:0;padding:0;background:none;box-shadow:none;border-radius:0}
+.m-rows-pay .c-l{font-weight:600;color:var(--ink);font-size:.875rem}
+.m-rows-pay .c-w{color:var(--ink-2);font-size:.8125rem}
+.m-rows-pay .c-u{text-align:right;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;font-size:.875rem}
+.c-rule{display:inline-block;margin-right:6px;padding:0 6px;border-radius:5px;background:var(--amber-bg,#f6ecd6);color:var(--amber,#7a5200);font-style:normal;font-size:.75rem;font-weight:600}
+@media (max-width:640px){.m-rows-pay .coded{grid-template-columns:minmax(0,1fr) 3em}.m-rows-pay .c-w{grid-column:1;grid-row:2}.m-rows-pay .c-u{grid-row:1/3;grid-column:2}}

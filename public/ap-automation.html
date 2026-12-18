@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/paykicker-icon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/paykicker-icon-180.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#0b0f14">
+<meta name="theme-color" content="#fafaf8">
 <link rel="canonical" href="https://paykicker.com.au/ap-automation">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
@@ -28,10 +28,12 @@
 <meta name="twitter:description" content="Read, matched, coded, approved and posted to your books. From $9.99 a month inc GST, 14 days free.">
 <meta name="twitter:image" content="https://paykicker.com.au/paykicker-og.png">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+<link rel="preload" href="/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/public-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/board.css?v=1307c09c">
+<link rel="stylesheet" href="/css/a-theme.css?v=3">
+<link rel="stylesheet" href="/css/a-parts.css?v=3">
+<script src="/js/a-theatre.js?v=1" defer></script>
 <script src="/js/board.js?v=17"></script>
 
 <!-- Google Analytics 4 -->
@@ -100,6 +102,7 @@
 <!-- shell:nav -->
 <svg class="sprite" aria-hidden="true" focusable="false">
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"/></symbol>
@@ -115,7 +118,7 @@
 
 <header class="nav" id="top">
   <div class="wrap nav-in">
-    <a class="brand" href="/" aria-label="PayKicker home"><img src="/paykicker-logo-reversed.svg" alt="PayKicker" width="200" height="30"></a>
+    <a class="brand" href="/" aria-label="PayKicker home"><img src="/paykicker-logo.svg" alt="PayKicker" width="200" height="30"></a>
     <a class="nav-call" href="tel:+61340616223" aria-label="Call (03) 4061 6223"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navlinks"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg><span>Menu</span></button>
     <nav class="links" id="navlinks" aria-label="Main">
@@ -138,13 +141,13 @@
 
 <section class="hero sub" aria-labelledby="h-hero">
   <div class="wrap">
-    <div class="hero-split">
+    <div class="hero-split a-solo">
       <div class="hero-copy">
         <h1 id="h-hero">Supplier invoices, read and coded into Xero or MYOB.</h1>
         <p class="strap">Email a bill or drop in the PDF. GST and GST-free are split, every line coded, a bill split across two jobs, all automatically. Then a warning for anything that looks like fraud: a duplicate invoice, an ABN that fails, or bank details that differ from the ones in your books.</p>
         <div class="acts">
           <a class="btn go big" href="https://app.paykicker.com.au/signup?for=invoices" rel="noopener">Start free</a>
-          <a class="btn hair big" href="/pricing#supplier-invoices">See pricing</a>
+          <a class="tl" href="/pricing#supplier-invoices">See pricing<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
         <p class="fine-dim">Or sign up straight from <a href="https://app.paykicker.com.au/signup?via=xero" rel="noopener">Xero</a> or <a href="https://app.paykicker.com.au/signup?via=myob" rel="noopener">MYOB</a>. Other apps start at $42&nbsp;+&nbsp;GST.</p>
         <div class="price-strip">
@@ -156,14 +159,44 @@
           </ul>
         </div>
       </div>
+    </div>
+  </div>
+</section>
 
-      <div class="hero-shot">
-        <!-- The approver's view of a bill, the whole capture, from the app harness (synthetic data).
-             Provenance: /screens/invoice-approval.json -->
-        <figure class="shot fit" style="--ar:1180/1003">
-          <figcaption class="shot-bar"><i aria-hidden="true"><span></span></i>Invoices · INV-20955 in review<span class="sb-r">Example data</span></figcaption>
-          <div class="win"><img src="/screens/invoice-approval.webp" width="1180" height="1003" alt="PayKicker Invoices, the approver's view, example data: a Northside Timber &amp; Hardware tax invoice for $1,796.30 in review, with Approve your part, Hold and Reject; the supplier's PDF beside the checks (nothing unusual), the figures read from it and each of its four lines coded to an account, a job and GST." decoding="async"></div>
+<section class="door door-bills a-door" aria-labelledby="h-bill">
+  <div class="wrap door-head">
+    <h2 id="h-bill">The bill arrives as a PDF and leaves as coded lines.</h2>
+    <p>Every line coded to an account, a job and GST, checked, and waiting for the right person to approve.</p>
+  </div>
+  <div class="theatre" data-theatre>
+    <div class="t-pin">
+      <div class="wrap t-grid">
+        <figure class="t-shot">
+          <img src="/screens/invoice-approval.webp" width="1180" height="1003" loading="lazy" decoding="async" alt="The approver's view of bill INV-20955, example data: the supplier PDF beside the checks, the tax invoice's figures and each of its four lines coded to an account, a job and GST.">
+          <figcaption><span>Invoices · INV-20955 in review</span><span class="ex">Example data</span></figcaption>
         </figure>
+        <div class="mech" aria-label="How a supplier bill's lines are coded, example data">
+          <p class="m-from">From northside-INV-20955.pdf</p>
+          <ol class="m-rows">
+            <li style="--i:0">
+              <p class="raw"><span class="r-a">Pine framing 90x45 MGP10 6.0m</span><span class="r-b">30</span><b>$555.00</b></p>
+              <p class="coded"><span class="c-k">5-1300 · Materials — timber &amp; hardware</span><span class="c-job">T1 Tower</span><span>GST</span></p>
+            </li>
+            <li style="--i:1">
+              <p class="raw"><span class="r-a">Structural ply 2400x1200 17mm</span><span class="r-b">20</span><b>$730.00</b></p>
+              <p class="coded"><span class="c-k">5-1300 · Materials — timber &amp; hardware</span><span class="c-job">T1 Tower</span><span>GST</span></p>
+            </li>
+            <li style="--i:2">
+              <p class="raw"><span class="r-a">Form oil 20L</span><span class="r-b">4</span><b>$276.00</b></p>
+              <p class="coded"><span class="c-k">5-1350 · Site consumables</span><span class="c-job">J103 Riverside Quay Stage 2</span><span>GST</span></p>
+            </li>
+            <li style="--i:3">
+              <p class="raw"><span class="r-a">Duplex nails 75mm 5kg</span><span class="r-b">6</span><b>$72.00</b></p>
+              <p class="coded"><span class="c-k">5-1350 · Site consumables</span><span class="c-job">J103 Riverside Quay Stage 2</span><span>GST</span></p>
+            </li>
+          </ol>
+          <p class="m-to">$1,633.00 + GST $163.30 = <b>$1,796.30</b>. Not a duplicate, ABN valid, GST reconciles.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -247,7 +280,7 @@
 <section class="band-cta" aria-labelledby="h-trial">
   <div class="wrap">
     <div>
-      <h2 id="h-trial">14 days free. 8 invoices read.</h2>
+      <h2 id="h-trial">14 days free, with 8 invoices read.</h2>
       <p>Connect Xero or MYOB, send in real bills and watch them land coded. A card only when you keep going.</p>
     </div>
     <div class="acts">
@@ -371,7 +404,7 @@
     <!-- Entity identity. The ABN also appears in the Organization schema on the homepage
          as a PropertyValue identifier: keep the two in step. -->
     <div class="legal">
-      <p class="legal-id"><img src="/paykicker-logo-reversed.svg" alt="PayKicker" width="106" height="16"><b>PAYKICKER PTY LTD · ABN 91 700 949 944</b></p>
+      <p class="legal-id"><img src="/paykicker-logo.svg" alt="PayKicker" width="108" height="16"><b>PAYKICKER PTY LTD · ABN 91 700 949 944</b></p>
       <p>Software, not legal, tax, accounting or industrial relations advice. Check EBA pay rules against your FWC-approved agreement. Xero, MYOB, Square and Shopify are trademarks of their owners; no affiliation implied.</p>
     </div>
   </div>
