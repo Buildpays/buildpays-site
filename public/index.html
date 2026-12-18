@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="paykicker-icon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="paykicker-icon-180.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#0b0f14">
+<meta name="theme-color" content="#fafaf8">
 <link rel="canonical" href="https://paykicker.com.au/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="PayKicker: stop typing into Xero and MYOB">
@@ -28,11 +28,11 @@
 <meta name="twitter:image" content="https://paykicker.com.au/paykicker-og.png">
 <meta name="robots" content="index, follow">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/css/board.css?v=1307c09c">
-<script src="/js/board.js?v=17"></script>
+<link rel="preload" href="/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/public-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/home-a.css?v=1">
+<script src="/js/home-a.js?v=1" defer></script>
+<noscript><style>.door-panel:not(.is-on){display:block;margin-top:40px}.door-tab::after{display:none}</style></noscript>
 
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4DGX8VDBNH"></script>
@@ -101,23 +101,18 @@
 <!-- shell:nav -->
 <svg class="sprite" aria-hidden="true" focusable="false">
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></symbol>
-  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"/></symbol>
-  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"/></symbol>
-  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4l9 16H3z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="miter"/><path d="M12 10v4.5M12 17v.5" stroke="currentColor" stroke-width="1.75"/></symbol>
-  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z M14 3v4h4" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
-  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><path d="M8.6 3.5 6.1 3.2a1.6 1.6 0 0 0-1.7 1.1c-.5 1.8-.3 3.9.7 6.1a17.6 17.6 0 0 0 8.5 8.5c2.2 1 4.3 1.2 6.1.7a1.6 1.6 0 0 0 1.1-1.7l-.3-2.5a1.6 1.6 0 0 0-1.2-1.4l-2.9-.7a1.6 1.6 0 0 0-1.5.4l-1.2 1.2a12.4 12.4 0 0 1-5.3-5.3l1.2-1.2a1.6 1.6 0 0 0 .4-1.5l-.7-2.9a1.6 1.6 0 0 0-1.4-1.2z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/></symbol>
-  <symbol id="i-tap" viewBox="0 0 24 24"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11M12 10.5a1.5 1.5 0 0 1 3 0V12M15 11.5a1.5 1.5 0 0 1 3 0V13M18 12.5a1.5 1.5 0 0 1 3 0V16a6 6 0 0 1-6 6h-2a6 6 0 0 1-5-2.7L3.5 15a1.6 1.6 0 0 1 2.6-1.8L9 15.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"/></symbol>
 </svg>
 
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="nav" id="top">
   <div class="wrap nav-in">
-    <a class="brand" href="/" aria-label="PayKicker home"><img src="/paykicker-logo-reversed.svg" alt="PayKicker" width="200" height="30"></a>
-    <a class="nav-call" href="tel:+61340616223" aria-label="Call (03) 4061 6223"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></a>
+    <a class="brand" href="/" aria-label="PayKicker home"><img src="/paykicker-logo.svg" alt="PayKicker" width="168" height="25"></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navlinks"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg><span>Menu</span></button>
     <nav class="links" id="navlinks" aria-label="Main">
       <a href="/integrations#square-myob">Square sales</a>
@@ -126,10 +121,7 @@
       <a href="/pricing">Pricing</a>
       <a href="/partners">Partners</a>
       <a class="nav-tel" href="tel:+61340616223"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>(03)&nbsp;4061&nbsp;6223</a>
-      <span class="nav-act">
-        <a class="btn hair" href="https://app.paykicker.com.au/" rel="noopener">Log in</a>
-        <a class="btn go" href="/pricing">Start free</a>
-      </span>
+      <a class="nav-login" href="https://app.paykicker.com.au/" rel="noopener">Log in</a>
     </nav>
   </div>
 </header>
@@ -137,133 +129,211 @@
 
 <main id="main">
 
-<section class="hero hero-home" aria-labelledby="h-hero">
-  <div class="wrap hero-c">
-    <h1 id="h-hero">Stop typing into<br>Xero and MYOB.</h1>
-    <p class="strap">PayKicker reads your Square sales, supplier bills and crew timesheets and posts them, coded, to the cent. Start free in a minute. No card.</p>
-    <div class="acts"><a class="btn go big" href="/pricing">Start free</a><a class="btn hair big" href="#contact">Book a demo</a></div>
-  </div>
-
-  <div class="wrap">
-    <!-- The three doors. Each is one product, one sentence, one price, one button. The screen is a real capture from the app
-         harness (synthetic data; provenance in /screens/*.json); a click opens it whole (data-full). -->
-    <ul class="trio" aria-label="Choose your product">
-      <li>
-        <article class="pcard" aria-labelledby="pc-sq">
-          <div class="pc-head"><h2 class="pc-name" id="pc-sq">Square sales</h2><span class="pill st-live">Live</span></div>
-          <div class="pc-screen">
-            <p class="pc-bar">Sales · Day summaries</p>
-            <div class="win" data-full="/screens/sales-days.webp" data-full-w="1144" data-full-alt="PayKicker Sales screen, Day Summaries, example data: Square and MYOB connected for one shop, October's orders, net sales, GST and payouts, each day posted"><img src="/screens/card-sales.webp" width="800" height="600" alt="" loading="lazy"></div>
-          </div>
-          <div class="pc-foot">
-            <p>Each shop's day posted into Xero or MYOB every night, to the cent, with Square's fees settled.</p>
-            <p class="price"><mark class="hi">Free up to 60 orders a month.</mark> Then $9.99 or $29.99 a month inc GST.</p>
-            <p class="gate-acts"><a class="btn go" href="https://app.paykicker.com.au/signup?for=square" rel="noopener">Start free</a><a class="tl" href="/integrations#square-myob">How it works<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
-          </div>
-        </article>
-      </li>
-      <li>
-        <article class="pcard" aria-labelledby="pc-ap">
-          <div class="pc-head"><h2 class="pc-name" id="pc-ap">Supplier bills</h2><span class="pill st-live">Live</span></div>
-          <div class="pc-screen">
-            <p class="pc-bar">Invoices · read and coded</p>
-            <div class="win" data-full="/screens/invoice-approval.webp" data-full-w="1180" data-full-alt="PayKicker Invoices, the approver's view, example data: a Northside Timber &amp; Hardware tax invoice for $1,796.30, read, coded to account, job and GST, ready to approve"><img src="/screens/card-invoice.webp" width="800" height="600" alt="" loading="lazy"></div>
-          </div>
-          <div class="pc-foot">
-            <p>Email the bill in. It is read, checked, coded and approved, then posted into Xero or MYOB.</p>
-            <p class="price"><mark class="hi">14 days free, no card.</mark> Then from $9.99 a month inc GST.</p>
-            <p class="gate-acts"><a class="btn go" href="https://app.paykicker.com.au/signup" rel="noopener">Start free</a><a class="tl" href="/ap-automation">How it works<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
-          </div>
-        </article>
-      </li>
-      <li>
-        <article class="pcard" aria-labelledby="pc-con">
-          <div class="pc-head"><h2 class="pc-name" id="pc-con">Construction crews</h2><span class="pill st-live">Live</span></div>
-          <div class="pc-screen">
-            <p class="pc-bar">Office · the day</p>
-            <div class="win" data-full="/screens/office-day.webp" data-full-w="1271" data-full-alt="PayKicker's home screen for the office, example data: Monday, 8 things need you, 37 crew, 13 sites, 36 timesheets in"><img src="/screens/card-office.webp" width="800" height="600" alt="" loading="lazy"></div>
-          </div>
-          <div class="pc-foot">
-            <p>Roster the crew, sign the docket on site, and the EBA pay run goes to Xero or MYOB in one click.</p>
-            <p class="price"><mark class="hi">From $24.99 a week.</mark> Setup and EBA configuration included.</p>
-            <p class="gate-acts"><a class="btn go" href="#contact">Book a demo</a><a class="tl" href="/construction">How it works<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
-          </div>
-        </article>
-      </li>
-    </ul>
-    <p class="shelf-note">Example data. Click a screen to see it whole.</p>
-  </div>
-</section>
-
-<section class="gate gate-plain" id="how" aria-labelledby="h-how">
-  <div class="wrap">
-    <div class="gate-head">
-      <h2 id="h-how">Three steps.<br>Then it runs by itself.</h2>
-    </div>
-    <ul class="strip strip-terms">
-      <li><span class="d-name">1 · Connect</span><span class="d-line">Sign in with Xero or MYOB. Your accounts, jobs and tax codes come across.</span></li>
-      <li><span class="d-name">2 · Send it in</span><span class="d-line">Email a bill to your PayKicker address, or connect Square. Nothing to type.</span></li>
-      <li><span class="d-name">3 · It posts</span><span class="d-line">Read, checked to the cent and coded. You approve what needs you; the rest lands in your file.</span></li>
-    </ul>
-  </div>
-</section>
-
-<section class="see" id="see" aria-labelledby="h-see">
-  <div class="wrap">
-    <!-- See it work: three whole screens from the app harness (synthetic data), one at a time, each with one sentence.
-         Provenance: /screens/office-day.json, invoice-approval.json, sales-days.json. A click opens the screen full
-         size. board.js runs the slideshow; without script the three stand one under another. -->
-    <h2 class="see-h" id="h-see">See it work</h2>
-    <div class="sl" role="region" aria-roledescription="carousel" aria-label="PayKicker screens, example data" tabindex="0">
-      <div class="sl-view" id="see-view" aria-live="polite">
-        <figure class="sl-slide" role="group" aria-roledescription="slide" aria-label="1 of 3">
-          <div class="shot">
-            <p class="shot-bar"><i aria-hidden="true"><span></span></i>Office · the day<span class="sb-r">Example data</span></p>
-            <div class="win"><img src="/screens/office-day.webp" width="1271" height="1080" style="max-width:2542px;max-height:2160px" alt="PayKicker's home screen for the office, example data: Monday 12 October, 8 things need you, 37 crew, 13 sites, 36 timesheets to approve and 237 to export; Needs you (a casual conversion, pay items to name, timesheets to approve, dockets awaiting signature, leave requests, workers onboarding, tickets to verify and tickets expiring); today on site by crew; hours this week, upcoming leave, the week's roster and dockets this week." loading="lazy" decoding="async"></div>
-          </div>
-          <figcaption class="sl-cap">The office's day: what needs you, who is on which site, and the week's roster, in one screen.</figcaption>
-        </figure>
-        <figure class="sl-slide" role="group" aria-roledescription="slide" aria-label="2 of 3">
-          <div class="shot">
-            <p class="shot-bar"><i aria-hidden="true"><span></span></i>Invoices · INV-20955 in review<span class="sb-r">Example data</span></p>
-            <div class="win"><img src="/screens/invoice-approval.webp" width="1180" height="1003" style="max-width:2360px;max-height:2006px" alt="PayKicker Invoices, the approver's view, example data: a Northside Timber &amp; Hardware tax invoice for $1,796.30 in review, with Approve your part, Hold and Reject; the supplier's PDF beside the checks (nothing unusual), the figures read from it and each of its four lines coded to an account, a job and GST." loading="lazy" decoding="async"></div>
-          </div>
-          <figcaption class="sl-cap">A supplier bill read, checked, coded line by line to account, job and GST, ready for the right person to approve.</figcaption>
-        </figure>
-        <figure class="sl-slide" role="group" aria-roledescription="slide" aria-label="3 of 3">
-          <div class="shot">
-            <p class="shot-bar"><i aria-hidden="true"><span></span></i>Sales · Day summaries, October<span class="sb-r">Example data</span></p>
-            <div class="win"><img src="/screens/sales-days.webp" width="1144" height="972" style="max-width:2288px;max-height:1944px" alt="PayKicker Sales screen, Day Summaries, example data: Square and MYOB connected for one shop, October's orders, net sales, GST and takings, one day needing attention, and each day with its sales, refunds, GST, card and cash, most posted to MYOB with their invoice numbers." loading="lazy" decoding="async"></div>
-          </div>
-          <figcaption class="sl-cap">Every Square day matched to the cent and posted into MYOB or Xero as one sales invoice.</figcaption>
-        </figure>
+<!-- The front door: one stage, three doors. Choosing a door swaps the product on the stage and leaves exactly one
+     primary action showing. Without script the three door copies stand one under another and the first screen shows.
+     Screens are real captures from the app harness (synthetic data; provenance in /screens/*.json). -->
+<section class="front" aria-labelledby="h-front">
+  <div class="wrap front-in">
+    <div class="front-copy">
+      <h1 id="h-front">Stop typing into Xero and&nbsp;MYOB.</h1>
+      <p class="front-ask" id="door-ask">What should PayKicker post for you?</p>
+      <div class="doors" role="tablist" aria-labelledby="door-ask">
+        <button class="door-tab" type="button" role="tab" id="tab-square" aria-controls="dp-square" aria-selected="true" data-door="square"><span class="dt-name">Square sales</span><span class="dt-for">Cafés and shops</span></button>
+        <button class="door-tab" type="button" role="tab" id="tab-bills" aria-controls="dp-bills" aria-selected="false" tabindex="-1" data-door="bills"><span class="dt-name">Supplier bills</span><span class="dt-for">Any business</span></button>
+        <button class="door-tab" type="button" role="tab" id="tab-crews" aria-controls="dp-crews" aria-selected="false" tabindex="-1" data-door="crews"><span class="dt-name">Construction crews</span><span class="dt-for">EBA subbies</span></button>
       </div>
-      <div class="sl-ctl">
-        <button class="sl-btn sl-prev" type="button" aria-controls="see-view" aria-label="Previous screen"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-        <div class="sl-dots">
-          <button class="sl-dot" type="button" aria-label="Screen 1 of 3: the office's day"></button>
-          <button class="sl-dot" type="button" aria-label="Screen 2 of 3: a supplier bill in review"></button>
-          <button class="sl-dot" type="button" aria-label="Screen 3 of 3: Square day summaries"></button>
+
+      <div class="door-panel is-on" role="tabpanel" id="dp-square" aria-labelledby="tab-square" data-door="square">
+        <p class="dp-line">Each shop's day posted into Xero or MYOB every night, to the cent, with Square's fees settled.</p>
+        <p class="dp-acts"><a class="btn go" href="https://app.paykicker.com.au/signup?for=square" rel="noopener">Start free</a><a class="tl" href="#square" data-jump>See how it posts<svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></a></p>
+        <p class="dp-fine">Free up to 60 orders a month. No card.</p>
+      </div>
+      <div class="door-panel" role="tabpanel" id="dp-bills" aria-labelledby="tab-bills" data-door="bills">
+        <p class="dp-line">Email the bill in. It is read, checked, coded and approved, then posted into Xero or MYOB.</p>
+        <p class="dp-acts"><a class="btn go" href="https://app.paykicker.com.au/signup" rel="noopener">Start free</a><a class="tl" href="#bills" data-jump>See a bill get coded<svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></a></p>
+        <p class="dp-fine">14 days free, no card. Then from $9.99 a month inc GST.</p>
+      </div>
+      <div class="door-panel" role="tabpanel" id="dp-crews" aria-labelledby="tab-crews" data-door="crews">
+        <p class="dp-line">Roster the crew, sign the docket on site, and the EBA pay run goes to Xero or MYOB in one click.</p>
+        <p class="dp-acts"><a class="btn go" href="#contact">Book a demo</a><a class="tl" href="#crews" data-jump>See a day become pay<svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></a></p>
+        <p class="dp-fine">From $24.99 a week. Setup and EBA configuration included.</p>
+      </div>
+    </div>
+
+    <div class="stage" data-door="square">
+      <figure class="stage-shot is-on" data-door="square">
+        <img src="/screens/sales-days.webp" width="1144" height="972" fetchpriority="high" decoding="async" alt="PayKicker Sales screen, Day Summaries, example data: Square and MYOB connected for one shop, October's orders, net sales, GST and takings, one day needing attention, and each day with its sales, refunds, GST, card and cash, most posted to MYOB with their invoice numbers.">
+        <figcaption><span>Sales · Day summaries</span><span class="ex">Example data</span></figcaption>
+      </figure>
+      <figure class="stage-shot" data-door="bills">
+        <img src="/screens/invoice-approval.webp" width="1180" height="1003" loading="lazy" decoding="async" alt="PayKicker Invoices, the approver's view, example data: a Northside Timber &amp; Hardware tax invoice for $1,796.30 in review, with Approve your part, Hold and Reject; the supplier's PDF beside the checks (nothing unusual), the figures read from it and each of its four lines coded to an account, a job and GST.">
+        <figcaption><span>Invoices · a bill in review</span><span class="ex">Example data</span></figcaption>
+      </figure>
+      <figure class="stage-shot" data-door="crews">
+        <img src="/screens/office-day.webp" width="1271" height="1080" loading="lazy" decoding="async" alt="PayKicker's home screen for the office, example data: Monday 12 October, 8 things need you, 37 crew, 13 sites, 36 timesheets to approve and 237 to export; Needs you (a casual conversion, pay items to name, timesheets to approve, dockets awaiting signature, leave requests, workers onboarding, tickets to verify and tickets expiring); today on site by crew; hours this week, upcoming leave, the week's roster and dockets this week.">
+        <figcaption><span>Office · the day</span><span class="ex">Example data</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ SQUARE -->
+<section class="door door-square" id="square" data-door="square" aria-labelledby="h-square">
+  <div class="wrap door-head">
+    <h2 id="h-square">Every Square day lands in Xero or MYOB as one sales invoice.</h2>
+    <p>Sales, refunds, GST, card and cash, matched to Square's own totals before anything is posted. A day that doesn't add up waits for you instead.</p>
+  </div>
+  <div class="theatre" data-theatre>
+    <div class="t-pin">
+      <div class="wrap t-grid">
+        <figure class="t-shot">
+          <img src="/screens/sales-days.webp" width="1144" height="972" loading="lazy" decoding="async" alt="The same Day Summaries screen, example data: each October day's orders, sales, refunds, GST, card and cash, with its MYOB invoice number once posted.">
+          <figcaption><span>Sales · Day summaries, October</span><span class="ex">Example data</span></figcaption>
+        </figure>
+        <div class="mech" aria-label="How a Square day becomes a sales invoice, example data">
+          <p class="m-from">From Square, High Street Shop</p>
+          <ol class="m-rows">
+            <li style="--i:0">
+              <p class="raw"><span class="r-a">Thu 8 Oct</span><span class="r-b">43 orders</span><b>$1,873.00</b></p>
+              <p class="coded"><span class="c-k">MYOB #1201</span><span>GST $136.22</span><span>Card $1,558.36</span><span>Cash $337.14</span><span class="c-ok">Posted</span></p>
+            </li>
+            <li style="--i:1">
+              <p class="raw"><span class="r-a">Wed 7 Oct</span><span class="r-b">46 orders, one refund</span><b>$1,946.00</b></p>
+              <p class="coded"><span class="c-k">MYOB #1202</span><span>Refunds −$25.00</span><span>GST $141.53</span><span>Card $1,619.22</span><span class="c-ok">Posted</span></p>
+            </li>
+            <li style="--i:2">
+              <p class="raw"><span class="r-a">Tue 6 Oct</span><span class="r-b">49 orders</span><b>$2,019.00</b></p>
+              <p class="coded"><span class="c-k">Not posted</span><span>Tenders and orders don't add up</span><span class="c-hold">Needs you</span></p>
+            </li>
+          </ol>
+          <p class="m-to">Each payout is settled too, with Square's fees on their own account.</p>
         </div>
-        <button class="sl-btn sl-next" type="button" aria-controls="see-view" aria-label="Next screen"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
       </div>
     </div>
   </div>
+  <div class="wrap price">
+    <dl class="tiers" aria-label="Square sales sync prices">
+      <div><dt>Free</dt><dd>up to 60 orders a month</dd></div>
+      <div><dt>$9.99</dt><dd>up to 500 orders</dd></div>
+      <div><dt>$29.99</dt><dd>unlimited orders</dd></div>
+    </dl>
+    <p class="tiers-note">A month, inc GST. Any number of shops.</p>
+    <p class="price-acts"><a class="btn go" href="https://app.paykicker.com.au/signup?for=square" rel="noopener">Start free</a><a class="tl" href="/integrations#square-myob">How the Square sync works<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+  </div>
 </section>
 
-<section class="why" aria-labelledby="h-why">
-  <div class="wrap">
-    <div class="why-head">
-      <h2 id="h-why">Every figure checked<br>against its source.</h2>
+<!-- ============================================================ BILLS -->
+<section class="door door-bills" id="bills" data-door="bills" aria-labelledby="h-bills">
+  <div class="wrap door-head">
+    <h2 id="h-bills">The bill arrives as a PDF and leaves as coded lines.</h2>
+    <p>Email it to your PayKicker address. It is read twice, checked against the supplier's ABN, and every line coded to an account, a job and GST, waiting for the right person to approve.</p>
+  </div>
+  <div class="theatre" data-theatre>
+    <div class="t-pin">
+      <div class="wrap t-grid">
+        <figure class="t-shot">
+          <img src="/screens/invoice-approval.webp" width="1180" height="1003" loading="lazy" decoding="async" alt="The approver's view of bill INV-20955, example data: the supplier PDF beside the checks, the tax invoice's figures and each of its four lines coded to an account, a job and GST.">
+          <figcaption><span>Invoices · INV-20955 in review</span><span class="ex">Example data</span></figcaption>
+        </figure>
+        <div class="mech" aria-label="How a supplier bill's lines are coded, example data">
+          <p class="m-from">From northside-INV-20955.pdf</p>
+          <ol class="m-rows">
+            <li style="--i:0">
+              <p class="raw"><span class="r-a">Pine framing 90x45 MGP10 6.0m</span><span class="r-b">30</span><b>$555.00</b></p>
+              <p class="coded"><span class="c-k">5-1300 · Materials — timber &amp; hardware</span><span class="c-job">T1 Tower</span><span>GST</span></p>
+            </li>
+            <li style="--i:1">
+              <p class="raw"><span class="r-a">Structural ply 2400x1200 17mm</span><span class="r-b">20</span><b>$730.00</b></p>
+              <p class="coded"><span class="c-k">5-1300 · Materials — timber &amp; hardware</span><span class="c-job">T1 Tower</span><span>GST</span></p>
+            </li>
+            <li style="--i:2">
+              <p class="raw"><span class="r-a">Form oil 20L</span><span class="r-b">4</span><b>$276.00</b></p>
+              <p class="coded"><span class="c-k">5-1350 · Site consumables</span><span class="c-job">J103 Riverside Quay Stage 2</span><span>GST</span></p>
+            </li>
+            <li style="--i:3">
+              <p class="raw"><span class="r-a">Duplex nails 75mm 5kg</span><span class="r-b">6</span><b>$72.00</b></p>
+              <p class="coded"><span class="c-k">5-1350 · Site consumables</span><span class="c-job">J103 Riverside Quay Stage 2</span><span>GST</span></p>
+            </li>
+          </ol>
+          <p class="m-to">$1,633.00 + GST $163.30 = <b>$1,796.30</b>. Not a duplicate, ABN valid, GST reconciles.</p>
+        </div>
+      </div>
     </div>
-    <ul class="facts">
-      <li>Xero or MYOB stays the system of record. PayKicker writes entries it can find again, and never moves money.</li>
-      <li>Two readers on every bill, Square's own totals to the cent, your agreement's clauses one by one.</li>
-      <li>Accountants and bookkeepers run every client from one screen and earn 15% for a year. <a href="/partners">Partners</a></li>
-    </ul>
+  </div>
+  <div class="wrap price">
+    <dl class="tiers tiers-5" aria-label="Supplier bill prices">
+      <div><dt>14 days free</dt><dd>8 invoices read, no card</dd></div>
+      <div><dt>$9.99</dt><dd>up to 20 bills</dd></div>
+      <div><dt>$29.99</dt><dd>up to 100</dd></div>
+      <div><dt>$69.99</dt><dd>up to 400</dd></div>
+      <div><dt>$149</dt><dd>up to 2,000</dd></div>
+    </dl>
+    <p class="tiers-note">A month, inc GST, by how many bills were read.</p>
+    <p class="price-acts"><a class="btn go" href="https://app.paykicker.com.au/signup" rel="noopener">Start free</a><a class="tl" href="/ap-automation">How supplier bills work<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+  </div>
+</section>
+
+<!-- ============================================================ CREWS -->
+<section class="door door-crews" id="crews" data-door="crews" aria-labelledby="h-crews">
+  <div class="wrap door-head">
+    <h2 id="h-crews">A day on the tools becomes the right pay line on your EBA.</h2>
+    <p>Built by someone who runs CFMEU EBA crews in Melbourne. Every clause of your agreement is set up once, the 36-hour week and RDO accrual, overtime, weekend minimums, site allowance, fares and travel, inclement weather, then applied to every timesheet.</p>
+  </div>
+  <div class="theatre theatre-phone" data-theatre>
+    <div class="t-pin">
+      <div class="wrap t-grid">
+        <figure class="t-shot t-phone">
+          <img src="/screens/timesheet-phone.webp" width="390" height="912" loading="lazy" decoding="async" alt="A worker's phone, example data: Enter today's hours, site Tower, start 06:00 AM, finish 04:30 PM, 10.00 hours with a 30 minute lunch deducted, did you work in the rain today, special allowances, and Submit day.">
+          <figcaption><span>A worker's phone</span><span class="ex">Example data</span></figcaption>
+        </figure>
+        <div class="mech" aria-label="How a worker's day becomes a pay line, example data">
+          <p class="m-from">From the phone, Monday 12 October</p>
+          <p class="raw raw-solo"><span class="r-a">Tower · 06:00 AM to 04:30 PM</span><b>10.00 hrs</b></p>
+          <ol class="m-rows m-rows-attr">
+            <li style="--i:0"><p class="coded"><span class="c-l">Job</span><span class="c-k">Tower, the site on the timesheet</span></p></li>
+            <li style="--i:1"><p class="coded"><span class="c-l">Hours</span><span class="c-k">30 min lunch out, ordinary and overtime split by your clauses</span></p></li>
+            <li style="--i:2"><p class="coded"><span class="c-l">RDO</span><span class="c-k">Accrues toward the 36-hour week</span></p></li>
+            <li style="--i:3"><p class="coded"><span class="c-l">Rain</span><span class="c-k">Asked on the day, for inclement weather</span></p></li>
+            <li style="--i:4"><p class="coded"><span class="c-l">Class</span><span class="c-k">Your EBA classification, kept apart from the client's charge role</span></p></li>
+          </ol>
+          <p class="m-to">Into the MYOB payroll file, categories and job codes matched. MYOB keeps the rates.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap moment">
+    <figure class="moment-shot">
+      <img src="/screens/roster-board.webp" width="1012" height="860" loading="lazy" decoding="async" alt="The rostering board, example data: eight sites with their crews and start and finish times, the To place tray, and a worker refused at the induction gate.">
+      <figcaption><span>Rostering · the daily board</span><span class="ex">Example data</span></figcaption>
+    </figure>
+    <div class="moment-copy">
+      <h3>The 6am board checks inductions and tickets before anyone is placed.</h3>
+      <p>The crew gets the roster by SMS. On site they tap in their hours, the leading hand raises the dayworks docket with labour, plant and materials by quantity, and the client signs it on the phone or by secure link. Public holiday and RDO lines are made for you.</p>
+    </div>
+  </div>
+
+  <div class="wrap price">
+    <dl class="tiers" aria-label="Crew system prices">
+      <div><dt>From $24.99</dt><dd>a week</dd></div>
+      <div><dt>Included</dt><dd>setup and EBA configuration</dd></div>
+      <div><dt>No lock-in</dt><dd>per active employee, or a flat fee per module</dd></div>
+    </dl>
+    <p class="tiers-note">Bring your agreement and a recent pay run. We run a pilot beside your current process until the MYOB file matches to the cent.</p>
+    <p class="price-acts"><a class="btn go" href="#contact">Book a demo</a><a class="tl" href="/construction">The crew system<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
     <p class="indep">PayKicker is independent software and is not affiliated with or endorsed by the CFMEU, MYOB, Xero or Square.</p>
   </div>
 </section>
+
+<!-- Shown only after a visitor has chosen a door (the other two sections are then folded away). -->
+<nav class="also" aria-label="Other PayKicker products" hidden>
+  <div class="wrap also-in">
+    <p>Also from PayKicker</p>
+    <button type="button" data-open="square">Square sales</button>
+    <button type="button" data-open="bills">Supplier bills</button>
+    <button type="button" data-open="crews">Construction crews</button>
+  </div>
+</nav>
 
 <section class="talk" id="contact" aria-labelledby="h-talk">
   <div class="wrap talk-in">
@@ -271,6 +341,10 @@
       <h2 id="h-talk">Rather see it first?</h2>
       <p>Thirty minutes on a call. Bring a pay run, a few supplier bills or your Square account, and we post them into a test file in front of you.</p>
       <p class="reach">Call <a href="tel:+61340616223">(03)&nbsp;4061&nbsp;6223</a><br>or email <a href="mailto:operations@paykicker.com.au">operations@paykicker.com.au</a></p>
+      <div class="self">
+        <p class="self-h">Or start on your own, no card</p>
+        <p class="self-row"><a class="btn quiet" href="https://app.paykicker.com.au/signup?for=square" rel="noopener">Square sales</a><a class="btn quiet" href="https://app.paykicker.com.au/signup" rel="noopener">Supplier bills</a></p>
+      </div>
     </div>
 
     <form id="demoForm" class="form" action="https://api.web3forms.com/submit" method="POST">
@@ -359,7 +433,7 @@
     <!-- Entity identity. The ABN also appears in the Organization schema on the homepage
          as a PropertyValue identifier: keep the two in step. -->
     <div class="legal">
-      <p class="legal-id"><img src="/paykicker-logo-reversed.svg" alt="PayKicker" width="106" height="16"><b>PAYKICKER PTY LTD · ABN 91 700 949 944</b></p>
+      <p class="legal-id"><img src="/paykicker-logo.svg" alt="PayKicker" width="108" height="16"><b>PAYKICKER PTY LTD · ABN 91 700 949 944</b></p>
       <p>Software, not legal, tax, accounting or industrial relations advice. Check EBA pay rules against your FWC-approved agreement. Xero, MYOB, Square and Shopify are trademarks of their owners; no affiliation implied.</p>
     </div>
   </div>
