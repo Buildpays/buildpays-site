@@ -232,7 +232,17 @@ p{margin:0;text-wrap:pretty}
   .f-chev{display:block;transform:rotate(90deg);transition:transform .3s var(--ease)}
   .f-col[open] .f-chev{transform:rotate(-90deg)}
   .f-col ul{padding-bottom:16px}
-  .f-contact{padding-top:24px}
+  .f-contact{padding-top:20px}
+  /* TR 19 Dec: the footer took too much of the phone. Contact runs as one tight wrapped row, the legal block is small print. */
+  .foot{padding-block:8px 24px;font-size:.875rem}
+  .f-col summary{min-height:46px;font-size:.9375rem}
+  .f-contact .f-h{margin-bottom:8px}
+  .f-contact ul{display:flex;flex-wrap:wrap;gap:6px 16px}
+  .f-contact li:nth-child(-n+2){flex-basis:100%}
+  .f-contact li:nth-child(3){display:none}
+  .legal{margin-top:20px;padding-top:14px;gap:6px;font-size:.75rem;line-height:1.45}
+  .legal-id img{width:88px;height:auto}
+  .legal-id b{font-size:.75rem}
 }
 
 /* Reduced motion: no pinned track, no swap animation; the finished state stands still. */
