@@ -36,6 +36,8 @@
 <link rel="preload" href="/fonts/public-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/board.css?v=1307c09c">
 <link rel="stylesheet" href="/css/a-theme.css?v=1">
+<link rel="stylesheet" href="/css/a-parts.css?v=2">
+<script src="/js/a-theatre.js?v=1" defer></script>
 <script src="/js/board.js?v=17"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4DGX8VDBNH"></script>
 <script src="/js/gtag.js?v=2"></script>
@@ -90,7 +92,7 @@
 
 <header class="nav lp-nav" id="top">
   <div class="wrap nav-in">
-    <a class="brand" href="/" aria-label="PayKicker home"><img src="/paykicker-logo-reversed.svg" alt="PayKicker" width="200" height="30"></a>
+    <a class="brand" href="/" aria-label="PayKicker home"><img src="/paykicker-logo.svg" alt="PayKicker" width="200" height="30"></a>
     <a class="lp-tel" href="tel:+61340616223"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>(03)&nbsp;4061&nbsp;6223</a>
   </div>
 </header>
@@ -99,7 +101,7 @@
 
 <section class="hero sub" aria-labelledby="h-hero">
   <div class="wrap">
-    <div class="hero-split">
+    <div class="hero-split a-solo">
       <div class="hero-copy">
         <h1 id="h-hero">Your Square sales in MYOB or Xero, automatically.</h1>
         <p class="strap">Every night PayKicker posts each Square shop's day into MYOB or Xero: the sales with their GST, the payments, and each payout with Square's fees. Checked against Square's own totals to the cent.</p>
@@ -110,14 +112,40 @@
         <p class="lp-free">Free up to 60 orders a month. <span>No card to start.</span></p>
         <p class="fine-dim">MYOB or Xero stays your books. PayKicker only reads from Square and never moves money.</p>
       </div>
+    </div>
+  </div>
+</section>
 
-      <div class="hero-shot">
-        <!-- The real Sales > Day Summaries screen, the whole capture, from the app harness (synthetic data).
-             Provenance: /screens/sales-days.json -->
-        <figure class="shot fit" style="--ar:1144/972">
-          <figcaption class="shot-bar"><i aria-hidden="true"><span></span></i>Sales · Day summaries, October<span class="sb-r">Example data</span></figcaption>
-          <div class="win"><img src="/screens/sales-days.webp" width="1144" height="972" alt="PayKicker Sales screen, Day Summaries, example data: Square and MYOB connected for one shop, October's orders, net sales, GST and takings, and each day with its sales, refunds, GST, card and cash, most posted to MYOB with their invoice numbers." decoding="async"></div>
+<section class="door door-square a-door" aria-labelledby="h-day">
+  <div class="wrap door-head">
+    <h2 id="h-day">Every Square day lands in MYOB or Xero as one sales invoice.</h2>
+    <p>Sales, refunds, GST, card and cash, matched to Square's own totals before anything is posted. A day that doesn't add up waits for you instead.</p>
+  </div>
+  <div class="theatre" data-theatre>
+    <div class="t-pin">
+      <div class="wrap t-grid">
+        <figure class="t-shot">
+          <img src="/screens/sales-days.webp" width="1144" height="972" loading="lazy" decoding="async" alt="The same Day Summaries screen, example data: each October day's orders, sales, refunds, GST, card and cash, with its MYOB invoice number once posted.">
+          <figcaption><span>Sales · Day summaries, October</span><span class="ex">Example data</span></figcaption>
         </figure>
+        <div class="mech" aria-label="How a Square day becomes a sales invoice, example data">
+          <p class="m-from">From Square, High Street Shop</p>
+          <ol class="m-rows">
+            <li style="--i:0">
+              <p class="raw"><span class="r-a">Thu 8 Oct</span><span class="r-b">43 orders</span><b>$1,873.00</b></p>
+              <p class="coded"><span class="c-k">MYOB #1201</span><span>GST $136.22</span><span>Card $1,558.36</span><span>Cash $337.14</span><span class="c-ok">Posted</span></p>
+            </li>
+            <li style="--i:1">
+              <p class="raw"><span class="r-a">Wed 7 Oct</span><span class="r-b">46 orders, one refund</span><b>$1,946.00</b></p>
+              <p class="coded"><span class="c-k">MYOB #1202</span><span>Refunds −$25.00</span><span>GST $141.53</span><span>Card $1,619.22</span><span class="c-ok">Posted</span></p>
+            </li>
+            <li style="--i:2">
+              <p class="raw"><span class="r-a">Tue 6 Oct</span><span class="r-b">49 orders</span><b>$2,019.00</b></p>
+              <p class="coded"><span class="c-k">Not posted</span><span>Tenders and orders don't add up</span><span class="c-hold">Needs you</span></p>
+            </li>
+          </ol>
+          <p class="m-to">Each payout is settled too, with Square's fees on their own account.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -125,7 +153,7 @@
 
 <section class="lp-sec" id="how" aria-labelledby="h-how">
   <div class="wrap">
-    <h2 id="h-how" class="sec-h">Set it up once. Then every day posts by itself.</h2>
+    <h2 id="h-how" class="sec-h">Set it up once and every day posts by itself.</h2>
     <ol class="rows steps">
       <li><h3 class="h3">Start free with MYOB or Xero</h3><p>Sign up and connect your MYOB or Xero file in the same step. It takes about two minutes.</p></li>
       <li><h3 class="h3">Connect Square</h3><p>Sign in to Square and press Allow. Then press Set it up for me on each shop: PayKicker finds the Square accounts in your file, or makes the missing ones after asking.</p></li>
@@ -265,7 +293,7 @@
 <footer class="foot lp-foot">
   <div class="wrap">
     <div class="legal">
-      <p class="legal-id"><img src="/paykicker-logo-reversed.svg" alt="PayKicker" width="106" height="16"><b>PAYKICKER PTY LTD · ABN 91 700 949 944</b></p>
+      <p class="legal-id"><img src="/paykicker-logo.svg" alt="PayKicker" width="106" height="16"><b>PAYKICKER PTY LTD · ABN 91 700 949 944</b></p>
       <div>
         <p>Melbourne, Victoria. Software, not tax or accounting advice: check your own GST treatment with your accountant.</p>
         <p class="lp-links"><a href="tel:+61340616223">(03) 4061 6223</a><a href="mailto:operations@paykicker.com.au">operations@paykicker.com.au</a><a href="/privacy">Privacy Policy</a><a href="/terms">Terms</a></p>
