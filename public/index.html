@@ -30,8 +30,8 @@
 
 <link rel="preload" href="/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/public-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/home-a.css?v=1">
-<script src="/js/home-a.js?v=1" defer></script>
+<link rel="stylesheet" href="/css/home-a.css?v=2">
+<script src="/js/home-a.js?v=2" defer></script>
 <noscript><style>.door-panel:not(.is-on){display:block;margin-top:40px}.door-tab::after{display:none}</style></noscript>
 
 <!-- Google Analytics 4 -->
@@ -371,8 +371,7 @@
       <div class="f-grid">
         <label>Your name *<input required name="name" autocomplete="name"></label>
         <label>Company *<input required name="company" autocomplete="organization"></label>
-        <label>Email *<input required type="email" name="email" autocomplete="email"></label>
-        <label>Phone<input type="tel" name="phone" autocomplete="tel"></label>
+        <label class="full">Email *<input required type="email" name="email" autocomplete="email"></label>
         <fieldset class="picks full">
           <legend>What are you after? <small>Tick any</small></legend>
           <div class="opts">
@@ -391,13 +390,19 @@
             <label class="pick"><input type="radio" name="payroll_software" value="Other" data-key="other"><span>Other</span></label>
           </div>
         </fieldset>
-        <label>How many people on the tools?
-          <select name="headcount">
-            <option>Under 20</option><option>20–50</option><option>50–100</option><option>100–200</option><option>200+</option>
-          </select>
-        </label>
-        <label>Your enterprise agreement (crews only)<input name="agreement" placeholder="e.g. CFMEU VIC pattern EBA 2024–2027"></label>
-        <label class="full">What's taking the time?<textarea name="pain" rows="3" placeholder="Bills, the pay run, Square, the bank feed…"></textarea></label>
+        <details class="more full" id="f-more" open>
+          <summary>Add more detail <small>optional</small></summary>
+          <div class="f-grid more-grid">
+          <label>Phone<input type="tel" name="phone" autocomplete="tel"></label>
+          <label>How many people on the tools?
+            <select name="headcount">
+              <option>Under 20</option><option>20–50</option><option>50–100</option><option>100–200</option><option>200+</option>
+            </select>
+          </label>
+          <label>Your enterprise agreement (crews only)<input name="agreement" placeholder="e.g. CFMEU VIC pattern EBA 2024–2027"></label>
+          <label class="full">What's taking the time?<textarea name="pain" rows="3" placeholder="Bills, the pay run, Square, the bank feed…"></textarea></label>
+          </div>
+        </details>
       </div>
       <div class="h-captcha" data-captcha="true"></div>
       <button type="submit" id="demoBtn" class="btn go big">Book a demo</button>

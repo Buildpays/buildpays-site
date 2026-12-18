@@ -221,6 +221,14 @@ figcaption .ex{color:var(--ink-3);font-weight:400}
 .pick input{accent-color:var(--ink);width:18px;height:18px;margin:0;flex:none}
 .pick span{display:flex;flex-direction:column}
 .pick small{color:var(--ink-3);font-size:.8125rem}
+.more{border-top:1px solid var(--rule);padding-top:2px}
+.more summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:46px;font-size:.9375rem;font-weight:600;color:var(--ink);cursor:pointer}
+.more summary::-webkit-details-marker{display:none}
+.more summary::before{content:"";width:16px;height:16px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 5v14M5 12h14' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 5v14M5 12h14' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .3s var(--ease)}
+.more[open] summary::before{transform:rotate(45deg)}
+.more summary small{font-weight:400;color:var(--ink-3)}
+.more-grid{margin-top:8px}
+@media (min-width:641px){.more{border-top:0;padding-top:0}.more summary{display:none}.more-grid{margin-top:0}}
 .h-captcha{margin-top:22px}
 #demoBtn{margin-top:24px}
 #demoMsg{margin-top:12px;font-size:.9375rem}
@@ -254,11 +262,14 @@ figcaption .ex{color:var(--ink-3);font-weight:400}
   .door-tab .dt-for{font-size:.75rem;white-space:normal}
   .door-panel{margin-top:20px}
   .t-grid,.theatre-phone .t-grid{grid-template-columns:minmax(0,1fr);gap:18px}
-  .t-shot,.theatre-phone .t-shot{transform:none;width:min(100%,calc(34svh * var(--ar)));padding:12px 12px 8px;border-radius:18px}
-  .t-phone{width:min(100%,calc(34svh * var(--ar)))!important}
-  .t-phone figcaption{flex-direction:column;gap:2px}
-  .theatre{height:210vh}
-  .t-pin{align-items:flex-start;height:auto;min-height:calc(100svh - var(--nav-h));padding-block:14px 18px;overflow:visible}
+  /* Phones: no pin and no scroll spacer; the screen sits large and whole with its coded lines right under it.
+     The rows still resolve as they come into view (js/home-a.js, narrow mode). */
+  .theatre{height:auto}
+  .t-pin{position:static;height:auto;min-height:0;overflow:visible;display:block}
+  .t-shot,.theatre-phone .t-shot{transform:none;width:100%;padding:12px 12px 8px;border-radius:18px}
+  .t-phone,.theatre-phone .t-phone{width:min(78%,360px);padding:14px 14px 8px}
+  .t-phone figcaption{flex-wrap:wrap;gap:2px 12px}
+  .mech{margin-top:6px}
   .m-rows{margin-top:8px}
   .m-rows li{padding:9px 0 10px}
   .raw{font-size:.875rem}
@@ -280,8 +291,20 @@ figcaption .ex{color:var(--ink-3);font-weight:400}
   .tiers-5>div:first-child{grid-column:1/-1}
   .tiers-5>div:first-child~div:nth-child(odd){padding-left:14px;border-left:1px solid var(--rule)}
   .tiers-5>div:nth-child(even){padding-left:0;border-left:0}
-  .f-grid{grid-template-columns:minmax(0,1fr)}
-  .three .opts{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .talk{padding-block:72px 64px}
+  .talk-side>p{margin-top:16px}
+  .self{margin-top:28px;padding-top:18px}
+  .form{padding:18px 16px 20px;border-radius:18px}
+  .f-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  .f-grid>label{gap:5px;font-size:.8125rem}
+  .form input:not([type=checkbox]):not([type=radio]),.form select,.form textarea{min-height:44px;padding:9px 12px}
+  .picks legend{margin-bottom:7px;font-size:.8125rem}
+  .opts,.three .opts{display:flex;flex-wrap:wrap;gap:6px}
+  .pick{min-height:38px;padding:6px 12px 6px 10px;border-radius:999px;font-size:.875rem;gap:7px}
+  .pick input{width:16px;height:16px}
+  .pick small{display:none}
+  .h-captcha{margin-top:16px}
+  #demoBtn{margin-top:16px;width:100%}
   .f-cols{grid-template-columns:minmax(0,1fr);gap:0}
   .f-col{border-bottom:1px solid var(--rule-2)}
   .f-col summary{pointer-events:auto;min-height:52px;margin:0;cursor:pointer}

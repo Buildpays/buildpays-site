@@ -88,6 +88,7 @@
   /* 3. the theatre */
   var tracks = Array.prototype.slice.call(doc.querySelectorAll("[data-theatre]"));
   var still = matchMedia("(prefers-reduced-motion: reduce)");
+  var narrow = matchMedia("(max-width:1080px)"); // phones: no pin; rows resolve as the coded lines come into view
   var ticking = false, geo = [];
 
   function measure() {
@@ -103,6 +104,17 @@
     if (nav) nav.classList.toggle("scrolled", window.scrollY > 8);
     if (still.matches) { tracks.forEach(function (t) { t.style.removeProperty("--p"); }); return; }
     var y = window.scrollY, vh = window.innerHeight;
+    if (narrow.matches) {
+      for (var k = 0; k < geo.length; k++) {
+        var m = geo[k].el.querySelector(".mech");
+        if (!m || !geo[k].h) continue;
+        var r = m.getBoundingClientRect();
+        var q = (vh * 0.92 - r.top) / (r.height + vh * 0.05);
+        q = q < 0 ? 0 : q > 1 ? 1 : q;
+        geo[k].el.style.setProperty("--p", q.toFixed(4));
+      }
+      return;
+    }
     for (var i = 0; i < geo.length; i++) {
       var g = geo[i];
       if (!g.h) continue;
@@ -117,6 +129,13 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", measure);
   window.addEventListener("load", measure);
-  if (still.addEventListener) still.addEventListener("change", measure);
+  if (still.addEventListener) { still.addEventListener("change", measure); narrow.addEventListener("change", measure); }
+
+  /* the enquiry form: on a phone the optional fields sit behind "Add more detail"; wider, they are always open.
+     Every field stays in the form either way, so a send carries exactly the same names as before. */
+  var more = doc.getElementById("f-more"), formNarrow = matchMedia("(max-width:640px)");
+  function foldMore() { if (more) more.open = !formNarrow.matches; }
+  foldMore();
+  if (formNarrow.addEventListener) formNarrow.addEventListener("change", foldMore);
   measure();
 })();
