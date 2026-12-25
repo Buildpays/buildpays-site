@@ -29,13 +29,25 @@ TPL = pathlib.Path(__file__).resolve().parent / "shell"
 BLOCKS = ("nav", "footer")
 
 # The Google Ads landing pages (15 Dec 2026): the header's "Start free" goes straight to the app's sign-up for the ad's
-# product. The footer's crew "Book a demo" stays on /construction. Every other page keeps the template as is.
+# product. The footer's crew "Book a demo" stays on /construction; FOOT_DEMO (25 Dec 2026, the 19 Dec redesign had
+# dropped it) adds a "Book a demo" at the top of the footer's "For any business" column that opens the ad product's
+# own demo form. Every other page keeps the template as is.
 START = b'<a class="btn go" href="/pricing">Start free</a>'
 SIGNUP = "https://app.paykicker.com.au/signup?for="
 AD_PAGES = {
     "/ap-automation": SIGNUP + "invoices",
     "/compare/lightyear-alternative": SIGNUP + "invoices",
+    "/compare/traild-alternative": SIGNUP + "invoices",
     "/compare/amaka-alternative": SIGNUP + "square&amp;offer=switch",
+}
+
+FOOT_ANY = b'<ul aria-labelledby="f-any">'
+FOOT_DEMO = {
+    "/ap-automation": "#contact",
+    "/square-sync": "#contact",
+    "/compare/lightyear-alternative": "/ap-automation#contact",
+    "/compare/traild-alternative": "/ap-automation#contact",
+    "/compare/amaka-alternative": "/square-sync#contact",
 }
 
 
@@ -56,6 +68,10 @@ def render(name: str, page: bytes, path: str, eol: bytes) -> bytes:
         if START not in t:
             raise SystemExit(f"shell/nav.html no longer carries {START.decode()}: update AD_PAGES in shell.py")
         t = t.replace(START, f'<a class="btn go" href="{AD_PAGES[path]}" rel="noopener">Start free</a>'.encode())
+    if path in FOOT_DEMO and name == "footer":
+        if FOOT_ANY not in t:
+            raise SystemExit(f"shell/footer.html no longer carries {FOOT_ANY.decode()}: update FOOT_DEMO in shell.py")
+        t = t.replace(FOOT_ANY, FOOT_ANY + f'<li><a href="{FOOT_DEMO[path]}">Book a demo</a></li>'.encode(), 1)
     href = f'href="{path}"'.encode()
     t = t.replace(href + b">", href + b' aria-current="page">')
     return t.replace(b"\n", eol)
