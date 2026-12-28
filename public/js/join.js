@@ -19,7 +19,7 @@
       cost: '$0 up to 60 orders a month; $9.99 up to 500; $29.99 unlimited; any number of shops',
       pitch: 'Square sales sync: each shop’s day posted every night. Free up to 60 orders a month.',
       soon: 'Square sales sync opens soon.',
-      href: '/integrations#square-myob'
+      href: '/square-sales'
     }
   };
 
@@ -110,6 +110,7 @@
       a.removeAttribute('aria-disabled');
       a.href = url(sent, via === 'email' ? null : via);
     });
+    if (window.pkTagLinks) window.pkTagLinks();   // js/gtag.js: the visit's ad or email words, on the links just rebuilt
     note.textContent = !MULTI && on.length > 1
       ? PLANS[on[1]].name + ' is added after sign-up for now: you sign up with ' + PLANS[on[0]].name.toLowerCase() + ' first.'
       : '';

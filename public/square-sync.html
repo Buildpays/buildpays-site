@@ -16,6 +16,7 @@
      competes with /guides/square-to-myob or /integrations; the header is the logo and the phone only, on purpose.
      The page has no shell markers: scripts/shell.py leaves it alone (its --check lists it as "legacy", which is expected).
      Every Start free is a plain link to app.paykicker.com.au/signup, so js/gtag.js counts the click as "Start free click".
+     Its links carry no ad words of their own (29 Dec 2026): js/gtag.js puts on the visit's, so a visit that is no ad is not called one.
      The demo form at the foot (#contact, 15 Dec 2026) is the home page's.
      Facts checked against the app repo (origin/main, 23 Nov 2026): _shared/squareTiers.js (bands), _shared/switchOffer.js
      (the switch offer), _shared/square/post.js + postingStart.js + failMail.js (what posts, when, retries), screens/Signup.jsx
@@ -38,7 +39,7 @@
 <link rel="stylesheet" href="/css/a-parts.css?v=3">
 <script src="/js/board.js?v=17"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4DGX8VDBNH"></script>
-<script src="/js/gtag.js?v=2"></script>
+<script src="/js/gtag.js?v=3"></script>
 <script src="/js/pixels.js"></script>
 <style>
 /* Page-only: the ad landing page's slim header and footer, the call line, the lists. Tokens from board.css. */
@@ -105,7 +106,7 @@
   <div class="wrap">
     <div class="hs-mid"><h1 id="h-hero">Your Square sales in MYOB or Xero, <span class="nb"><span class="pen pen-line">automatically</span>.</span></h1>
       <p class="say"><b>Every night, each shop's day goes in as one sales invoice,</b> checked against Square's own totals to the cent.</p>
-      <p class="go-row"><a class="btn go big" href="https://app.paykicker.com.au/signup?for=square&amp;utm_source=google&amp;utm_medium=cpc&amp;utm_campaign=square-sync&amp;utm_content=lp" rel="noopener">Start free</a><a class="tl" href="tel:+61340616223">or call (03)&nbsp;4061&nbsp;6223</a></p>
+      <p class="go-row"><a class="btn go big" href="https://app.paykicker.com.au/signup?for=square" rel="noopener">Start free</a><a class="tl" href="tel:+61340616223">or call (03)&nbsp;4061&nbsp;6223</a></p>
       <p class="fine">Free up to 60 orders a month. No card to start. PayKicker only reads from Square and never moves money.</p></div>
     <figure class="v v-days">
         <span class="sheet s1"><picture><source media="(max-width:640px)" srcset="/hand/day-card.webp" width="1076" height="384"><img src="/hand/days.webp" width="2262" height="610" fetchpriority="high" decoding="async" alt="PayKicker Day Summaries, example data: each day's orders, sales, refunds, GST, card and cash, posted to MYOB with its invoice number."></picture></span><i class="ring" aria-hidden="true"></i><span class="hnote n1">posted while you slept</span><svg class="arr a1" aria-hidden="true"><use href="/hand/pen.svg#swoop"/></svg>
@@ -164,7 +165,7 @@
         </tbody>
       </table>
       <p class="note-dim">Billed monthly, stop any time. No card to start: PayKicker shows you the price and asks for a card before anything costs money.</p>
-      <p class="lp-switch"><b>Switching from another Square sync app?</b> Get 50% off your first 3 paid months, and we'll set it up with you for free. <a href="https://app.paykicker.com.au/signup?for=square&amp;offer=switch&amp;utm_source=google&amp;utm_medium=cpc&amp;utm_campaign=square-sync&amp;utm_content=lp-switch" rel="noopener">Switch with 50% off</a></p>
+      <p class="lp-switch"><b>Switching from another Square sync app?</b> Get 50% off your first 3 paid months, and we'll set it up with you for free. <a href="https://app.paykicker.com.au/signup?for=square&amp;offer=switch" rel="noopener">Switch with 50% off</a></p>
     </div>
   </div>
 </section><section class="faq" id="faq" aria-labelledby="h-faq">
@@ -187,7 +188,7 @@
       <p>Connect MYOB or Xero and Square, and tonight's sales go in by themselves. No card to start.</p>
     </div>
     <div class="acts lp-acts">
-      <a class="btn go big" href="https://app.paykicker.com.au/signup?for=square&amp;utm_source=google&amp;utm_medium=cpc&amp;utm_campaign=square-sync&amp;utm_content=lp" rel="noopener">Start free</a>
+      <a class="btn go big" href="https://app.paykicker.com.au/signup?for=square" rel="noopener">Start free</a>
       <a class="lp-call" href="tel:+61340616223">or call (03)&nbsp;4061&nbsp;6223</a>
     </div>
   </div>
