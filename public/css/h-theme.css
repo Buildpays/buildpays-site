@@ -86,3 +86,4 @@ mark.hi,.hi{background:none;color:var(--orange)}
 .lost h1 .nb{display:inline}
 .lost h1 .pen{display:inline-block}
 #vs mark.hi{background:none;box-shadow:none;color:var(--orange)}
+.acc-hero h1 .bm-i:not(.bm-only){margin-right:.3em}

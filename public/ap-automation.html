@@ -97,9 +97,9 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@700&amp;display=swap">
-<link rel="stylesheet" href="/css/h-theme.css?v=3">
-<link rel="stylesheet" href="/css/h-parts.css?v=3">
-<script src="/js/h-marks.js?v=1" defer></script>
+<link rel="stylesheet" href="/css/h-theme.css?v=4">
+<link rel="stylesheet" href="/css/h-parts.css?v=5">
+<script src="/js/h-marks.js?v=2" defer></script>
 </head>
 <body>
 <!-- shell:nav -->
@@ -168,14 +168,22 @@
 
 <section class="hs" id="checked" aria-labelledby="h-checked">
   <div class="wrap hs-grid">
-    <div><h2 id="h-checked">Two readers check every <span class="nb"><span class="pen pen-ring">figure</span>.</span></h2>
-      <p class="say"><b>The bill is read twice before you see it.</b> The supplier is matched by ABN, and each line is coded the way you coded them last time.</p></div>
-    <figure class="v v-strips"><span class="sheet "><img src="/hand/check.webp" width="1150" height="140" loading="lazy" decoding="async" alt="PayKicker's checks on the bill: nothing unusual, not a duplicate, ABN valid, GST reconciles, read cleanly."></span><p class="hnote"><svg class="arr " aria-hidden="true"><use href="/hand/pen.svg#up"/></svg>all clear, so it moves on</p><span class="sheet" style="--t:1deg"><img src="/hand/lines.webp" width="1130" height="748" loading="lazy" decoding="async" alt="The same bill in PayKicker, example data: each of its four lines coded to an account, a job and GST."></span></figure>
+    <div><h2 id="h-checked">Smart algorithms check every <span class="nb"><span class="pen pen-ring">figure</span>.</span></h2>
+      <p class="say"><b>Each invoice is read and cross-checked before you see it:</b> the totals, the GST, the ABN and whether you already have it.</p></div>
+    <figure class="v v-strips v-check"><span class="sheet "><img src="/hand/paper.webp" width="904" height="674" loading="lazy" decoding="async" alt="A supplier's PDF tax invoice, example data: Northside Timber &amp; Hardware, INV-20955, four lines of framing, ply, form oil and nails."></span><span class="sheet over"><img src="/hand/check.webp" width="1150" height="140" loading="lazy" decoding="async" alt="PayKicker's checks on the bill: nothing unusual, not a duplicate, ABN valid, GST reconciles, read cleanly."></span><p class="hnote"><svg class="arr " aria-hidden="true"><use href="/hand/pen.svg#up"/></svg>all clear, so it moves on</p></figure>
+  </div>
+</section>
+
+<section class="hs" id="learns" aria-labelledby="h-learns">
+  <div class="wrap hs-grid flip">
+    <div><h2 id="h-learns">They learn <span class="nb"><span class="pen pen-hi">your choices</span>.</span></h2>
+      <p class="say"><b>Every bill you code teaches PayKicker your way.</b> The next one from that supplier comes in with your account, job and GST already picked, so there is less and less to change.</p></div>
+    <figure class="v v-strips"><span class="sheet" style="--t:1deg"><img src="/hand/lines.webp" width="1130" height="748" loading="lazy" decoding="async" alt="The same bill in PayKicker, example data: each of its four lines coded to an account, a job and GST."></span><p class="hnote"><svg class="arr " aria-hidden="true"><use href="/hand/pen.svg#up"/></svg>picked the way you picked last time</p></figure>
   </div>
 </section>
 
 <section class="hs" id="approve" aria-labelledby="h-approve">
-  <div class="wrap hs-grid flip">
+  <div class="wrap hs-grid">
     <div><h2 id="h-approve">The right person says <span class="nb"><span class="pen pen-line">yes</span>.</span></h2>
       <p class="say"><b>Approve, hold or reject, with the PDF beside the figures.</b> Each approver has their own limit.</p></div>
     <figure class="v v-strips"><span class="sheet" style="--t:-2deg"><img src="/hand/say-yes.webp" width="832" height="100" loading="lazy" decoding="async" alt="The three buttons an approver sees, example data: Approve your part $1,796.30, Hold, Reject."></span><p class="hnote"><svg class="arr " aria-hidden="true"><use href="/hand/pen.svg#up"/></svg>one press, then it's in Xero or MYOB</p><span class="sheet" style="--t:1.5deg"><img src="/screens/card-invoice.webp" width="1120" height="839" loading="lazy" decoding="async" alt="The tax invoice panel, example data: $1,796.30 split over two accounts and two jobs."></span></figure>

@@ -11,8 +11,13 @@
   var els = document.querySelectorAll(".pen,.arr");
   if (!els.length || !("IntersectionObserver" in window)) return;
   document.documentElement.classList.add("pens-on");
+  // Watch what the mark belongs to, not the mark: an element clipped to nothing may never report as visible.
   var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("drawn"); io.unobserve(e.target); } });
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.querySelectorAll(".pen,.arr").forEach(function (m) { if (m.parentElement === e.target) m.classList.add("drawn"); });
+      io.unobserve(e.target);
+    });
   }, { rootMargin: "0px 0px -12% 0px" });
-  els.forEach(function (e) { io.observe(e); });
+  els.forEach(function (e) { io.observe(e.parentElement); });
 })();
