@@ -58,61 +58,55 @@ window.PK_SIGNUP_LABEL = "6qQOCPWXrqodEL-b2odF";   // "Start free click" (Google
 })();
 
 /* ---------------------------------------------------------------------------
-   The ad click's tags ride onto every sign-up link (15 Dec 2026: 33 ad clicks, 0 leads, and no way to tell an ad
-   sign-up from any other). The tags come from this page's address when it carries any (utm_*, gclid, or another
-   ad click id), else from the session's attribution that js/lead.js keeps in sessionStorage "bp_attribution", so a
-   visitor who clicks around first still takes them along. A link that already names a utm_source keeps its own
-   (square-sync's hard-coded ones). Changes hrefs only; the click handler above reads a.href as before. Never throws.
+   Where a visitor came from rides onto every sign-up link (15 Dec 2026; rebuilt 29 Dec 2026 with the app's pass 1395, which says it
+   in PayKicker's own "New sign-up" email). Kept in sessionStorage from the first page, so clicking around keeps it:
+     pk_tags   the ad's or email's words on the address (utm_*, and Google's click number: gclid, or gbraid / wbraid on an iPhone).
+               A later address with such words replaces them; a later plain address does not. A Google ad with a click number and no
+               words is said as google / cpc.
+     pk_first  who sent them and where they landed, "www.google.com /square-sales": the host and the path only, never the rest of
+               either address.
+   A link that already names a utm_source keeps its own words, and still gets the click number. Changes hrefs only; the click
+   handler above reads a.href as before. Never throws.
 --------------------------------------------------------------------------- */
 (function () {
   "use strict";
-  var KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid"];
-  var CLICK_IDS = ["utm_source", "gclid", "fbclid", "ttclid", "li_fat_id"];   // lead.js's "tagged": this address wins over the stored one
-  function pick(get) {
-    var out = null;
-    for (var i = 0; i < KEYS.length; i++) {
-      var v = get(KEYS[i]);
-      if (v) { out = out || {}; out[KEYS[i]] = String(v).slice(0, 200); }
-    }
-    return out;
-  }
+  var WORDS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"], CLICKS = ["gclid", "gbraid", "wbraid"];
+  function get(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+  function set(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
   function tags() {
-    try {
-      var q = new URLSearchParams(location.search);
-      for (var i = 0; i < CLICK_IDS.length; i++) if (q.get(CLICK_IDS[i])) return pick(function (k) { return q.get(k); });
-    } catch (e) {}
-    try {
-      var s = JSON.parse(sessionStorage.getItem("bp_attribution") || "null");
-      if (s && typeof s === "object") return pick(function (k) { return s[k]; });
-    } catch (e) {}
-    return null;
+    var out = null, q = new URLSearchParams(location.search);
+    WORDS.concat(CLICKS).forEach(function (k) { var v = q.get(k); if (v) { out = out || {}; out[k] = String(v).slice(0, 200); } });
+    if (!out && q.get("gad_source")) out = {};                       // an ad whose click number was taken off the address
+    if (out) {
+      if (!out.utm_source && (out.gclid || out.gbraid || out.wbraid || q.get("gad_source"))) { out.utm_source = "google"; out.utm_medium = "cpc"; }
+      set("pk_tags", JSON.stringify(out));
+      return out;
+    }
+    try { var kept = JSON.parse(get("pk_tags") || "null"); if (kept && typeof kept === "object") return kept; } catch (e) {}
+    return {};
   }
-  /* No ad or email tag: say who sent them and where they landed, "google.com /square-sales" (29 Dec 2026). The host and the
-     path only, never the rest of the address. Kept for the session from the first page, so clicking around keeps it. */
   function first() {
-    var K = "pk_first", v = null;
-    try { v = sessionStorage.getItem(K); } catch (e) {}
+    var v = get("pk_first");
     if (v) return v;
     var host = "";
     try { host = document.referrer ? new URL(document.referrer).hostname : ""; } catch (e) {}
     if (host === location.hostname) host = "";
     v = (host + " " + location.pathname.slice(0, 80)).trim();
-    try { sessionStorage.setItem(K, v); } catch (e) {}
+    set("pk_first", v);
     return v;
   }
   function decorate() {
     try {
-      var from = first(), t = tags() || (from ? { from: from } : null);
-      if (!t) return;
-      var links = document.querySelectorAll('a[href^="https://app.paykicker.com.au/signup"]');
-      for (var i = 0; i < links.length; i++) {
+      var t = tags(), from = first();
+      document.querySelectorAll('a[href^="https://app.paykicker.com.au/signup"]').forEach(function (a) {
         try {
-          var u = new URL(links[i].href);
-          if (!/^\/signup(\/|$)/.test(u.pathname) || u.searchParams.get("utm_source")) continue;
-          for (var k in t) if (!u.searchParams.has(k)) u.searchParams.set(k, t[k]);
-          links[i].href = u.toString();
+          var u = new URL(a.href), own = !!u.searchParams.get("utm_source");
+          if (!/^\/signup(\/|$)/.test(u.pathname)) return;
+          WORDS.concat(CLICKS).forEach(function (k) { if (t[k] && !u.searchParams.has(k) && !(own && WORDS.indexOf(k) > -1)) u.searchParams.set(k, t[k]); });
+          if (from && !u.searchParams.has("from")) u.searchParams.set("from", from);
+          a.href = u.toString();
         } catch (e) {}
-      }
+      });
     } catch (e) {}
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", decorate);
