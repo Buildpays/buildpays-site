@@ -24,7 +24,7 @@ gtag("config", "G-4DGX8VDBNH");
    Leave them empty and nothing happens: no extra network call, no console error.
    The CSP already allows googletagmanager.com, so no header change is needed.
 --------------------------------------------------------------------------- */
-window.PK_ADS_ID = "AW-18538204607";   // PayKicker's own Google Ads account 306-175-8733 (27 Oct 2026; was the Yo More account)   // e.g. "AW-0000000000"
+window.PK_ADS_ID = "AW-18538204607";   // PayKicker's own Google Ads account 306-175-8733   // e.g. "AW-0000000000"
 
 if (window.PK_ADS_ID) {
   gtag("config", window.PK_ADS_ID);
