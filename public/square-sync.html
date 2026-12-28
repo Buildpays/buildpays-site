@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/paykicker-icon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/paykicker-icon-180.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#fafaf8">
+<meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://paykicker.com.au/square-sync">
 <!-- Google Ads landing page (campaign "Square sync - Search"). Kept out of search, the sitemap and the nav so it never
      competes with /guides/square-to-myob or /integrations; the header is the logo and the phone only, on purpose.
@@ -37,7 +37,6 @@
 <link rel="stylesheet" href="/css/board.css?v=1307c09c">
 <link rel="stylesheet" href="/css/a-theme.css?v=3">
 <link rel="stylesheet" href="/css/a-parts.css?v=3">
-<script src="/js/a-theatre.js?v=1" defer></script>
 <script src="/js/board.js?v=17"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4DGX8VDBNH"></script>
 <script src="/js/gtag.js?v=2"></script>
@@ -80,6 +79,11 @@
   .lp-acts .btn.go{width:100%}
 }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@700&amp;display=swap">
+<link rel="stylesheet" href="/css/h-theme.css?v=1">
+<link rel="stylesheet" href="/css/h-parts.css?v=1">
+<script src="/js/h-marks.js?v=1" defer></script>
 </head>
 <body>
 <svg class="sprite" aria-hidden="true" focusable="false">
@@ -98,62 +102,29 @@
 </header>
 
 <main id="main">
-
-<section class="hero sub" aria-labelledby="h-hero">
+<section class="hs hs-hero" aria-labelledby="h-hero">
   <div class="wrap">
-    <div class="hero-split a-solo">
-      <div class="hero-copy">
-        <h1 id="h-hero">Your Square sales in MYOB or Xero, automatically.</h1>
-        <p class="strap">Every night PayKicker posts each Square shop's day into MYOB or Xero: the sales with their GST, the payments, and each payout with Square's fees. Checked against Square's own totals to the cent.</p>
-        <div class="lp-acts">
-          <a class="btn go big" href="https://app.paykicker.com.au/signup?for=square&amp;utm_source=google&amp;utm_medium=cpc&amp;utm_campaign=square-sync&amp;utm_content=lp" rel="noopener">Start free</a>
-          <a class="lp-call" href="tel:+61340616223">or call (03)&nbsp;4061&nbsp;6223</a>
-        </div>
-        <p class="lp-free">Free up to 60 orders a month. <span>No card to start.</span></p>
-        <p class="fine-dim">MYOB or Xero stays your books. PayKicker only reads from Square and never moves money.</p>
-      </div>
-    </div>
+    <div class="hs-mid"><h1 id="h-hero">Your Square sales in MYOB or Xero, <span class="nb"><span class="pen pen-line">automatically</span>.</span></h1>
+      <p class="say"><b>Every night, each shop's day goes in as one sales invoice,</b> checked against Square's own totals to the cent.</p>
+      <p class="go-row"><a class="btn go big" href="https://app.paykicker.com.au/signup?for=square&amp;utm_source=google&amp;utm_medium=cpc&amp;utm_campaign=square-sync&amp;utm_content=lp" rel="noopener">Start free</a><a class="tl" href="tel:+61340616223">or call (03)&nbsp;4061&nbsp;6223</a></p>
+      <p class="fine">Free up to 60 orders a month. No card to start.</p></div>
+    <figure class="v v-days">
+        <span class="sheet s1"><img src="/hand/days.webp" width="2262" height="610" fetchpriority="high" decoding="async" alt="PayKicker Day Summaries, example data: each day's orders, sales, refunds, GST, card and cash, posted to MYOB with its invoice number."></span><span class="hnote n1">posted while you slept</span><svg class="arr a1" aria-hidden="true"><use href="/hand/pen.svg#drop"/></svg>
+        <span class="sheet s2"><img src="/hand/warn.webp" width="1480" height="122" loading="lazy" decoding="async" alt="A held day, example data: one day summary needs attention, Tuesday 6 October doesn't add up."></span><span class="hnote n2">doesn't add up? It waits for you</span><svg class="arr a2" aria-hidden="true"><use href="/hand/pen.svg#swoop"/></svg>
+        <figcaption>Real screens, example data</figcaption></figure>
   </div>
 </section>
 
-<section class="door door-square a-door" aria-labelledby="h-day">
-  <div class="wrap door-head">
-    <h2 id="h-day">Every Square day lands in MYOB or Xero as one sales invoice.</h2>
-    <p>Sales, refunds, GST, card and cash, matched to Square's own totals before anything is posted. A day that doesn't add up waits for you instead.</p>
-  </div>
-  <div class="theatre" data-theatre>
-    <div class="t-pin">
-      <div class="wrap t-grid">
-        <figure class="t-shot">
-          <img src="/screens/sales-days.webp" width="1144" height="972" loading="lazy" decoding="async" alt="The same Day Summaries screen, example data: each October day's orders, sales, refunds, GST, card and cash, with its MYOB invoice number once posted.">
-          <figcaption><span>Sales · Day summaries, October</span><span class="ex">Example data</span></figcaption>
-        </figure>
-        <div class="mech" aria-label="How a Square day becomes a sales invoice, example data">
-          <p class="m-from">From Square, High Street Shop</p>
-          <ol class="m-rows">
-            <li style="--i:0">
-              <p class="raw"><span class="r-a">Thu 8 Oct</span><span class="r-b">43 orders</span><b>$1,873.00</b></p>
-              <p class="coded"><span class="c-k">MYOB #1201</span><span>GST $136.22</span><span>Card $1,558.36</span><span>Cash $337.14</span><span class="c-ok">Posted</span></p>
-            </li>
-            <li style="--i:1">
-              <p class="raw"><span class="r-a">Wed 7 Oct</span><span class="r-b">46 orders, one refund</span><b>$1,946.00</b></p>
-              <p class="coded"><span class="c-k">MYOB #1202</span><span>Refunds −$25.00</span><span>GST $141.53</span><span>Card $1,619.22</span><span class="c-ok">Posted</span></p>
-            </li>
-            <li style="--i:2">
-              <p class="raw"><span class="r-a">Tue 6 Oct</span><span class="r-b">49 orders</span><b>$2,019.00</b></p>
-              <p class="coded"><span class="c-k">Not posted</span><span>Tenders and orders don't add up</span><span class="c-hold">Needs you</span></p>
-            </li>
-          </ol>
-          <p class="m-to">Each payout is settled too, with Square's fees on their own account.</p>
-        </div>
-      </div>
-    </div>
+<section class="hs" id="one" aria-labelledby="h-one">
+  <div class="wrap hs-grid">
+    <div><h2 id="h-one">One day, <span class="nb"><span class="pen pen-hi">one invoice</span>.</span></h2>
+      <p class="say"><b>Sales, refunds, GST, card and cash, all on it.</b> Each shop goes to its own job in MYOB, or its own tracking option in Xero.</p></div>
+    <figure class="v v-mail"><span class="sheet" style="--t:2deg"><img src="/screens/card-sales.webp" width="1120" height="841" loading="lazy" decoding="async" alt="One Square day in PayKicker, example data: Thursday 8 October, sales $1,873.00, GST $136.22, posted as MYOB #1201."></span><p class="hnote" style="position:static;margin-top:1.5rem;display:flex;gap:.625rem;align-items:center"><svg class="arr" style="width:3rem;flex:none" aria-hidden="true"><use href="/hand/pen.svg#swoop"/></svg>a whole day, one invoice</p></figure>
   </div>
 </section>
-
 <section class="lp-sec" id="how" aria-labelledby="h-how">
   <div class="wrap">
-    <h2 id="h-how" class="sec-h">Set it up once and every day posts by itself.</h2>
+    <h2 id="h-how" class="sec-h">Set it up once and every day posts <span class="nb"><span class="pen pen-line">by itself</span>.</span></h2>
     <ol class="rows steps">
       <li><h3 class="h3">Start free with MYOB or Xero</h3><p>Sign up and connect your MYOB or Xero file in the same step. It takes about two minutes.</p></li>
       <li><h3 class="h3">Connect Square</h3><p>Sign in to Square and press Allow. Then press Set it up for me on each shop: PayKicker finds the Square accounts in your file, or makes the missing ones after asking.</p></li>
@@ -161,24 +132,14 @@
     </ol>
   </div>
 </section>
-
-<section class="lp-sec" id="lands" aria-labelledby="h-lands">
-  <div class="wrap">
-    <h2 id="h-lands">What lands in MYOB or Xero.</h2>
-    <ul class="lp-lands">
-      <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><b>One sales invoice per shop per day</b>, matched to Square's own totals to the cent before it posts. A day that doesn't add up is held with the reason, never posted.</span></li>
-      <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><b>GST and GST-free sales kept apart</b>, with card surcharges, tips and gift cards on their own accounts, and refunds on the day they were given.</span></li>
-      <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><b>Card takings into a Square clearing account</b>, cash into your cash account.</span></li>
-      <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><b>Each Square payout settled</b>: Square's fees on your fees account with their GST, and the payout as a transfer to your bank.</span></li>
-      <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><b>Each shop on its own job</b> in MYOB, or its own tracking option in Xero. Nothing is ever posted twice.</span></li>
-    </ul>
-  </div>
+<section class="hs done" id="lands" aria-labelledby="h-done">
+  <div class="wrap"><h2 id="h-done">What lands in <span class="nb"><span class="pen pen-wave">your books</span>.</span></h2>
+    <ul><li><svg class="arr " aria-hidden="true"><use href="/hand/pen.svg#tick"/></svg><p><b>One sales invoice per shop per day</b>Matched to Square's own totals to the cent before it posts. A day that doesn't add up is held with the reason, never posted.</p></li><li><svg class="arr " aria-hidden="true"><use href="/hand/pen.svg#tick"/></svg><p><b>GST and GST-free sales kept apart</b>With card surcharges, tips and gift cards on their own accounts, and refunds on the day they were given.</p></li><li><svg class="arr " aria-hidden="true"><use href="/hand/pen.svg#tick"/></svg><p><b>Card takings into a Square clearing account</b>Cash into your cash account.</p></li><li><svg class="arr " aria-hidden="true"><use href="/hand/pen.svg#tick"/></svg><p><b>Each Square payout settled</b>Square's fees on your fees account with their GST, and the payout as a transfer to your bank.</p></li><li><svg class="arr " aria-hidden="true"><use href="/hand/pen.svg#tick"/></svg><p><b>Each shop on its own job</b>In MYOB, or its own tracking option in Xero. Nothing is ever posted twice.</p></li></ul></div>
 </section>
-
 <section class="lp-sec" id="price" aria-labelledby="h-price">
   <div class="wrap lp-price">
     <div>
-      <h2 id="h-price">One price, by orders a month.</h2>
+      <h2 id="h-price"><span class="nb"><span class="pen pen-line">One price</span>,</span> by orders a month.</h2>
       <p class="lede">Any number of shops on every plan. Orders are counted across all of them.</p>
     </div>
     <div>
@@ -194,9 +155,7 @@
       <p class="lp-switch"><b>Switching from another Square sync app?</b> Get 50% off your first 3 paid months, and we'll set it up with you for free. <a href="https://app.paykicker.com.au/signup?for=square&amp;offer=switch&amp;utm_source=google&amp;utm_medium=cpc&amp;utm_campaign=square-sync&amp;utm_content=lp-switch" rel="noopener">Switch with 50% off</a></p>
     </div>
   </div>
-</section>
-
-<section class="faq" id="faq" aria-labelledby="h-faq">
+</section><section class="faq" id="faq" aria-labelledby="h-faq">
   <div class="wrap faq-in">
     <h2 id="h-faq">Questions.</h2>
     <div>
@@ -209,12 +168,10 @@
       <p class="indep">PayKicker is independent software and is not affiliated with or endorsed by Square, MYOB or Xero. Square is a trademark of Block, Inc., MYOB is a trademark of MYOB Technology Pty Ltd and Xero is a trademark of Xero Limited.</p>
     </div>
   </div>
-</section>
-
-<section class="band-cta" aria-labelledby="h-go">
+</section><section class="band-cta" aria-labelledby="h-go">
   <div class="wrap">
     <div>
-      <h2 id="h-go">Free up to 60 orders a month.</h2>
+      <h2 id="h-go">Free up to <span class="pen pen-line">60 orders</span> a month.</h2>
       <p>Connect MYOB or Xero and Square, and tonight's sales go in by themselves. No card to start.</p>
     </div>
     <div class="acts lp-acts">
@@ -222,14 +179,10 @@
       <a class="lp-call" href="tel:+61340616223">or call (03)&nbsp;4061&nbsp;6223</a>
     </div>
   </div>
-</section>
-
-<!-- The home page's demo form (index.html #contact), for the Square sync ad visitors: Square sales sync pre-ticked,
-     the crew-only fields (headcount, agreement) left out. js/lead.js fills the attribution fields and sends it. -->
-<section class="talk" id="contact" aria-labelledby="h-talk">
+</section><section class="talk" id="contact" aria-labelledby="h-talk">
   <div class="wrap talk-in">
     <div class="talk-side">
-      <h2 id="h-talk">Rather see it first?</h2>
+      <h2 id="h-talk">Rather <span class="pen pen-line">see it</span> first?</h2>
       <p>Thirty minutes on a call. Bring your Square account, and we post your sales into a test file in front of you.</p>
       <p class="reach">Call <a href="tel:+61340616223">(03)&nbsp;4061&nbsp;6223</a><br>or email <a href="mailto:operations@paykicker.com.au">operations@paykicker.com.au</a></p>
     </div>
@@ -286,9 +239,7 @@
       <p class="f-fine">We reply within one business day. Your details stay with us: no lists, no spam.</p>
     </form>
   </div>
-</section>
-
-</main>
+</section></main>
 
 <footer class="foot lp-foot">
   <div class="wrap">

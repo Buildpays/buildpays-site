@@ -1,0 +1,82 @@
+/* PayKicker "marked-up paperwork" look (28 Dec 2026, preview). Loads last on every page. Headlines are written in a
+   marker hand (Kalam, SIL OFL), one word of each is marked the way an office marks a bill: orange pen, yellow
+   highlighter, blue biro. Everything you read stays in Public Sans. Colours come from the logo (navy, orange). */
+:root{
+  --bg:#fff; --card:#fff; --surface:#f3f6f9; --field:#fff;
+  --ink:#12293f; --ink-2:#43535f; --ink-3:#5d6b77;
+  --border:#dfe6ec; --border-2:#c5d0d9; --border-h:#7f909e;
+  --on-navy:#12293f; --on-navy-2:#43535f; --navy:#f3f6f9; --ink-h:#1f3d59;
+  --rule:#dfe6ec; --rule-2:#c5d0d9;
+  --pen:#f25c1f; --biro:#2467a8; --marker:#ffd95e;
+  --t-square:#f3f6f9; --a-square:#2467a8; --t-bills:#f3f6f9; --a-bills:#2467a8; --t-crews:#f3f6f9; --a-crews:#2467a8;
+  --nav-bg:rgba(255,255,255,.96); --nav-bg-s:rgba(255,255,255,.9);
+  --hi:#ffe794; --r:.875rem; --r-sm:.625rem;
+  --hand:"Kalam","Segoe Print","Comic Sans MS",cursive;
+  --fd:var(--hand); --display:var(--hand);
+  --lift:0 26px 44px -26px rgba(18,41,63,.38),0 3px 10px -4px rgba(18,41,63,.16);
+}
+body{background:#fff}
+::selection{background:var(--marker);color:var(--ink)}
+h1,h2{font-family:var(--hand);font-weight:700;font-stretch:normal;letter-spacing:-.012em;word-spacing:-.06em;line-height:1.14;text-wrap:balance;color:var(--ink)}
+h1{font-size:clamp(2.375rem,4.3vw,4.25rem)}
+h2{font-size:clamp(2rem,3.3vw,3.25rem)}
+.gate h2,.conn h2,.talk h2,.faq h2,.why h2,.band-cta h2,.door-head h2{font-size:clamp(2rem,3.3vw,3.25rem)}
+.a-solo h1,.hero-split h1,.hero-head h1{font-size:clamp(2.375rem,4.3vw,4.25rem);line-height:1.12}
+h3,.h3{font-family:var(--f);font-stretch:normal;font-weight:680;letter-spacing:-.012em;line-height:1.25}
+.plan-title{font-size:clamp(1.75rem,2.4vw,2.25rem)}
+/* reading pages: the hand is for the title only */
+.paper :is(h2,h3){font-family:var(--f);font-weight:700;letter-spacing:-.015em;word-spacing:0;line-height:1.25;font-stretch:normal}
+.paper h2{font-size:clamp(1.5rem,2vw,1.875rem)}
+
+/* ---- the pens: a mark under, over, through or around one word */
+.nb{white-space:nowrap}
+.doo{display:block;color:var(--ink);overflow:visible}
+.pen{position:relative;display:inline-block;white-space:nowrap;isolation:isolate}
+.pen::after{content:"";position:absolute;z-index:-1;background:no-repeat center/100% 100%;pointer-events:none}
+.pen-line::after{left:-2%;right:-3%;bottom:-.1em;height:.3em;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 24' preserveAspectRatio='none'%3E%3Cpath d='M4 13C70 5 180 3 296 9 210 9 120 12 62 20' fill='none' stroke='%23f25c1f' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.pen-wave::after{left:-1%;right:-1%;bottom:-.12em;height:.24em;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 20' preserveAspectRatio='none'%3E%3Cpath d='M4 12c18-11 30-10 44 0s28 9 44-1 30-9 45 1 29 9 45-1 30-9 45 1 28 8 69-3' fill='none' stroke='%232467a8' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E")}
+.pen-hi::after{left:-.16em;right:-.18em;top:.12em;bottom:.02em;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 80' preserveAspectRatio='none'%3E%3Cpath d='M5 13C90 6 200 9 293 5l4 33-3 35C200 76 100 72 8 77L3 45z' fill='%23ffd95e'/%3E%3C/svg%3E")}
+.pen-ring::after{left:-.28em;right:-.3em;top:-.02em;bottom:-.1em;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 100' preserveAspectRatio='none'%3E%3Cpath d='M196 7C110 0 14 14 7 50c-6 35 92 46 158 43 74-3 130-18 128-48C291 15 190 3 92 13' fill='none' stroke='%23f25c1f' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E")}
+.pen-strike::after{z-index:1;left:-4%;right:-5%;top:.42em;height:.4em;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 40' preserveAspectRatio='none'%3E%3Cpath d='M5 25C95 13 190 9 294 12 205 17 120 23 40 34' fill='none' stroke='%23f25c1f' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+@media (prefers-reduced-motion:no-preference){
+  .pens-on :is(.pen::after,.arr){clip-path:inset(-20% 100% -20% -5%)}
+  .pens-on :is(.pen.drawn::after,.arr.drawn){clip-path:inset(-20% -5% -20% -5%);transition:clip-path .7s cubic-bezier(.3,.7,.2,1) .15s}
+}
+.arr{display:block;height:auto;aspect-ratio:1.6;color:var(--biro);overflow:visible}
+.hnote{font-family:var(--hand);font-weight:700;font-size:clamp(1.0625rem,1.25vw,1.3125rem);line-height:1.25;color:var(--biro);word-spacing:-.04em}
+
+/* ---- controls */
+.btn{border-radius:.625rem}
+.btn.quiet{background:var(--card);color:var(--ink);border-color:var(--border-2)}
+.btn.quiet:hover{border-color:var(--ink)}
+.menu-btn,.js .nav-call{border-radius:.625rem}
+.nav-act .btn.go{background:var(--ink);border-color:var(--ink)}
+.eyebrow{display:none}
+:focus-visible{outline-color:var(--biro)}
+.tl{text-decoration-color:var(--pen);text-decoration-thickness:2px}
+
+/* ---- surfaces: paper on a desk */
+.win,.shot .win,.a-stage img,.t-shot img,.stage-shot img,.moment-shot img{border-radius:.75rem;box-shadow:var(--lift)}
+.a-stage,.t-shot,.moment-shot{background:var(--surface);border-radius:2.75rem .75rem 2.75rem .75rem}
+.band,.dark,.why{background:var(--surface)}
+.bands .band{background:none}
+.bands .band.here{background:var(--surface)}
+mark.hi,.hi{background:none;color:var(--orange)}
+.band-cta{background:var(--surface);border-radius:clamp(2.5rem,7vw,6rem) 0 clamp(2.5rem,7vw,6rem) 0}
+.panel,.form,.rows.steps>li{border-color:var(--border);box-shadow:var(--lift)}
+.rows.steps>li::before{width:auto;height:auto;border:0;background:none;font:700 2.25rem/1 var(--hand);color:var(--pen);justify-content:flex-start}
+.price-strip{background:none;border:0;border-top:2px solid var(--ink);border-radius:0;padding:1rem 0 0}
+.price-strip .ic{color:var(--green)}
+.tiers{border-top:2px solid var(--ink)}
+.tiers dt{font:700 clamp(1.75rem,2.2vw,2.5rem)/1.1 var(--hand);letter-spacing:-.01em}
+.pp-big,.ps-big,.plan-price,.band .pr{font-family:var(--hand);font-weight:700;letter-spacing:-.01em}
+.pp-big small,.ps-big small,.plan-price small,.band .pr small{font-family:var(--f)}
+.qs summary{font-weight:600}
+.foot{background:var(--ink);color:#c9d5df}
+.foot :is(.f-h,.legal p,li span){color:#a9bac8}
+.foot :is(a,.legal b){color:#fff}
+.foot .legal{border-color:rgba(255,255,255,.16)}
+.foot .legal-id img{content:url("/paykicker-logo-reversed.svg")}
+.foot :focus-visible{outline-color:var(--marker)}
+.foot :is(.f-col,details){border-color:rgba(255,255,255,.18)!important}
+.foot .ic{color:#a9bac8}
