@@ -8,6 +8,20 @@
   fold();
   if (narrow.addEventListener) narrow.addEventListener("change", fold);
 
+  // the film plays by itself, silent, while it is in view; a person's own pause is respected, and reduced motion waits for a press
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+    document.querySelectorAll(".film video").forEach(function (v) {
+      var mine = false, stopped = false;
+      v.addEventListener("pause", function () { if (!mine && !v.ended) stopped = true; mine = false; });
+      v.addEventListener("play", function () { stopped = false; });
+      new IntersectionObserver(function (es) {
+        var e = es[es.length - 1];
+        if (e.isIntersecting && !stopped && !v.ended) { var p = v.play(); if (p) p.catch(function () {}); }
+        else if (!e.isIntersecting && !v.paused) { mine = true; v.pause(); }
+      }, { threshold: .5 }).observe(v);
+    });
+  }
+
   var els = document.querySelectorAll(".pen,.arr");
   if (!els.length || !("IntersectionObserver" in window)) return;
   document.documentElement.classList.add("pens-on");

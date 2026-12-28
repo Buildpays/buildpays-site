@@ -64,7 +64,7 @@ Constraints future work must keep:
 
 ## Evidence on Hand
 
-- The animated explainer `public/paykicker-explainer.html` (sixty seconds, eight scenes, embedded on the homepage): a week on site from the 6am board to the MYOB file. It states "built by someone who runs CFMEU EBA crews, built in Melbourne, on site" without naming the person.
+- The film on /construction, `public/film/one-day-wide.mp4` and `-tall.mp4` (29 Dec 2026, under a minute, silent): one worker's Tuesday from the 6 am roster to the pay run, on real app screens with made-up data; the pay lines were priced by the app's own engine. It replaced the animated explainer. Example days must be ordinary working days: Monday 12 October 2026 is a scheduled RDO.
 - A synthetic MYOB timesheet export sample (worker E0012, job WGT01) used as the hero demonstration. Labelled illustrative; not a customer's data.
 - Landing pages with sourced explanations of the 36-hour week, RDO cycle, daily hire and the super floor (`eba-payroll-software.html`) and of docket-to-pay (`digital-dayworks-docket.html`).
 - Worker training walkthrough `public/paykicker-worker-training.html` (noindex).

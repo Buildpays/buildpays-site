@@ -7,8 +7,8 @@
 
 # The explainer. Iframed on the old homepage, listed in the old sitemap, and
 # indexed — so it is reached by real visitors, not just crawlers.
-/buildpays-explainer            https://paykicker.com.au/paykicker-explainer            301
-/buildpays-explainer.html       https://paykicker.com.au/paykicker-explainer            301
+/buildpays-explainer            https://paykicker.com.au/construction#how               301
+/buildpays-explainer.html       https://paykicker.com.au/construction#how               301
 
 # The worker training walkthrough. Linked from onboarding SMS messages ALREADY
 # SENT to workers' phones — those links cannot be edited after the fact, so this
@@ -26,3 +26,7 @@
 # everything in this file; the page itself was removed, so nothing else answers on /invoices.
 /invoices                       /ap-automation                                         301
 /invoices.html                  /ap-automation                                         301
+
+# The old animated explainer gave way to the film on /construction (29 Dec 2026); the page was removed.
+/paykicker-explainer            /construction#how                                      301
+/paykicker-explainer.html       /construction#how                                      301

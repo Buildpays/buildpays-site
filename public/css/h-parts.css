@@ -79,6 +79,16 @@
 .ex-line{margin-top:1rem;font-size:.8125rem;color:var(--ink-3)}
 .signed{display:block;width:9rem;height:3rem;margin-top:.875rem;color:var(--biro)}
 
+/* the film: wide on a computer, tall on a phone */
+.film{margin-top:clamp(2rem,4vw,3.25rem)}
+.film video{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--border);border-radius:clamp(.875rem,2vw,1.5rem);box-shadow:var(--lift)}
+.film-tall{display:none!important}
+.film-text{max-width:46rem;margin:1.5rem auto 0;color:var(--ink-2)}
+.film-text summary{display:inline-flex;align-items:center;min-height:2.75rem;font-weight:600;color:var(--ink);cursor:pointer;text-decoration:underline;text-decoration-color:var(--pen);text-decoration-thickness:2px;text-underline-offset:.2em}
+.film-text ol{margin-top:.75rem;display:grid;gap:.625rem}
+.film-text b{color:var(--ink)}
+@media (max-width:640px){.film-wide{display:none!important}.film-tall{display:block!important;max-width:24rem;margin-inline:auto}}
+
 /* a letter, and one small strip of screen */
 .v-mail{max-width:34rem;margin-inline:auto}
 .v-mail .sheet{position:relative}
