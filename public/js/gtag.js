@@ -70,16 +70,18 @@ window.PK_SIGNUP_LABEL = "6qQOCPWXrqodEL-b2odF";   // "Start free click" (Google
 --------------------------------------------------------------------------- */
 (function () {
   "use strict";
-  var WORDS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"], CLICKS = ["gclid", "gbraid", "wbraid"];
+  var WORDS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"], CLICKS = ["gclid", "gbraid", "wbraid"], fresh = false;   // fresh: this very address carried the words
   function get(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
   function set(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
   function tags() {
     var out = null, q = new URLSearchParams(location.search);
     WORDS.concat(CLICKS).forEach(function (k) { var v = q.get(k); if (v) { out = out || {}; out[k] = String(v).slice(0, 200); } });
     if (!out && q.get("gad_source")) out = {};                       // an ad whose click number was taken off the address
+    // a later click from another place replaces an earlier ad: Facebook puts its number on every link, TikTok and LinkedIn on ads
+    if (!out) out = q.get("fbclid") ? { utm_source: "facebook" } : q.get("ttclid") ? { utm_source: "tiktok", utm_medium: "paid" } : q.get("li_fat_id") ? { utm_source: "linkedin", utm_medium: "paid" } : null;
     if (out) {
       if (!out.utm_source && (out.gclid || out.gbraid || out.wbraid || q.get("gad_source"))) { out.utm_source = "google"; out.utm_medium = "cpc"; }
-      set("pk_tags", JSON.stringify(out));
+      set("pk_tags", JSON.stringify(out)); fresh = true;
       return out;
     }
     try { var kept = JSON.parse(get("pk_tags") || "null"); if (kept && typeof kept === "object") return kept; } catch (e) {}
@@ -87,7 +89,7 @@ window.PK_SIGNUP_LABEL = "6qQOCPWXrqodEL-b2odF";   // "Start free click" (Google
   }
   function first() {
     var v = get("pk_first");
-    if (v) return v;
+    if (v && !fresh) return v;   // a visit with its own words also says its own landing page
     var host = "";
     try { host = document.referrer ? new URL(document.referrer).hostname : ""; } catch (e) {}
     if (host === location.hostname) host = "";
@@ -109,6 +111,7 @@ window.PK_SIGNUP_LABEL = "6qQOCPWXrqodEL-b2odF";   // "Start free click" (Google
       });
     } catch (e) {}
   }
+  window.pkTagLinks = decorate;   // a page that builds its sign-up links later (js/join.js) calls it again
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", decorate);
   else decorate();
 })();
