@@ -48,5 +48,5 @@ Nav and footer come from `scripts/shell/` through `scripts/shell.py`.
 
 ## Not to do
 
-No pinned scroll scenes, no dark strips, no labels above headlines, no invented customers, numbers or quotes, and nothing
+No line about who built it running crews or shops (TR, 29 Dec 2026), no pinned scroll scenes, no dark strips, no labels above headlines, no invented customers, numbers or quotes, and nothing
 copied from another company's site.

@@ -25,7 +25,7 @@ Success on the site is a booked demo: a subbie brings their enterprise agreement
 
 The mechanism a generic payroll or timesheet tool cannot truthfully copy: every clause of a CFMEU Victoria construction EBA (36-hour week and RDO accrual, flat double-time overtime, weekend minimums, per-project site allowance, daily fares and travel, casual loading, inclement weather, public holidays) is encoded once and applied to every timesheet, and the same hours flow into signed client dockets. Docket-to-pay, not docket-to-invoice.
 
-Founder story, confirmed usable on the site (TR, 25 Sep 2026): PayKicker was built by someone who runs CFMEU EBA crews in Melbourne, not by a payroll company guessing at construction. **Open:** the founder's name and trade to print alongside the story are not yet confirmed; do not invent them.
+Founder story: **not used** (TR, 29 Dec 2026). The site never says that whoever built PayKicker runs crews or shops.
 
 ## Operating Context
 
