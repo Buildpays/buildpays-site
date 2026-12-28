@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/paykicker-icon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/paykicker-icon-180.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#fafaf8">
+<meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://paykicker.com.au/integrations">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
@@ -28,12 +28,10 @@
 <meta name="twitter:description" content="Square sales, supplier invoices, Shopify and bank lines, posted into Xero or MYOB, coded.">
 <meta name="twitter:image" content="https://paykicker.com.au/paykicker-og.png">
 
-<link rel="preload" href="/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/public-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/board.css?v=1307c09c">
 <link rel="stylesheet" href="/css/a-theme.css?v=3">
 <link rel="stylesheet" href="/css/a-parts.css?v=3">
-<script src="/js/a-theatre.js?v=1" defer></script>
 <script src="/js/board.js?v=17"></script>
 
 <!-- Google Analytics 4 -->
@@ -71,6 +69,11 @@
   ]
 }
 </script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@700&amp;display=swap">
+<link rel="stylesheet" href="/css/h-theme.css?v=4">
+<link rel="stylesheet" href="/css/h-parts.css?v=5">
+<script src="/js/h-marks.js?v=2" defer></script>
 </head>
 <body>
 <!-- shell:nav -->
@@ -96,7 +99,7 @@
     <a class="nav-call" href="tel:+61340616223" aria-label="Call (03) 4061 6223"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navlinks"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg><span>Menu</span></button>
     <nav class="links" id="navlinks" aria-label="Main">
-      <a href="/integrations#square-myob">Square sales</a>
+      <a href="/square-sales">Square sales</a>
       <a href="/ap-automation">Supplier bills</a>
       <a href="/construction">Construction</a>
       <a href="/pricing">Pricing</a>
@@ -117,7 +120,7 @@
   <div class="wrap">
     <div class="hero-split">
       <div class="hero-copy">
-        <h1 id="h-hero">Every connection writes into Xero or MYOB, coded.</h1>
+        <h1 id="h-hero">Every connection writes into Xero or MYOB, <span class="nb"><span class="pen pen-hi">coded</span>.</span></h1>
         <p class="strap">Each connection reads what your business already produces and writes it into Xero or MYOB, coded.</p>
         <div class="acts">
           <a class="btn go big" href="https://app.paykicker.com.au/signup?for=square" rel="noopener">Start free</a>
@@ -182,36 +185,10 @@
       </div>
     </div>
   </div>
-  <div class="a-door door-square a-inline">
-  <div class="theatre" data-theatre>
-      <div class="t-pin">
-        <div class="wrap t-grid">
-          <figure class="t-shot">
-            <img src="/screens/sales-days.webp" width="1144" height="972" loading="lazy" decoding="async" alt="The same Day Summaries screen, example data: each October day's orders, sales, refunds, GST, card and cash, with its MYOB invoice number once posted.">
-            <figcaption><span>Sales · Day summaries, October</span><span class="ex">Example data</span></figcaption>
-          </figure>
-          <div class="mech" aria-label="How a Square day becomes a sales invoice, example data">
-            <p class="m-from">From Square, High Street Shop</p>
-            <ol class="m-rows">
-              <li style="--i:0">
-                <p class="raw"><span class="r-a">Thu 8 Oct</span><span class="r-b">43 orders</span><b>$1,873.00</b></p>
-                <p class="coded"><span class="c-k">MYOB #1201</span><span>GST $136.22</span><span>Card $1,558.36</span><span>Cash $337.14</span><span class="c-ok">Posted</span></p>
-              </li>
-              <li style="--i:1">
-                <p class="raw"><span class="r-a">Wed 7 Oct</span><span class="r-b">46 orders, one refund</span><b>$1,946.00</b></p>
-                <p class="coded"><span class="c-k">MYOB #1202</span><span>Refunds −$25.00</span><span>GST $141.53</span><span>Card $1,619.22</span><span class="c-ok">Posted</span></p>
-              </li>
-              <li style="--i:2">
-                <p class="raw"><span class="r-a">Tue 6 Oct</span><span class="r-b">49 orders</span><b>$2,019.00</b></p>
-                <p class="coded"><span class="c-k">Not posted</span><span>Tenders and orders don't add up</span><span class="c-hold">Needs you</span></p>
-              </li>
-            </ol>
-            <p class="m-to">Each payout is settled too, with Square's fees on their own account.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+  <div class="wrap" style="margin-block:clamp(1.5rem,3vw,2.5rem)"><figure class="v v-days">
+        <span class="sheet s1"><picture><source media="(max-width:640px)" srcset="/hand/day-card.webp" width="1076" height="384"><img src="/hand/days.webp" width="2262" height="610" loading="lazy" decoding="async" alt="PayKicker Day Summaries, example data: each day's orders, sales, refunds, GST, card and cash, posted to MYOB with its invoice number."></picture></span><i class="ring" aria-hidden="true"></i><span class="hnote n1">posted while you slept</span><svg class="arr a1" aria-hidden="true"><use href="/hand/pen.svg#swoop"/></svg>
+        <span class="sheet s2"><img src="/hand/warn.webp" width="1480" height="122" loading="lazy" decoding="async" alt="A held day, example data: one day summary needs attention, Tuesday 6 October doesn't add up."></span><span class="hnote n2">doesn't add up? It waits for you</span><svg class="arr a2" aria-hidden="true"><use href="/hand/pen.svg#swoop"/></svg>
+        <figcaption>Real screens, example data</figcaption></figure></div>
   <div class="wrap">
     <div class="conn-body wide">
       <div>
@@ -479,7 +456,7 @@
       </details>
       <details class="f-col" open>
         <summary class="f-h" id="f-any">For any business<svg class="ic f-chev" aria-hidden="true"><use href="#i-arrow"/></svg></summary>
-        <ul aria-labelledby="f-any"><li><a href="/ap-automation">Supplier invoices</a></li><li><a href="/integrations" aria-current="page">Integrations</a></li><li><a href="/integrations#square-myob">Square sales sync</a></li><li><a href="/integrations#bank">Bank coding (coming)</a></li><li><a href="/compare/dext-alternative">Compared with Dext</a></li><li><a href="/compare/amaka-alternative">Switching from Amaka</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/nz/">New Zealand</a></li><li><a href="/join">Join</a></li></ul>
+        <ul aria-labelledby="f-any"><li><a href="/ap-automation">Supplier invoices</a></li><li><a href="/integrations" aria-current="page">Integrations</a></li><li><a href="/square-sales">Square sales sync</a></li><li><a href="/integrations#bank">Bank coding (coming)</a></li><li><a href="/compare/dext-alternative">Compared with Dext</a></li><li><a href="/compare/amaka-alternative">Switching from Amaka</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/nz/">New Zealand</a></li><li><a href="/join">Join</a></li></ul>
       </details>
       <details class="f-col" open>
         <summary class="f-h" id="f-acc">For accountants<svg class="ic f-chev" aria-hidden="true"><use href="#i-arrow"/></svg></summary>

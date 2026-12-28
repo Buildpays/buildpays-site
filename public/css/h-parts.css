@@ -1,0 +1,162 @@
+/* The marked-up paperwork pages: one idea per section, real screens laid on the desk, notes beside them. */
+.hs{padding:clamp(3.5rem,8vw,7.5rem) 0;overflow-x:clip}
+.hs-hero{padding-top:clamp(2rem,4.5vw,4.5rem)}
+.hs-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(2.5rem,5vw,5rem);align-items:center}
+.hs-grid.flip>:first-child{order:2}
+.hs-grid.flip{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
+.hs-mid{text-align:center;max-width:52rem;margin-inline:auto}
+.hs-mid p{margin-inline:auto}
+.hs p.say{margin-top:1.25rem;font-size:clamp(1.0625rem,1.35vw,1.25rem);line-height:1.55;color:var(--ink-2);max-width:46ch}
+.hs p.say b{color:var(--ink);font-weight:680}
+.hs .go-row{display:flex;flex-wrap:wrap;align-items:center;gap:.875rem 1.5rem;margin-top:1.75rem}
+.hs-mid .go-row{justify-content:center}
+.hs .fine{margin-top:1rem;font-size:.9375rem;color:var(--ink-3)}
+.hs .v{margin-top:clamp(2.25rem,4.5vw,4rem)}
+.hs-grid .v{margin-top:0}
+
+/* things on the desk */
+.v{position:relative;margin-inline:0}
+.sheet{position:absolute;display:block;background:#fff;border-radius:.625rem;box-shadow:var(--lift);overflow:hidden;transform:rotate(var(--t,0deg))}
+.sheet img{width:100%;height:auto}
+.v>.hnote,.v>.arr{position:absolute}
+.v>.hnote{z-index:3}
+.v figcaption{position:absolute;right:0;bottom:-1.75rem;font-size:.8125rem;color:var(--ink-3)}
+.phone{border-radius:1.5rem;border:.375rem solid var(--ink)}
+
+/* home hero: three kinds of paperwork, one place they end up */
+.v-desk{aspect-ratio:1/.98}
+.v-desk .s1{left:0;top:7%;width:55%;--t:-5deg}
+.v-desk .s2{right:0;top:0;width:43%;--t:4deg}
+.v-desk .s3{right:9%;top:35%;width:27%;--t:3deg;z-index:2}
+.v-desk .n1{left:2%;top:-1%;transform:rotate(-5deg)}
+.v-desk .n2{right:0;top:32.5%;width:22%;transform:rotate(3deg);text-align:right;display:none}
+.v-desk .a1{left:20%;top:51%;width:12.5%;aspect-ratio:.7}
+.v-desk .a2{left:40%;top:69%;width:21%;transform:scaleX(-1) rotate(8deg)}
+.v-desk .end{position:absolute;left:2%;bottom:2%;font:700 clamp(1.625rem,3vw,2.75rem)/1.1 var(--hand);word-spacing:-.06em;transform:rotate(-3deg)}
+
+/* a bill becoming lines */
+.v-bills{aspect-ratio:1.5/1}
+.v-bills .s1{left:0;top:3%;width:56%;--t:-5deg}
+.v-bills .s2{right:0;top:27%;width:62%;--t:2.5deg;z-index:2}
+/* each note sits by its own paper: the bill's below it, the coded lines' above them */
+.v-bills .n1{left:12%;bottom:9%}
+.v-bills .a1{left:3%;bottom:11%;width:8%;aspect-ratio:.9}
+.v-bills .n2{left:61%;top:0;width:29%}
+.v-bills .a2{right:4%;top:4%;width:9.5%;aspect-ratio:.7;transform:rotate(12deg)}
+
+/* the Square table with its notes */
+.v-days{padding-bottom:2rem}
+.v-days .s1{position:relative;width:87%;--t:-1.25deg}
+.v-days .s2{position:relative;width:62%;margin:-.5rem 0 0 auto;--t:1.5deg;z-index:2}
+.v-days .n1{right:0;top:27%;width:10%}
+.v-days .a1{right:4.75%;top:13%;width:8%;transform:scaleX(-1) rotate(8deg)}
+/* the pen ring sits on the picture: first row, its Posted pill and invoice number */
+.v-days .ring{position:absolute;z-index:2;left:54.5%;top:9.5%;width:13.5%;height:12%;transform:rotate(-1.5deg);background:no-repeat center/100% 100% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 100' preserveAspectRatio='none'%3E%3Cpath d='M196 7C110 0 14 14 7 50c-6 35 92 46 158 43 74-3 130-18 128-48C291 15 190 3 92 13' fill='none' stroke='%23f25c1f' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E")}
+.v-days .n2{left:4%;bottom:1.25rem;width:25%}
+.v-days .a2{left:29.5%;bottom:1.75rem;width:8%}
+
+/* the roster */
+.v-roster{aspect-ratio:1.5/1}
+.v-roster .s1{left:0;top:0;width:86%;--t:-1.5deg}
+.v-roster .s2{right:0;bottom:3%;width:70%;--t:2deg;z-index:2}
+.v-roster .s3{right:1%;top:9%;width:21%;--t:4deg;z-index:3}
+
+/* the phone and the pay lines */
+.v-pay{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:clamp(1rem,2.5vw,2.25rem);align-items:center}
+.v-pay .sheet{position:relative}
+.v-pay .phone{--t:-3deg}
+.slip{position:relative;padding:clamp(1rem,1.8vw,1.625rem);--t:1.5deg;font-size:.9375rem}
+.slip-h{display:flex;justify-content:space-between;gap:1rem;padding-bottom:.75rem;border-bottom:2px solid var(--ink);font-weight:680}
+.slip-h span{font-weight:400;color:var(--ink-3)}
+.slip li{display:flex;justify-content:space-between;gap:1rem;padding:.625rem 0;border-bottom:1px solid var(--border)}
+.slip li span{color:var(--ink-3);font-size:.875rem}
+.slip li b{font-variant-numeric:tabular-nums}
+.slip li em{color:var(--ink);font-style:normal;background:var(--marker);padding:0 .3em}
+.slip .sum{display:flex;justify-content:space-between;padding-top:.75rem;font-weight:680}
+.v-pay .hnote{position:static;margin-top:1.25rem;display:flex;gap:.625rem;align-items:center}
+:is(.v-pay,.v-strips,.below)>.hnote .arr,.v-pay .hnote .arr,.hnote.below .arr{width:2.25rem;flex:none;aspect-ratio:.9}
+.v>.hnote.below{position:static;display:flex;align-items:center;gap:.625rem;margin-top:1.5rem}
+.ex-line{margin-top:1rem;font-size:.8125rem;color:var(--ink-3)}
+.signed{display:block;width:9rem;height:3rem;margin-top:.875rem;color:var(--biro)}
+
+/* a letter, and one small strip of screen */
+.v-mail{max-width:34rem;margin-inline:auto}
+.v-mail .sheet{position:relative}
+.v-mail .slip{--t:-2deg}
+.v-mail .slip+.sheet{margin:-1rem 0 0 14%;width:72%;--t:3deg;z-index:2}
+.clip{display:inline-flex;align-items:center;gap:.5rem;margin-top:1rem;padding:.5rem .75rem;border:1px solid var(--border-2);border-radius:.5rem;font-weight:600;font-size:.875rem}
+.v-strips{display:grid;gap:1.5rem;justify-items:start;align-items:start}
+.v-strips .sheet{position:relative;width:100%}
+.v-check .sheet:first-child{width:84%;--t:-2.5deg}
+.v-check .over{width:92%;margin:-22% 0 0 8%;--t:1.5deg;z-index:2}
+.v-check .hnote{margin-left:8%}
+.v-strips .hnote{position:static;display:flex;align-items:center;gap:.625rem}
+
+
+/* sticky notes: what gets stopped */
+.stick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2.5vw,2.25rem);margin-top:clamp(2.25rem,4vw,3.5rem)}
+.stick li{padding:1.75rem 1.5rem 2.25rem;background:var(--marker);box-shadow:var(--lift);transform:rotate(var(--t,-2deg));min-height:13rem}
+.stick li:nth-child(2){--t:1.5deg}.stick li:nth-child(3){--t:-1deg}
+.stick b{display:block;font:700 clamp(1.375rem,1.9vw,1.75rem)/1.2 var(--hand);word-spacing:-.05em}
+.stick p{margin-top:.75rem;font-size:1rem;line-height:1.5;color:#33424e}
+
+/* the band of small jobs already done */
+.done{background:var(--surface);border-radius:clamp(2.5rem,9vw,9rem) 0 clamp(2.5rem,9vw,9rem) 0}
+.done ul:not(.rule-list){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(2rem,5vw,5rem);margin-top:clamp(1.75rem,3.5vw,3rem)}
+.done ul:not(.rule-list) li{display:grid;grid-template-columns:1.75rem minmax(0,1fr);gap:0 1rem;padding:1.375rem 0;border-top:1px solid var(--border-2)}
+.done ul:not(.rule-list) li .arr{width:1.75rem;height:1.625rem;margin-top:.125rem;color:var(--pen)}
+.done ul:not(.rule-list) li p{color:var(--ink-2)}
+.done ul:not(.rule-list) li b{display:block;color:var(--ink);font-size:1.125rem;font-weight:680}
+
+/* the three products */
+.prods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.25rem,3vw,3rem);margin-top:clamp(2.25rem,4vw,3.5rem)}
+.prods li{display:flex;flex-direction:column;align-items:flex-start}
+.prods .doo{width:5.25rem;height:5.25rem;color:var(--ink)}
+.prods h3{margin-top:1rem;font-size:1.375rem}
+.prods p{margin-top:.5rem;color:var(--ink-2)}
+.prods .cost{font:700 1.75rem/1.2 var(--hand);color:var(--ink);word-spacing:-.05em}
+.prods .go-row{margin-top:auto;padding-top:1.25rem}
+
+/* jump row under the home hero */
+.jump{display:flex;flex-wrap:wrap;gap:.25rem 1.375rem;margin-top:2rem;padding-top:1.25rem;border-top:1px solid var(--border)}
+.jump a{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;font-weight:600;font-size:.9375rem}
+.jump .doo{width:2.25rem;height:2.25rem}
+.rule-list{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;margin-top:1.75rem;font:700 clamp(1.25rem,2vw,1.75rem)/1.3 var(--hand)}
+.rule-list li:nth-child(3n+1) span{background:var(--marker);padding:0 .3em}
+.rule-list li:nth-child(3n+2){color:var(--biro)}
+/* the home form's optional part: always open on a wide screen, folded on a phone (js/h-marks.js) */
+.self{margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid var(--border)}
+.talk-side .self-h{margin:0}
+.self-row{display:flex;flex-wrap:wrap;gap:.625rem}
+.form .more{margin:0}
+.form .more>summary{display:flex;align-items:center;gap:.5rem;min-height:2.75rem;font-weight:600;cursor:pointer}
+.form .more>.f-grid{margin-top:.5rem}
+@media (min-width:641px){.form .more>summary{display:none}.form .more>.f-grid{margin-top:0}}
+.plan h2 .pen{white-space:nowrap}
+
+@media (max-width:1000px){
+  .hs-grid,.hs-grid.flip{grid-template-columns:minmax(0,1fr)}
+  .hs-grid.flip>:first-child{order:0}
+  .hs-grid .v{margin-top:.5rem}
+  .hs-grid .v-desk,.hs-grid .v-bills{max-width:40rem}
+}
+@media (max-width:640px){
+  .stick,.prods,.done ul:not(.rule-list){grid-template-columns:minmax(0,1fr)}
+  .stick li{min-height:0}
+  .v-days{display:grid;gap:.625rem}
+  .v-days .s1{width:100%}
+  .v-days .s2{width:205%;margin:.25rem 0 0}
+  .v-days>.hnote{position:static;width:auto}
+  .v-days>.arr,.v-days .ring{display:none}
+  .v-bills{aspect-ratio:1/1.16}
+  .v-bills .s1{width:80%;top:9%}.v-bills .s2{width:92%;top:46%}
+  .v-bills .n1{left:2%;top:0;bottom:auto}.v-bills>.arr{display:none}
+  .v-bills .n2{left:2%;top:auto;bottom:-9%;width:auto}
+  .v-bills figcaption{bottom:-3.5rem}
+  .v-bills{margin-bottom:3.25rem}
+  .v-roster{aspect-ratio:1/1.05}
+  .v-roster .s1{width:118%}.v-roster .s2{width:128%;right:auto;left:0;bottom:6%}.v-roster .s3{top:22%;width:30%}
+  .v-pay{grid-template-columns:minmax(0,1fr)}
+  .v-pay .phone{width:62%;margin-inline:auto}
+  .slip{font-size:.875rem}
+}

@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/paykicker-icon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/paykicker-icon-180.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#fafaf8">
+<meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://paykicker.com.au/construction">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
@@ -28,12 +28,10 @@
 <meta name="twitter:description" content="Roster the crew, sign the docket before knock-off, and send the pay run and the invoice to Xero or MYOB in one click.">
 <meta name="twitter:image" content="https://paykicker.com.au/paykicker-og.png">
 
-<link rel="preload" href="/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/public-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/board.css?v=1307c09c">
 <link rel="stylesheet" href="/css/a-theme.css?v=3">
 <link rel="stylesheet" href="/css/a-parts.css?v=3">
-<script src="/js/a-theatre.js?v=1" defer></script>
 <script src="/js/board.js?v=17"></script>
 
 <!-- Google Analytics 4 -->
@@ -93,6 +91,11 @@
   ]
 }
 </script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@700&amp;display=swap">
+<link rel="stylesheet" href="/css/h-theme.css?v=4">
+<link rel="stylesheet" href="/css/h-parts.css?v=5">
+<script src="/js/h-marks.js?v=2" defer></script>
 </head>
 <body>
 <!-- shell:nav -->
@@ -118,7 +121,7 @@
     <a class="nav-call" href="tel:+61340616223" aria-label="Call (03) 4061 6223"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navlinks"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg><span>Menu</span></button>
     <nav class="links" id="navlinks" aria-label="Main">
-      <a href="/integrations#square-myob">Square sales</a>
+      <a href="/square-sales">Square sales</a>
       <a href="/ap-automation">Supplier bills</a>
       <a href="/construction" aria-current="page">Construction</a>
       <a href="/pricing">Pricing</a>
@@ -134,73 +137,72 @@
 <!-- /shell:nav -->
 
 <main id="main">
-
-<section class="hero sub" aria-labelledby="h-hero">
-  <div class="wrap">
-    <div class="hero-split">
-      <div class="hero-copy">
-        <h1 id="h-hero">A day on the tools becomes the right pay line on your EBA.</h1>
-        <p class="strap">Roster the crew, sign dayworks dockets on site, and send EBA-correct payroll to Xero or MYOB in one click.</p>
-        <p class="mods-line"><b>Each module can be taken separately:</b> dockets alone, rostering alone, dockets + rostering, or rostering + payroll. Onboarding and tickets come with every plan.</p>
-        <div class="acts">
-          <a class="btn go big" href="#contact">Book a demo</a>
-          <a class="tl" href="/pricing#crew-system">See pricing<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </div>
-        <p class="fine-dim">No self-serve trial for payroll: if it fits, the pilot period is on us. Or call <a href="tel:+61340616223"><b>(03)&nbsp;4061&nbsp;6223</b></a>.</p>
-        <div class="price-strip">
-          <p class="ps-big">From $24.99 a week<small>pick your modules</small></p>
-          <ul class="ps-facts">
-            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Setup and EBA configuration included</li>
-            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Onboarding &amp; tickets with every plan</li>
-            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>No lock-in</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="hero-shot">
-        <!-- The office's home screen, the whole capture, from the app harness (synthetic data). Provenance: /screens/office-day.json -->
-        <figure class="a-stage door-crews">
-          <img src="/screens/office-day.webp" width="1271" height="1080" fetchpriority="high" decoding="async" alt="PayKicker's home screen for the office, example data: Monday 12 October, 8 things need you, 37 crew, 13 sites, 36 timesheets to approve and 237 to export; Needs you (a casual conversion, pay items to name, timesheets to approve, dockets awaiting signature, leave requests, workers onboarding, tickets to verify and tickets expiring); today on site by crew; hours this week, upcoming leave, the week's roster and dockets this week.">
-          <figcaption><span>Office · the day</span><span class="ex">Example data</span></figcaption>
-        </figure>
-      </div>
-    </div>
+<section class="hs hs-hero" aria-labelledby="h-hero">
+  <div class="wrap hs-grid">
+    <div><h1 id="h-hero">A day on the tools becomes the <span class="pen pen-line">right pay line</span> on your EBA.</h1>
+      <p class="say"><b>Roster the crew, sign dockets on site, and send the pay run</b> to Xero or MYOB in one click.</p>
+      <p class="go-row"><a class="btn go big" href="#contact">Book a demo</a><a class="tl" href="/pricing#crew-system">See pricing<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+      <p class="fine">From $24.99 a week. Setup and EBA configuration included. Or call <a href="tel:+61340616223">(03)&nbsp;4061&nbsp;6223</a>.</p></div>
+    <figure class="v v-pay">
+        <span class="sheet phone"><img src="/screens/timesheet-phone.webp" width="390" height="912" fetchpriority="high" decoding="async" alt="A worker's phone, example data: site Tower, start 6:00 AM, finish 4:30 PM, 10 hours, Submit day."></span>
+        <div><div class="sheet slip" role="group" aria-label="One worker's day as pay lines, example data">
+          <p class="slip-h">Mon 12 Oct, Tower<span>pay run units</span></p>
+          <ul>
+            <li><div>Base hourly<br><span>8 hrs, 0.80 to the RDO bank</span></div><b>7.20 hrs</b></li>
+            <li><div>Overtime 2.0x<br><span><em>EBA rule</em> over 8 hrs</span></div><b>2.00 hrs</b></li>
+            <li><div>Site allowance<br><span><em>EBA rule</em> 10.70 per hr, 7.20 + 2</span></div><b>9.20 hrs</b></li>
+            <li><div>Fares &amp; travel<br><span>daily</span></div><b>1 day</b></li>
+            <li><div>Meal allowance<br><span>overtime of 1.5 hrs or more</span></div><b>1 meal</b></li>
+          </ul></div>
+        <p class="hnote"><svg class="arr " aria-hidden="true"><use href="/hand/pen.svg#up"/></svg>the agreement's rules, already on it</p>
+        <p class="ex-line">Real screen and pay lines, example data</p></div>
+      </figure>
   </div>
 </section>
 
-<section class="door door-crews a-door" aria-labelledby="h-day">
-  <div class="wrap door-head">
-    <h2 id="h-day">One tap from the worker, every rule from the agreement.</h2>
-    <p>Built by someone who runs CFMEU EBA crews in Melbourne. The day comes in from the phone and leaves as pay lines with the agreement already applied.</p>
-  </div>
-  <div class="theatre theatre-phone" data-theatre>
-    <div class="t-pin">
-      <div class="wrap t-grid">
-        <figure class="t-shot t-phone">
-          <img src="/screens/timesheet-phone.webp" width="390" height="912" loading="lazy" decoding="async" alt="A worker's phone, example data: Enter today's hours, site Tower, start 06:00 AM, finish 04:30 PM, 10.00 hours with a 30 minute lunch deducted, did you work in the rain today, special allowances, and Submit day.">
-          <figcaption><span>A worker's phone</span><span class="ex">Example data</span></figcaption>
-        </figure>
-        <div class="mech" aria-label="One worker's day as the pay lines sent to Xero or MYOB, example data" aria-describedby="pay-note">
-          <p class="m-from">From the phone, Mon 12 Oct</p>
-          <p class="raw raw-solo"><span class="r-a">Tower · 06:00 AM to 04:30 PM</span><b>10.00 hrs</b></p>
-          <ol class="m-rows m-rows-pay">
-            <li style="--i:0"><p class="coded"><span class="c-l">Base hourly</span><span class="c-w">8&nbsp;hrs, 0.80&nbsp;to&nbsp;the&nbsp;RDO&nbsp;bank</span><span class="c-u">7.20</span></p></li>
-            <li style="--i:1"><p class="coded"><span class="c-l">Overtime 2.0x</span><span class="c-w"><i class="c-rule">EBA rule</i>&gt;8 hrs</span><span class="c-u">2.00</span></p></li>
-            <li style="--i:2"><p class="coded"><span class="c-l">Site allowance Tower</span><span class="c-w"><i class="c-rule">EBA rule</i>10.70 per&nbsp;hr, 7.20&nbsp;+&nbsp;2</span><span class="c-u">9.20</span></p></li>
-            <li style="--i:3"><p class="coded"><span class="c-l">Fares &amp; travel</span><span class="c-w">Daily</span><span class="c-u">1.00</span></p></li>
-            <li style="--i:4"><p class="coded"><span class="c-l">Meal allowance O/T</span><span class="c-w">Auto, OT ≥1.5h</span><span class="c-u">1.00</span></p></li>
-            <li style="--i:5"><p class="coded"><span class="c-l">Job costing</span><span class="c-w">Labour onto the job</span><span class="c-u">T1</span></p></li>
-          </ol>
-          <p class="m-to" id="pay-note">Xero / MYOB pay run · D003 · Mon 12 Oct. One worker, one day. Lines marked EBA rule are applied from the agreement.</p>
-        </div>
-      </div>
-    </div>
+<section class="hs" id="features" aria-labelledby="h-features">
+  <div class="wrap">
+    <div class="hs-mid"><h2 id="h-features">Roster the crew by <span class="nb"><span class="pen pen-ring">6am</span>.</span></h2><p class="say"><b>Drag people onto today's sites and each gets a text.</b> Anyone not inducted is refused on the spot, and expiring tickets are flagged early.</p></div>
+    <figure class="v v-roster"><span class="sheet s1"><img src="/hand/board.webp" width="2024" height="1564" loading="lazy" decoding="async" alt="The rostering board, example data: six sites with their crews and times, and the people still to place."></span><span class="sheet s2"><img src="/hand/refuse.webp" width="1996" height="132" loading="lazy" decoding="async" alt="A worker refused by the board: he hasn't completed the site's induction."></span><figcaption>Real screens, example data</figcaption></figure>
   </div>
 </section>
 
-<section class="gate" id="modules" aria-labelledby="h-mod">
+<section class="hs" id="dockets" aria-labelledby="h-dockets">
+  <div class="wrap hs-grid flip">
+    <div><h2 id="h-dockets">Get the docket <span class="nb"><span class="pen pen-line">signed on the spot</span>.</span></h2>
+      <p class="say"><b>Real hours, plant and materials, signed on your phone</b> or by a secure link. Signed dockets become one invoice, with the signed sheets attached.</p><p class="go-row"><a class="tl" href="/digital-dayworks-docket">More on dockets<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p></div>
+    <figure class="v v-mail"><div class="sheet slip" role="group" aria-label="A dayworks docket, example data">
+        <p class="slip-h">Dayworks docket<span>Mon 12 Oct, Tower</span></p>
+        <ul><li>2 carpenters<b>8.0 hrs each</b></li><li>1 labourer<b>8.0 hrs</b></li><li>Structural ply 17 mm<b>12 sheets</b></li></ul>
+        <svg class="signed arr" viewBox="0 0 150 50" aria-hidden="true"><path d="M6 34C16 8 28 6 26 26c-2 16-14 14-8 2 8-14 20-12 22 0 2 10 8 8 12-2 4-8 10-8 10 2s8 8 12-4c3-8 10-8 10 2 1 9 9 7 15-3 8-12 18-6 40-12M18 44c40-6 80-6 118-3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <p class="ex-line" style="margin-top:.25rem">Signed for the builder</p></div>
+        <p class="ex-line">Example data</p></figure>
+  </div>
+</section>
+
+<section class="hs done" id="pain" aria-labelledby="h-pain">
+  <div class="wrap"><h2 id="h-pain">The agreement is <span class="nb"><span class="pen pen-ring">186 pages</span>.</span> You shouldn't need it open.</h2>
+    <p class="say"><b>Get one rule wrong and it is back pay.</b> We set your EBA up once, and it is applied to every timesheet, every week. PayKicker was built by someone who runs CFMEU EBA crews in Melbourne.</p>
+    <ul class="rule-list" id="compliance" aria-label="Rules the engine applies"><li><span>Overtime</span></li><li><span>Weekends</span></li><li><span>RDOs</span></li><li><span>Allowances</span></li><li><span>Travel</span></li><li><span>Casual loadings</span></li><li><span>Public holidays</span></li></ul>
+    <p class="go-row"><a class="tl" href="/eba-payroll-software">How EBA payroll works<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p></div>
+</section>
+<section class="gate" id="how" aria-labelledby="h-how">
   <div class="wrap">
-    <h2 id="h-mod" class="sec-h">Take one module,<br>some, or the lot.</h2>
+    <div class="gate-head">
+      <h2 id="h-how"><span class="nb"><span class="pen pen-line">One week on site</span>,</span><br>start to finish.</h2>
+      <div class="gate-copy">
+        <p>About a minute, nine scenes: the 6am board, onboarding, the rules engine, Cup Day, the signed docket, and one click to Xero or MYOB.</p>
+      </div>
+    </div>
+    <!-- Aspect ratio lives in .how-embed (16/9 desktop, 9/16 at phone widths), never inline. -->
+    <div class="how-embed">
+      <iframe src="/paykicker-explainer" title="How PayKicker works: animated overview" loading="lazy"></iframe>
+    </div>
+    <p class="how-open"><a class="tl" href="/paykicker-explainer" target="_blank" rel="noopener">Open full-screen<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a></p>
+  </div>
+</section><section class="gate" id="modules" aria-labelledby="h-mod">
+  <div class="wrap">
+    <h2 id="h-mod" class="sec-h">Take one module,<br>some, <span class="nb"><span class="pen pen-line">or the lot</span>.</span></h2>
     <div class="duo">
     <div class="duo-copy">
     <ul class="rows">
@@ -218,92 +220,19 @@
     </figure>
     </div>
   </div>
-</section>
-
-<section class="gate" id="pain" aria-labelledby="h-pain">
+</section><section class="gate" id="setup" aria-labelledby="h-setup">
   <div class="wrap">
-    <div class="gate-head">
-      <h2 id="h-pain">The agreement is 186 pages. Your payroll shouldn't need all of them open.</h2>
-      <div class="gate-copy">
-        <p class="lede">A CFMEU Victoria EBA sets double-time overtime, weekend minimums, RDO accruals, site allowances, fares and travel, casual loadings and inclement weather. <b>Get one wrong and it is back-pay</b>; PayKicker encodes the rules once, so every timesheet comes out right.</p>
-        <p class="more"><a class="tl" href="/eba-payroll-software">How EBA payroll software handles the 36-hour week, RDOs and allowances<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="gate" id="features" aria-labelledby="h-feat">
-  <div class="wrap">
-    <h2 id="h-feat" class="sec-h">From the morning roster<br>to the pay file.</h2>
-    <div class="sched">
-      <div class="srow"><span class="stag">Rostering</span><h3>Daily site allocation board</h3><p>Drag the crew onto today’s sites; each worker gets an SMS.</p></div>
-      <div class="srow"><span class="stag">Compliance gate</span><h3>Induction &amp; ticket enforcement</h3><p>Only inducted workers go on a site; expiring tickets flagged early.</p></div>
-      <div class="srow"><span class="stag">Timesheets</span><h3>One-tap worker timesheets</h3><p>Tap the times, pick the site: under 30 seconds, multi-site days split.</p></div>
-      <div class="srow"><span class="stag">Dayworks dockets</span><h3>Client dockets, signed on the spot</h3><p>Real hours, plant and materials; signed on your phone or a secure link.</p></div>
-      <div class="srow"><span class="stag">Crew dockets</span><h3>Named or anonymous crew dockets</h3><p>Leading hands raise whole-crew dockets, named or by labour count.</p></div>
-      <div class="srow"><span class="stag">Cost reports</span><h3>Instant cost reports</h3><p>Any project, any dates, valued against your rates, signature status shown.</p></div>
-      <div class="srow"><span class="stag">Invoicing</span><h3>Dockets to invoice in one click</h3><p>Signed dockets become one Xero or MYOB invoice, signed sheets attached.</p></div>
-    </div>
-    <figure class="exhibit ex-pair">
-      <!-- The rostering board and the worker's timesheet, each the whole capture, from the app harness (synthetic data). Provenance: /screens/roster-board.json, /screens/timesheet-phone.json -->
-      <div class="shot-pair"><div class="win"><img src="/screens/roster-board.webp" width="1012" height="860" alt="PayKicker rostering board, example data: a draft day with eight sites, each with its crew and start and finish, the people still to place, and a warning that one worker can't be placed on a site because he hasn't done its induction." loading="lazy" decoding="async"></div><div class="phone-shot"><img src="/screens/timesheet-phone.webp" width="390" height="912" alt="PayKicker on a worker's phone, example data: today's timesheet, site Tower, start 6:00 AM, finish 4:30 PM, 10 hours with lunch deducted, and the Submit day button." loading="lazy" decoding="async"></div></div>
-      <figcaption><span class="ex-row">Mon 12 Oct · Tower · 06:00–16:30 · 10.00 hrs</span><span class="pill st-coded">Submitted</span><span class="ex-label">Example data</span></figcaption>
-    </figure>
-    <p class="more"><a class="tl" href="/digital-dayworks-docket">Digital dayworks dockets, and why docket-to-pay beats docket-to-invoice<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
-  </div>
-</section>
-
-<section class="gate" id="how" aria-labelledby="h-how">
-  <div class="wrap">
-    <div class="gate-head">
-      <h2 id="h-how">One week on site,<br>start to finish.</h2>
-      <div class="gate-copy">
-        <p>About a minute, nine scenes: the 6am board, onboarding, the rules engine, Cup Day, the signed docket, and one click to Xero or MYOB.</p>
-      </div>
-    </div>
-    <!-- Aspect ratio lives in .how-embed (16/9 desktop, 9/16 at phone widths), never inline. -->
-    <div class="how-embed">
-      <iframe src="/paykicker-explainer" title="How PayKicker works: animated overview" loading="lazy"></iframe>
-    </div>
-    <p class="how-open"><a class="tl" href="/paykicker-explainer" target="_blank" rel="noopener">Open full-screen<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a></p>
-  </div>
-</section>
-
-<section class="gate" id="compliance" aria-labelledby="h-rules">
-  <div class="wrap">
-    <div class="gate-head">
-      <h2 id="h-rules">EBA pay rules,<br>applied automatically.</h2>
-      <div class="gate-copy">
-        <p><b>Every clause of your agreement, encoded once</b> and applied to every timesheet, every week. Workers enter times; the engine does the rest.</p>
-      </div>
-    </div>
-    <ul class="rule-cells" aria-label="Rules the engine applies">
-      <li>Overtime</li>
-      <li>Weekends</li>
-      <li>RDOs</li>
-      <li>Allowances</li>
-      <li>Travel</li>
-      <li>Casual loadings</li>
-      <li>Public holidays</li>
-    </ul>
-  </div>
-</section>
-
-<section class="gate" id="setup" aria-labelledby="h-setup">
-  <div class="wrap">
-    <h2 id="h-setup" class="sec-h">Live in days, not months.</h2>
+    <h2 id="h-setup" class="sec-h">Live <span class="nb"><span class="pen pen-line">in days</span>,</span> not months.</h2>
     <ol class="rows steps">
       <li><h3 class="h3">Connect Xero or MYOB</h3><p>Employees, jobs and pay items come across; map your pay items once.</p></li>
       <li><h3 class="h3">Roster &amp; collect timesheets</h3><p>Crews allocated each morning, timesheets from phones, approved by site managers.</p></li>
       <li><h3 class="h3">One click to payroll</h3><p>The pay run to Xero or MYOB on the right job codes; dockets invoiced.</p></li>
     </ol>
   </div>
-</section>
-
-<section class="gate" id="pricing" aria-labelledby="h-price">
+</section><section class="gate" id="pricing" aria-labelledby="h-price">
   <div class="wrap">
     <div class="gate-head">
-      <h2 id="h-price">You pay for the people you pay, and nothing else.</h2>
+      <h2 id="h-price">You pay for <span class="nb"><span class="pen pen-line">the people you pay</span>,</span> and nothing else.</h2>
     </div>
     <div class="panel price-panel">
       <div>
@@ -320,12 +249,10 @@
       </ul>
     </div>
   </div>
-</section>
-
-<section class="talk dark" id="contact" aria-labelledby="h-talk">
+</section><section class="talk dark" id="contact" aria-labelledby="h-talk">
   <div class="wrap talk-in">
     <div class="talk-side">
-      <h2 id="h-talk">See your own EBA running in it.</h2>
+      <h2 id="h-talk">See <span class="pen pen-line">your own EBA</span> running in it.</h2>
       <p>Bring your agreement and a recent pay run to a 30-minute demo: your rules, your rates, your pay run landing in Xero or MYOB. If it fits, a free pilot runs beside your current process until the pay run matches to the cent.</p>
       <p class="reach">Prefer to talk? Call <a href="tel:+61340616223">(03)&nbsp;4061&nbsp;6223</a><br>or email <a href="mailto:operations@paykicker.com.au">operations@paykicker.com.au</a></p>
     </div>
@@ -388,9 +315,7 @@
       <p class="f-fine">We'll reply within one business day. Your details stay with us: no lists, no spam.</p>
     </form>
   </div>
-</section>
-
-<section class="faq" id="faq" aria-labelledby="h-faq">
+</section><section class="faq" id="faq" aria-labelledby="h-faq">
   <div class="wrap faq-in">
     <h2 id="h-faq">Questions subcontractors ask us.</h2>
     <div>
@@ -404,9 +329,7 @@
       <p class="indep">PayKicker is independent software and is not affiliated with or endorsed by the CFMEU, MYOB or Xero.</p>
     </div>
   </div>
-</section>
-
-</main>
+</section></main>
 
 <!-- shell:footer -->
 <footer class="foot">
@@ -418,7 +341,7 @@
       </details>
       <details class="f-col" open>
         <summary class="f-h" id="f-any">For any business<svg class="ic f-chev" aria-hidden="true"><use href="#i-arrow"/></svg></summary>
-        <ul aria-labelledby="f-any"><li><a href="/ap-automation">Supplier invoices</a></li><li><a href="/integrations">Integrations</a></li><li><a href="/integrations#square-myob">Square sales sync</a></li><li><a href="/integrations#bank">Bank coding (coming)</a></li><li><a href="/compare/dext-alternative">Compared with Dext</a></li><li><a href="/compare/amaka-alternative">Switching from Amaka</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/nz/">New Zealand</a></li><li><a href="/join">Join</a></li></ul>
+        <ul aria-labelledby="f-any"><li><a href="/ap-automation">Supplier invoices</a></li><li><a href="/integrations">Integrations</a></li><li><a href="/square-sales">Square sales sync</a></li><li><a href="/integrations#bank">Bank coding (coming)</a></li><li><a href="/compare/dext-alternative">Compared with Dext</a></li><li><a href="/compare/amaka-alternative">Switching from Amaka</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/nz/">New Zealand</a></li><li><a href="/join">Join</a></li></ul>
       </details>
       <details class="f-col" open>
         <summary class="f-h" id="f-acc">For accountants<svg class="ic f-chev" aria-hidden="true"><use href="#i-arrow"/></svg></summary>

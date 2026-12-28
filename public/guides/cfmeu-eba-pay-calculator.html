@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/paykicker-icon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/paykicker-icon-180.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#fafaf8">
+<meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://paykicker.com.au/guides/cfmeu-eba-pay-calculator">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="article">
@@ -27,7 +27,6 @@
 <meta name="twitter:title" content="CFMEU EBA pay calculator 2026: a week on the tools, priced by the agreement">
 <meta name="twitter:description" content="Free CFMEU EBA pay calculator for Victorian construction. Enter the week's hours, site allowance and leading hand band and see ordinary pay on the 36-hour week, double-time overtime, weekend and public holiday rates, fares, super and Incolink, from the union's 1 Feb 2026 sheet.">
 <meta name="twitter:image" content="https://paykicker.com.au/paykicker-og.png">
-<link rel="preload" href="/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/public-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/board.css?v=1307c09c">
 <link rel="stylesheet" href="/css/a-theme.css?v=3">
@@ -76,6 +75,10 @@
 </script>
 <script src="/js/calc-data.js" defer></script>
 <script src="/js/calc.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@700&amp;display=swap">
+<link rel="stylesheet" href="/css/h-theme.css?v=4">
+<script src="/js/h-marks.js?v=2" defer></script>
 </head>
 <body>
 <!-- shell:nav -->
@@ -101,7 +104,7 @@
     <a class="nav-call" href="tel:+61340616223" aria-label="Call (03) 4061 6223"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navlinks"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg><span>Menu</span></button>
     <nav class="links" id="navlinks" aria-label="Main">
-      <a href="/integrations#square-myob">Square sales</a>
+      <a href="/square-sales">Square sales</a>
       <a href="/ap-automation">Supplier bills</a>
       <a href="/construction">Construction</a>
       <a href="/pricing">Pricing</a>
@@ -120,7 +123,7 @@
 
 <section class="hero doc-hero">
   <div class="wrap">
-      <h1>CFMEU EBA pay calculator 2026: a week on the tools, priced by the agreement</h1>
+      <h1>CFMEU EBA <span class="pen pen-line">pay calculator</span> 2026: a week on the tools, priced by the agreement</h1>
 
   <p class="lede">Enter a week's hours, the site and the crew you lead, and this page prices it the way a CFMEU Victorian construction EBA does: 8 ordinary hours a day paid as 7.2 with 0.8 banked, every overtime hour at double time, weekends and holidays at their penalties, site allowance on every hour worked, fares on every day attended, and the super and Incolink the employer pays on top. Figures are the union's, dated <span data-fig="as_at">25 September 2026</span>.</p>
   <p class="note">Independent, not the union's. Rates from <span data-fig="wages.rates_from">1 February 2026</span>; allowances correct at <span data-fig="allowances.correct_at">1 March 2026</span>; site allowance from <span data-fig="site_allowance.applies_from">1 October 2026</span>. Full-time weekly hire, day work inside 6am to 6pm; casuals, shiftwork and apprentices are not modelled.</p>
@@ -228,7 +231,7 @@
       </details>
       <details class="f-col" open>
         <summary class="f-h" id="f-any">For any business<svg class="ic f-chev" aria-hidden="true"><use href="#i-arrow"/></svg></summary>
-        <ul aria-labelledby="f-any"><li><a href="/ap-automation">Supplier invoices</a></li><li><a href="/integrations">Integrations</a></li><li><a href="/integrations#square-myob">Square sales sync</a></li><li><a href="/integrations#bank">Bank coding (coming)</a></li><li><a href="/compare/dext-alternative">Compared with Dext</a></li><li><a href="/compare/amaka-alternative">Switching from Amaka</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/nz/">New Zealand</a></li><li><a href="/join">Join</a></li></ul>
+        <ul aria-labelledby="f-any"><li><a href="/ap-automation">Supplier invoices</a></li><li><a href="/integrations">Integrations</a></li><li><a href="/square-sales">Square sales sync</a></li><li><a href="/integrations#bank">Bank coding (coming)</a></li><li><a href="/compare/dext-alternative">Compared with Dext</a></li><li><a href="/compare/amaka-alternative">Switching from Amaka</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/nz/">New Zealand</a></li><li><a href="/join">Join</a></li></ul>
       </details>
       <details class="f-col" open>
         <summary class="f-h" id="f-acc">For accountants<svg class="ic f-chev" aria-hidden="true"><use href="#i-arrow"/></svg></summary>

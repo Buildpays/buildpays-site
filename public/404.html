@@ -14,8 +14,7 @@
 <meta property="og:description" content="That page has moved or never existed. Head back to paykicker.com.au for rostering, dayworks dockets and EBA payroll for construction subbies.">
 <meta property="og:site_name" content="PayKicker">
 <link rel="icon" type="image/svg+xml" href="/paykicker-icon.svg">
-<meta name="theme-color" content="#fafaf8">
-<link rel="preload" href="/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#ffffff">
 <link rel="preload" href="/fonts/public-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/board.css?v=1307c09c">
 <link rel="stylesheet" href="/css/a-theme.css?v=3">
@@ -33,6 +32,10 @@
   .lost .small{color:var(--ink-2);font-size:14px}
   @media (max-width:560px){.lost-row{grid-template-columns:max-content minmax(0,1fr)}.lost-row .pill{grid-column:1/-1;justify-self:start}}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@700&amp;display=swap">
+<link rel="stylesheet" href="/css/h-theme.css?v=4">
+<script src="/js/h-marks.js?v=2" defer></script>
 </head>
 <body>
 <!-- shell:nav -->
@@ -58,7 +61,7 @@
     <a class="nav-call" href="tel:+61340616223" aria-label="Call (03) 4061 6223"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navlinks"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg><span>Menu</span></button>
     <nav class="links" id="navlinks" aria-label="Main">
-      <a href="/integrations#square-myob">Square sales</a>
+      <a href="/square-sales">Square sales</a>
       <a href="/ap-automation">Supplier bills</a>
       <a href="/construction">Construction</a>
       <a href="/pricing">Pricing</a>
@@ -75,7 +78,7 @@
 
 <main id="main" class="hero lost">
   <div class="wrap">
-    <h1><span>Wrong gate, mate:</span><span>there&rsquo;s nothing here.</span></h1>
+    <h1><span><span class="nb"><span class="pen pen-line">Wrong gate</span>,</span> mate:</span><span>there&rsquo;s nothing here.</span></h1>
     <div class="lost-row" aria-hidden="true">
       <span class="code">404</span>
       <span class="what">This page</span>
@@ -99,7 +102,7 @@
       </details>
       <details class="f-col" open>
         <summary class="f-h" id="f-any">For any business<svg class="ic f-chev" aria-hidden="true"><use href="#i-arrow"/></svg></summary>
-        <ul aria-labelledby="f-any"><li><a href="/ap-automation">Supplier invoices</a></li><li><a href="/integrations">Integrations</a></li><li><a href="/integrations#square-myob">Square sales sync</a></li><li><a href="/integrations#bank">Bank coding (coming)</a></li><li><a href="/compare/dext-alternative">Compared with Dext</a></li><li><a href="/compare/amaka-alternative">Switching from Amaka</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/nz/">New Zealand</a></li><li><a href="/join">Join</a></li></ul>
+        <ul aria-labelledby="f-any"><li><a href="/ap-automation">Supplier invoices</a></li><li><a href="/integrations">Integrations</a></li><li><a href="/square-sales">Square sales sync</a></li><li><a href="/integrations#bank">Bank coding (coming)</a></li><li><a href="/compare/dext-alternative">Compared with Dext</a></li><li><a href="/compare/amaka-alternative">Switching from Amaka</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/nz/">New Zealand</a></li><li><a href="/join">Join</a></li></ul>
       </details>
       <details class="f-col" open>
         <summary class="f-h" id="f-acc">For accountants<svg class="ic f-chev" aria-hidden="true"><use href="#i-arrow"/></svg></summary>
