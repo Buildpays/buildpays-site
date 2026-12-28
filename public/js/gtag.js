@@ -87,9 +87,22 @@ window.PK_SIGNUP_LABEL = "6qQOCPWXrqodEL-b2odF";   // "Start free click" (Google
     } catch (e) {}
     return null;
   }
+  /* No ad or email tag: say who sent them and where they landed, "google.com /square-sales" (29 Dec 2026). The host and the
+     path only, never the rest of the address. Kept for the session from the first page, so clicking around keeps it. */
+  function first() {
+    var K = "pk_first", v = null;
+    try { v = sessionStorage.getItem(K); } catch (e) {}
+    if (v) return v;
+    var host = "";
+    try { host = document.referrer ? new URL(document.referrer).hostname : ""; } catch (e) {}
+    if (host === location.hostname) host = "";
+    v = (host + " " + location.pathname.slice(0, 80)).trim();
+    try { sessionStorage.setItem(K, v); } catch (e) {}
+    return v;
+  }
   function decorate() {
     try {
-      var t = tags();
+      var from = first(), t = tags() || (from ? { from: from } : null);
       if (!t) return;
       var links = document.querySelectorAll('a[href^="https://app.paykicker.com.au/signup"]');
       for (var i = 0; i < links.length; i++) {
