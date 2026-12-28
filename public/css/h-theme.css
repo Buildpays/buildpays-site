@@ -80,3 +80,9 @@ mark.hi,.hi{background:none;color:var(--orange)}
 .foot :focus-visible{outline-color:var(--marker)}
 .foot :is(.f-col,details){border-color:rgba(255,255,255,.18)!important}
 .foot .ic{color:#a9bac8}
+/* page-by-page leftovers of the older looks */
+.gcard h2{font-family:var(--f);font-weight:680;letter-spacing:-.015em;word-spacing:0;line-height:1.25}
+.lost h1{max-width:none}
+.lost h1 .nb{display:inline}
+.lost h1 .pen{display:inline-block}
+#vs mark.hi{background:none;box-shadow:none;color:var(--orange)}
