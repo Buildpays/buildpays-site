@@ -38,16 +38,20 @@
 .v-bills{aspect-ratio:1.5/1}
 .v-bills .s1{left:0;top:3%;width:56%;--t:-5deg}
 .v-bills .s2{right:0;top:27%;width:62%;--t:2.5deg;z-index:2}
-.v-bills .n1{left:59%;top:3%}
-.v-bills .a1{left:73%;top:7.5%;width:14%;transform:rotate(38deg)}
-.v-bills .n2{left:1%;bottom:3%;width:31%}
+/* each note sits by its own paper: the bill's below it, the coded lines' above them */
+.v-bills .n1{left:12%;bottom:9%}
+.v-bills .a1{left:3%;bottom:11%;width:8%;aspect-ratio:.9}
+.v-bills .n2{left:61%;top:0;width:29%}
+.v-bills .a2{right:4%;top:4%;width:9.5%;aspect-ratio:.7;transform:rotate(12deg)}
 
 /* the Square table with its notes */
 .v-days{padding-bottom:2rem}
 .v-days .s1{position:relative;width:87%;--t:-1.25deg}
 .v-days .s2{position:relative;width:62%;margin:-.5rem 0 0 auto;--t:1.5deg;z-index:2}
-.v-days .n1{right:0;top:13%;width:10%}
-.v-days .a1{right:3%;top:34%;width:8%;transform:scaleX(-1) rotate(-28deg)}
+.v-days .n1{right:0;top:27%;width:10%}
+.v-days .a1{right:3.5%;top:13%;width:8%;transform:scaleX(-1) rotate(8deg)}
+/* the pen ring sits on the picture: first row, its Posted pill and invoice number */
+.v-days .ring{position:absolute;z-index:2;left:54.5%;top:9.5%;width:13.5%;height:12%;transform:rotate(-1.5deg);background:no-repeat center/100% 100% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 100' preserveAspectRatio='none'%3E%3Cpath d='M196 7C110 0 14 14 7 50c-6 35 92 46 158 43 74-3 130-18 128-48C291 15 190 3 92 13' fill='none' stroke='%23f25c1f' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E")}
 .v-days .n2{left:2%;bottom:1.25rem;width:23%}
 .v-days .a2{left:26%;bottom:1.75rem;width:8%}
 
@@ -69,8 +73,9 @@
 .slip li b{font-variant-numeric:tabular-nums}
 .slip li em{font-style:normal;background:var(--marker);padding:0 .3em}
 .slip .sum{display:flex;justify-content:space-between;padding-top:.75rem;font-weight:680}
-.v-pay .hnote{position:static;margin-top:1.25rem;display:flex;gap:.625rem;align-items:flex-start}
-.v-pay .hnote .arr{width:2.75rem;flex:none;transform:rotate(-50deg)}
+.v-pay .hnote{position:static;margin-top:1.25rem;display:flex;gap:.625rem;align-items:center}
+:is(.v-pay,.v-strips,.below)>.hnote .arr,.v-pay .hnote .arr,.hnote.below .arr{width:2.25rem;flex:none;aspect-ratio:.9}
+.v>.hnote.below{position:static;display:flex;align-items:center;gap:.625rem;margin-top:1.5rem}
 .ex-line{margin-top:1rem;font-size:.8125rem;color:var(--ink-3)}
 .signed{display:block;width:9rem;height:3rem;margin-top:.875rem;color:var(--biro)}
 
@@ -83,7 +88,7 @@
 .v-strips{display:grid;gap:1.5rem;justify-items:start}
 .v-strips .sheet{position:relative;width:100%}
 .v-strips .hnote{position:static;display:flex;align-items:center;gap:.625rem}
-.v-strips .hnote .arr{width:3rem;flex:none}
+
 
 /* sticky notes: what gets stopped */
 .stick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2.5vw,2.25rem);margin-top:clamp(2.25rem,4vw,3.5rem)}
@@ -136,14 +141,14 @@
   .stick,.trio,.done ul:not(.rule-list){grid-template-columns:minmax(0,1fr)}
   .stick li{min-height:0}
   .v-days{display:grid;gap:.625rem}
-  .v-days .s1{width:230%}
+  .v-days .s1{width:100%}
   .v-days .s2{width:112%;margin:.25rem 0 0}
   .v-days>.hnote{position:static;width:auto}
-  .v-days>.arr{display:none}
-  .v-bills{aspect-ratio:1/1.12}
-  .v-bills .s1{width:80%;top:2%}.v-bills .s2{width:92%;top:43%}
-  .v-bills .n1{left:auto;right:0;top:32%;font-size:1rem}.v-bills .a1{display:none}
-  .v-bills .n2{bottom:-7%;width:auto}
+  .v-days>.arr,.v-days .ring{display:none}
+  .v-bills{aspect-ratio:1/1.16}
+  .v-bills .s1{width:80%;top:9%}.v-bills .s2{width:92%;top:46%}
+  .v-bills .n1{left:2%;top:0;bottom:auto}.v-bills>.arr{display:none}
+  .v-bills .n2{left:2%;top:auto;bottom:-9%;width:auto}
   .v-bills figcaption{bottom:-3.5rem}
   .v-bills{margin-bottom:3.25rem}
   .v-roster{aspect-ratio:1/1.05}

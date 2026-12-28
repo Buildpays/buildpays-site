@@ -98,8 +98,8 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@700&amp;display=swap">
-<link rel="stylesheet" href="/css/h-theme.css?v=1">
-<link rel="stylesheet" href="/css/h-parts.css?v=1">
+<link rel="stylesheet" href="/css/h-theme.css?v=2">
+<link rel="stylesheet" href="/css/h-parts.css?v=2">
 <script src="/js/h-marks.js?v=1" defer></script>
 </head>
 <body>
@@ -126,7 +126,7 @@
     <a class="nav-call" href="tel:+61340616223" aria-label="Call (03) 4061 6223"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navlinks"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg><span>Menu</span></button>
     <nav class="links" id="navlinks" aria-label="Main">
-      <a href="/integrations#square-myob">Square sales</a>
+      <a href="/square-sales">Square sales</a>
       <a href="/ap-automation" aria-current="page">Supplier bills</a>
       <a href="/construction">Construction</a>
       <a href="/pricing">Pricing</a>
@@ -150,7 +150,7 @@
       <p class="fine">14 days free, 8 invoices read, no card. Then from $9.99 a month inc GST.</p></div>
     <figure class="v v-bills">
         <span class="sheet s1"><img src="/hand/paper.webp" width="904" height="674" fetchpriority="high" decoding="async" alt="A supplier's PDF tax invoice, example data: Northside Timber &amp; Hardware, INV-20955, four lines of framing, ply, form oil and nails."></span><span class="sheet s2"><img src="/hand/lines.webp" width="1130" height="748" fetchpriority="high" decoding="async" alt="The same bill in PayKicker, example data: each of its four lines coded to an account, a job and GST."></span>
-        <span class="hnote n1">this comes in</span><svg class="arr a1" aria-hidden="true"><use href="/hand/pen.svg#curl"/></svg><span class="hnote n2">and this goes to Xero or&nbsp;MYOB</span>
+        <span class="hnote n1">this comes in</span><svg class="arr a1" aria-hidden="true"><use href="/hand/pen.svg#up"/></svg><span class="hnote n2">this goes to Xero or&nbsp;MYOB</span><svg class="arr a2" aria-hidden="true"><use href="/hand/pen.svg#drop"/></svg>
         <figcaption>Real screens, example data</figcaption></figure>
   </div>
 </section>
@@ -171,7 +171,7 @@
   <div class="wrap hs-grid">
     <div><h2 id="h-checked">Two readers check every <span class="nb"><span class="pen pen-ring">figure</span>.</span></h2>
       <p class="say"><b>The bill is read twice before you see it.</b> The supplier is matched by ABN, and each line is coded the way you coded them last time.</p></div>
-    <figure class="v v-strips"><span class="sheet "><img src="/hand/check.webp" width="1150" height="140" loading="lazy" decoding="async" alt="PayKicker's checks on the bill: nothing unusual, not a duplicate, ABN valid, GST reconciles, read cleanly."></span><p class="hnote"><svg class="arr " aria-hidden="true"><use href="/hand/pen.svg#swoop"/></svg>all clear, so it moves on</p><span class="sheet" style="--t:1deg"><img src="/hand/lines.webp" width="1130" height="748" loading="lazy" decoding="async" alt="The same bill in PayKicker, example data: each of its four lines coded to an account, a job and GST."></span></figure>
+    <figure class="v v-strips"><span class="sheet "><img src="/hand/check.webp" width="1150" height="140" loading="lazy" decoding="async" alt="PayKicker's checks on the bill: nothing unusual, not a duplicate, ABN valid, GST reconciles, read cleanly."></span><p class="hnote"><svg class="arr " aria-hidden="true"><use href="/hand/pen.svg#up"/></svg>all clear, so it moves on</p><span class="sheet" style="--t:1deg"><img src="/hand/lines.webp" width="1130" height="748" loading="lazy" decoding="async" alt="The same bill in PayKicker, example data: each of its four lines coded to an account, a job and GST."></span></figure>
   </div>
 </section>
 
@@ -179,7 +179,7 @@
   <div class="wrap hs-grid flip">
     <div><h2 id="h-approve">The right person says <span class="nb"><span class="pen pen-line">yes</span>.</span></h2>
       <p class="say"><b>Approve, hold or reject, with the PDF beside the figures.</b> Each approver has their own limit.</p></div>
-    <figure class="v v-strips"><span class="sheet" style="--t:-2deg"><img src="/hand/say-yes.webp" width="832" height="100" loading="lazy" decoding="async" alt="The three buttons an approver sees, example data: Approve your part $1,796.30, Hold, Reject."></span><p class="hnote"><svg class="arr " aria-hidden="true"><use href="/hand/pen.svg#curl"/></svg>one press, then it's in Xero or MYOB</p><span class="sheet" style="--t:1.5deg"><img src="/screens/card-invoice.webp" width="1120" height="839" loading="lazy" decoding="async" alt="The tax invoice panel, example data: $1,796.30 split over two accounts and two jobs."></span></figure>
+    <figure class="v v-strips"><span class="sheet" style="--t:-2deg"><img src="/hand/say-yes.webp" width="832" height="100" loading="lazy" decoding="async" alt="The three buttons an approver sees, example data: Approve your part $1,796.30, Hold, Reject."></span><p class="hnote"><svg class="arr " aria-hidden="true"><use href="/hand/pen.svg#up"/></svg>one press, then it's in Xero or MYOB</p><span class="sheet" style="--t:1.5deg"><img src="/screens/card-invoice.webp" width="1120" height="839" loading="lazy" decoding="async" alt="The tax invoice panel, example data: $1,796.30 split over two accounts and two jobs."></span></figure>
   </div>
 </section>
 
@@ -357,7 +357,7 @@
       </details>
       <details class="f-col" open>
         <summary class="f-h" id="f-any">For any business<svg class="ic f-chev" aria-hidden="true"><use href="#i-arrow"/></svg></summary>
-        <ul aria-labelledby="f-any"><li><a href="#contact">Book a demo</a></li><li><a href="/ap-automation" aria-current="page">Supplier invoices</a></li><li><a href="/integrations">Integrations</a></li><li><a href="/integrations#square-myob">Square sales sync</a></li><li><a href="/integrations#bank">Bank coding (coming)</a></li><li><a href="/compare/dext-alternative">Compared with Dext</a></li><li><a href="/compare/amaka-alternative">Switching from Amaka</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/nz/">New Zealand</a></li><li><a href="/join">Join</a></li></ul>
+        <ul aria-labelledby="f-any"><li><a href="#contact">Book a demo</a></li><li><a href="/ap-automation" aria-current="page">Supplier invoices</a></li><li><a href="/integrations">Integrations</a></li><li><a href="/square-sales">Square sales sync</a></li><li><a href="/integrations#bank">Bank coding (coming)</a></li><li><a href="/compare/dext-alternative">Compared with Dext</a></li><li><a href="/compare/amaka-alternative">Switching from Amaka</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/nz/">New Zealand</a></li><li><a href="/join">Join</a></li></ul>
       </details>
       <details class="f-col" open>
         <summary class="f-h" id="f-acc">For accountants<svg class="ic f-chev" aria-hidden="true"><use href="#i-arrow"/></svg></summary>

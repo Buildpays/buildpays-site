@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Square Sales Sync for MYOB and Xero | PayKicker</title>
+<meta name="description" content="PayKicker posts each Square shop's day into MYOB or Xero every night: sales with their GST, the payments and each payout with Square's fees. Free up to 60 orders a month, no card to start.">
+<link rel="icon" type="image/svg+xml" href="/paykicker-icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/paykicker-icon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/paykicker-icon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/paykicker-icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://paykicker.com.au/square-sales">
+<!-- The Square sales page the menu opens (29 Dec 2026). Built from /square-sync, the ad page, which keeps its own ad tags. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Your Square sales in MYOB or Xero, automatically">
+<meta property="og:description" content="Each Square shop's day posted into MYOB or Xero every night. Free up to 60 orders a month, no card to start.">
+<meta property="og:url" content="https://paykicker.com.au/square-sales">
+<meta property="og:locale" content="en_AU">
+<meta property="og:site_name" content="PayKicker">
+<meta property="og:image" content="https://paykicker.com.au/paykicker-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PayKicker: everything your business does manually, now to MYOB/Xero automatically">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/public-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/board.css?v=1307c09c">
+<link rel="stylesheet" href="/css/a-theme.css?v=3">
+<link rel="stylesheet" href="/css/a-parts.css?v=3">
+<script src="/js/board.js?v=17"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4DGX8VDBNH"></script>
+<script src="/js/gtag.js?v=2"></script>
+<script src="/js/pixels.js"></script>
+<style>
+/* Page-only: the ad landing page's slim header and footer, the call line, the lists. Tokens from board.css. */
+.lp-nav .nav-in{gap:1rem}
+.lp-nav .brand{margin-right:auto}
+.lp-tel{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:0 .875rem;border:1px solid var(--border-2);border-radius:var(--r-sm);color:var(--ink);font-weight:500;font-size:.9375rem;white-space:nowrap;text-decoration:none;font-variant-numeric:tabular-nums;transition:border-color var(--t),color var(--t)}
+.lp-tel:hover,.lp-tel:focus-visible{border-color:var(--orange);color:var(--orange);text-decoration:none}
+.lp-tel .ic{width:1.05rem;height:1.05rem}
+.lp-acts{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.25rem;margin-top:1.75rem}
+.lp-call{display:inline-flex;align-items:center;min-height:2.75rem;color:var(--ink);font-weight:500;white-space:nowrap}
+.lp-free{margin-top:.875rem;color:var(--ink);font-weight:500;font-size:1rem}
+.lp-free span{color:var(--ink-2);font-weight:400}
+.lp-shot{margin-top:.75rem;color:var(--ink-2);font-size:.875rem}
+.lp-sec{margin:var(--sec) 0}
+.lp-sec h2{font-size:clamp(2rem,3.2*var(--vw),3rem);max-width:22ch}
+.lp-sec .lede{margin-top:1rem;color:var(--ink-2);max-width:60ch}
+.lp-lands{display:grid;gap:.875rem;margin-top:clamp(1.75rem,3*var(--vw),2.5rem);max-width:56rem}
+.lp-lands li{display:flex;gap:.75rem;align-items:flex-start;line-height:1.55;color:var(--ink-2)}
+.lp-lands li b{color:var(--ink);font-weight:600}
+.lp-lands .ic{flex:none;width:1.25rem;height:1.25rem;margin-top:.15em;color:var(--green)}
+.lp-price{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:1.5rem clamp(2rem,4.4*var(--vw),4rem);align-items:start}
+.lp-price .tbl{margin-top:0}
+.lp-price .tbl td.n{font-weight:600;color:var(--ink)}
+.lp-price .note-dim{margin-top:1rem}
+.lp-switch{margin-top:1.5rem;padding:1.125rem 1.25rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);color:var(--ink-2);font-size:.9375rem;line-height:1.55}
+.lp-switch b{color:var(--ink);font-weight:600}
+.band-cta .lp-acts{margin-top:0}
+.band-cta .lp-call{color:var(--on-navy)}
+.lp-foot{padding:1.5rem 0 1.25rem}
+.lp-foot .legal{margin-top:0;padding-top:0;border-top:0}
+.lp-links{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;margin-top:.75rem}
+.lp-links a{display:inline-flex;align-items:center;min-height:2.75rem}
+@media (max-width:900px){.lp-price{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){
+  .lp-tel{padding:0 .75rem;font-size:.875rem}
+  .lp-acts{width:100%}
+  .lp-acts .btn.go{width:100%}
+}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@700&amp;display=swap">
+<link rel="stylesheet" href="/css/h-theme.css?v=2">
+<link rel="stylesheet" href="/css/h-parts.css?v=2">
+<script src="/js/h-marks.js?v=1" defer></script>
+</head>
+<body>
+<!-- shell:nav -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4l9 16H3z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="miter"/><path d="M12 10v4.5M12 17v.5" stroke="currentColor" stroke-width="1.75"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z M14 3v4h4" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M8.6 3.5 6.1 3.2a1.6 1.6 0 0 0-1.7 1.1c-.5 1.8-.3 3.9.7 6.1a17.6 17.6 0 0 0 8.5 8.5c2.2 1 4.3 1.2 6.1.7a1.6 1.6 0 0 0 1.1-1.7l-.3-2.5a1.6 1.6 0 0 0-1.2-1.4l-2.9-.7a1.6 1.6 0 0 0-1.5.4l-1.2 1.2a12.4 12.4 0 0 1-5.3-5.3l1.2-1.2a1.6 1.6 0 0 0 .4-1.5l-.7-2.9a1.6 1.6 0 0 0-1.4-1.2z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/></symbol>
+  <symbol id="i-tap" viewBox="0 0 24 24"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11M12 10.5a1.5 1.5 0 0 1 3 0V12M15 11.5a1.5 1.5 0 0 1 3 0V13M18 12.5a1.5 1.5 0 0 1 3 0V16a6 6 0 0 1-6 6h-2a6 6 0 0 1-5-2.7L3.5 15a1.6 1.6 0 0 1 2.6-1.8L9 15.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="top">
+  <div class="wrap nav-in">
+    <a class="brand" href="/" aria-label="PayKicker home"><img src="/paykicker-logo.svg" alt="PayKicker" width="200" height="30"></a>
+    <a class="nav-call" href="tel:+61340616223" aria-label="Call (03) 4061 6223"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navlinks"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg><span>Menu</span></button>
+    <nav class="links" id="navlinks" aria-label="Main">
+      <a href="/square-sales" aria-current="page">Square sales</a>
+      <a href="/ap-automation">Supplier bills</a>
+      <a href="/construction">Construction</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/partners">Partners</a>
+      <a class="nav-tel" href="tel:+61340616223"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>(03)&nbsp;4061&nbsp;6223</a>
+      <span class="nav-act">
+        <a class="btn hair" href="https://app.paykicker.com.au/" rel="noopener">Log in</a>
+        <a class="btn go" href="/pricing">Start free</a>
+      </span>
+    </nav>
+  </div>
+</header>
+<!-- /shell:nav -->
+<main id="main">
+<section class="hs hs-hero" aria-labelledby="h-hero">
+  <div class="wrap">
+    <div class="hs-mid"><h1 id="h-hero">Your Square sales in MYOB or Xero, <span class="nb"><span class="pen pen-line">automatically</span>.</span></h1>
+      <p class="say"><b>Every night, each shop's day goes in as one sales invoice,</b> checked against Square's own totals to the cent.</p>
+      <p class="go-row"><a class="btn go big" href="https://app.paykicker.com.au/signup?for=square" rel="noopener">Start free</a><a class="tl" href="#contact">Book a demo<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+      <p class="fine">Free up to 60 orders a month. No card to start.</p></div>
+    <figure class="v v-days">
+        <span class="sheet s1"><picture><source media="(max-width:640px)" srcset="/hand/day-card.webp" width="1076" height="384"><img src="/hand/days.webp" width="2262" height="610" fetchpriority="high" decoding="async" alt="PayKicker Day Summaries, example data: each day's orders, sales, refunds, GST, card and cash, posted to MYOB with its invoice number."></picture></span><i class="ring" aria-hidden="true"></i><span class="hnote n1">posted while you slept</span><svg class="arr a1" aria-hidden="true"><use href="/hand/pen.svg#swoop"/></svg>
+        <span class="sheet s2"><img src="/hand/warn.webp" width="1480" height="122" loading="lazy" decoding="async" alt="A held day, example data: one day summary needs attention, Tuesday 6 October doesn't add up."></span><span class="hnote n2">doesn't add up? It waits for you</span><svg class="arr a2" aria-hidden="true"><use href="/hand/pen.svg#swoop"/></svg>
+        <figcaption>Real screens, example data</figcaption></figure>
+  </div>
+</section>
+
+<section class="hs" id="one" aria-labelledby="h-one">
+  <div class="wrap hs-grid">
+    <div><h2 id="h-one">One day, <span class="nb"><span class="pen pen-hi">one invoice</span>.</span></h2>
+      <p class="say"><b>Sales, refunds, GST, card and cash, all on it.</b> Each shop goes to its own job in MYOB, or its own tracking option in Xero.</p></div>
+    <figure class="v v-mail"><span class="sheet" style="--t:2deg"><img src="/screens/card-sales.webp" width="1120" height="841" loading="lazy" decoding="async" alt="One Square day in PayKicker, example data: Thursday 8 October, sales $1,873.00, GST $136.22, posted as MYOB #1201."></span><p class="hnote below"><svg class="arr " aria-hidden="true"><use href="/hand/pen.svg#up"/></svg>a whole day, one invoice</p></figure>
+  </div>
+</section>
+<section class="lp-sec" id="how" aria-labelledby="h-how">
+  <div class="wrap">
+    <h2 id="h-how" class="sec-h">Set it up once and every day posts <span class="nb"><span class="pen pen-line">by itself</span>.</span></h2>
+    <ol class="rows steps">
+      <li><h3 class="h3">Start free with MYOB or Xero</h3><p>Sign up and connect your MYOB or Xero file in the same step. It takes about two minutes.</p></li>
+      <li><h3 class="h3">Connect Square</h3><p>Sign in to Square and press Allow. Then press Set it up for me on each shop: PayKicker finds the Square accounts in your file, or makes the missing ones after asking.</p></li>
+      <li><h3 class="h3">Each night, the day goes in</h3><p>Choose when posting starts, from today or a date you pick, and switch the shop on. Each day's sales and payouts then post every night without you.</p></li>
+    </ol>
+  </div>
+</section>
+<section class="hs done" id="lands" aria-labelledby="h-done">
+  <div class="wrap"><h2 id="h-done">What lands in <span class="nb"><span class="pen pen-wave">your books</span>.</span></h2>
+    <ul><li><svg class="arr " aria-hidden="true"><use href="/hand/pen.svg#tick"/></svg><p><b>One sales invoice per shop per day</b>Matched to Square's own totals to the cent before it posts. A day that doesn't add up is held with the reason, never posted.</p></li><li><svg class="arr " aria-hidden="true"><use href="/hand/pen.svg#tick"/></svg><p><b>GST and GST-free sales kept apart</b>With card surcharges, tips and gift cards on their own accounts, and refunds on the day they were given.</p></li><li><svg class="arr " aria-hidden="true"><use href="/hand/pen.svg#tick"/></svg><p><b>Card takings into a Square clearing account</b>Cash into your cash account.</p></li><li><svg class="arr " aria-hidden="true"><use href="/hand/pen.svg#tick"/></svg><p><b>Each Square payout settled</b>Square's fees on your fees account with their GST, and the payout as a transfer to your bank.</p></li><li><svg class="arr " aria-hidden="true"><use href="/hand/pen.svg#tick"/></svg><p><b>Each shop on its own job</b>In MYOB, or its own tracking option in Xero. Nothing is ever posted twice.</p></li></ul></div>
+</section>
+<section class="lp-sec" id="price" aria-labelledby="h-price">
+  <div class="wrap lp-price">
+    <div>
+      <h2 id="h-price"><span class="nb"><span class="pen pen-line">One price</span>,</span> by orders a month.</h2>
+      <p class="lede">Any number of shops on every plan. Orders are counted across all of them.</p>
+    </div>
+    <div>
+      <table class="tbl">
+        <thead><tr><th scope="col">Orders a month</th><th scope="col" class="n">A month, GST included</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Up to 60</th><td class="n">Free</td></tr>
+          <tr><th scope="row">Up to 500</th><td class="n">$9.99</td></tr>
+          <tr><th scope="row">Unlimited</th><td class="n">$29.99</td></tr>
+        </tbody>
+      </table>
+      <p class="note-dim">Billed monthly, stop any time. No card to start: PayKicker shows you the price and asks for a card before anything costs money.</p>
+      <p class="lp-switch"><b>Switching from another Square sync app?</b> Get 50% off your first 3 paid months, and we'll set it up with you for free. <a href="https://app.paykicker.com.au/signup?for=square&amp;offer=switch" rel="noopener">Switch with 50% off</a></p>
+    </div>
+  </div>
+</section><section class="hs" style="padding-top:0"><div class="wrap"><p class="say">Already on another Square app? <a href="/compare/amaka-alternative">Switching from Amaka takes a week</a>, with nothing posted twice. Or see <a href="/integrations#vs-square">PayKicker beside other apps</a>.</p></div></section>
+<section class="faq" id="faq" aria-labelledby="h-faq">
+  <div class="wrap faq-in">
+    <h2 id="h-faq">Questions.</h2>
+    <div>
+      <div class="qs">
+        <details><summary>Does it work with MYOB AccountRight, MYOB Business and Xero?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Yes. PayKicker connects through MYOB's own sign-in, so it works with MYOB Business and with AccountRight files you open online. In Xero each shop's day goes in the same way, as a sales invoice on that shop's tracking option.</p></details>
+        <details><summary>I have more than one Square location. Is that extra?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>No. Every plan takes any number of shops, and the price follows your total orders across all of them. Each shop's day posts as its own invoice on its own job, with its own Square fees, so each shop has its own figures.</p></details>
+        <details><summary>What if a day doesn't go through?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>A day whose figures don't match Square's own totals is held with the reason and never posted. If MYOB or Xero doesn't answer, PayKicker tries that day again by itself on the nights that follow. Anything that didn't go through is emailed to your owners and admins after the night's run, and nothing is ever posted twice.</p></details>
+        <details><summary>Can I stop any time?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Yes. It's billed monthly with no contract. Everything already posted stays in your MYOB or Xero file.</p></details>
+      </div>
+      <p class="indep">PayKicker is independent software and is not affiliated with or endorsed by Square, MYOB or Xero. Square is a trademark of Block, Inc., MYOB is a trademark of MYOB Technology Pty Ltd and Xero is a trademark of Xero Limited.</p>
+    </div>
+  </div>
+</section><section class="band-cta" aria-labelledby="h-go">
+  <div class="wrap">
+    <div>
+      <h2 id="h-go">Free up to <span class="pen pen-line">60 orders</span> a month.</h2>
+      <p>Connect MYOB or Xero and Square, and tonight's sales go in by themselves. No card to start.</p>
+    </div>
+    <div class="acts lp-acts">
+      <a class="btn go big" href="https://app.paykicker.com.au/signup?for=square" rel="noopener">Start free</a>
+      <a class="lp-call" href="tel:+61340616223">or call (03)&nbsp;4061&nbsp;6223</a>
+    </div>
+  </div>
+</section><section class="talk" id="contact" aria-labelledby="h-talk">
+  <div class="wrap talk-in">
+    <div class="talk-side">
+      <h2 id="h-talk">Rather <span class="pen pen-line">see it</span> first?</h2>
+      <p>Thirty minutes on a call. Bring your Square account, and we post your sales into a test file in front of you.</p>
+      <p class="reach">Call <a href="tel:+61340616223">(03)&nbsp;4061&nbsp;6223</a><br>or email <a href="mailto:operations@paykicker.com.au">operations@paykicker.com.au</a></p>
+    </div>
+
+    <form id="demoForm" class="form" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="017008fb-99c0-4e95-802b-15c7392cb2cf">
+      <input type="hidden" name="subject" value="New PayKicker demo request (Square sync page)">
+      <input type="hidden" name="from_name" value="PayKicker website">
+      <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off">
+      <!-- Attribution: filled in by JS at submit time so the enquiry email says where the lead came from. -->
+      <input type="hidden" name="lead_source" id="f_lead_source">
+      <input type="hidden" name="utm_source" id="f_utm_source">
+      <input type="hidden" name="utm_medium" id="f_utm_medium">
+      <input type="hidden" name="utm_campaign" id="f_utm_campaign">
+      <input type="hidden" name="utm_term" id="f_utm_term">
+      <input type="hidden" name="utm_content" id="f_utm_content">
+      <input type="hidden" name="gclid" id="f_gclid">
+      <input type="hidden" name="fbclid" id="f_fbclid">
+      <input type="hidden" name="ttclid" id="f_ttclid">
+      <input type="hidden" name="li_fat_id" id="f_li_fat_id">
+      <input type="hidden" name="referrer" id="f_referrer">
+      <input type="hidden" name="landing_page" id="f_landing_page">
+      <input type="hidden" name="first_seen" id="f_first_seen">
+      <!-- Which email recipient this is (?ref= on an outreach link: the send list's number, never a name). -->
+      <input type="hidden" name="ref" id="f_ref">
+      <div class="f-grid">
+        <label>Your name *<input required name="name" autocomplete="name"></label>
+        <label>Company *<input required name="company" autocomplete="organization"></label>
+        <label>Email *<input required type="email" name="email" autocomplete="email"></label>
+        <label>Phone<input type="tel" name="phone" autocomplete="tel"></label>
+        <fieldset class="picks full">
+          <legend>What are you after? <small>Tick any</small></legend>
+          <div class="opts">
+            <label class="pick"><input type="checkbox" name="modules" value="Supplier invoices" data-key="invoices"><span>Supplier invoices</span></label>
+            <label class="pick"><input type="checkbox" name="modules" value="Square sales sync" data-key="square" checked><span>Square sales sync</span></label>
+            <label class="pick"><input type="checkbox" name="modules" value="Bank coding" data-key="bank"><span>Bank coding</span></label>
+            <label class="pick"><input type="checkbox" name="modules" value="The crew system (rostering, dockets, EBA payroll)" data-key="all"><span>The crew system<small>rostering, dockets, EBA payroll</small></span></label>
+            <label class="pick"><input type="checkbox" name="modules" value="Referral partnership" data-key="partner"><span>Referral partnership</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="picks full three">
+          <legend>Your accounting software</legend>
+          <div class="opts">
+            <label class="pick"><input type="radio" name="payroll_software" value="MYOB" data-key="myob"><span>MYOB</span></label>
+            <label class="pick"><input type="radio" name="payroll_software" value="Xero" data-key="xero"><span>Xero</span></label>
+            <label class="pick"><input type="radio" name="payroll_software" value="Other" data-key="other"><span>Other</span></label>
+          </div>
+        </fieldset>
+        <label class="full">What's taking the time?<textarea name="pain" rows="3" placeholder="Bills, the pay run, Square, the bank feed…"></textarea></label>
+      </div>
+      <div class="h-captcha" data-captcha="true"></div>
+      <button type="submit" id="demoBtn" class="btn go big">Book a demo</button>
+      <p id="demoMsg" role="status"></p>
+      <p class="f-fine">We reply within one business day. Your details stay with us: no lists, no spam.</p>
+    </form>
+  </div>
+</section></main>
+
+<!-- shell:footer -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="f-cols">
+      <details class="f-col" open>
+        <summary class="f-h" id="f-crews">For construction crews<svg class="ic f-chev" aria-hidden="true"><use href="#i-arrow"/></svg></summary>
+        <ul aria-labelledby="f-crews"><li><a href="/construction">The crew system</a></li><li><a href="/eba-payroll-software">EBA payroll software</a></li><li><a href="/digital-dayworks-docket">Dayworks dockets</a></li><li><a href="/guides/">Guides</a></li><li><a href="/construction#contact">Book a demo</a></li></ul>
+      </details>
+      <details class="f-col" open>
+        <summary class="f-h" id="f-any">For any business<svg class="ic f-chev" aria-hidden="true"><use href="#i-arrow"/></svg></summary>
+        <ul aria-labelledby="f-any"><li><a href="/ap-automation">Supplier invoices</a></li><li><a href="/integrations">Integrations</a></li><li><a href="/square-sales" aria-current="page">Square sales sync</a></li><li><a href="/integrations#bank">Bank coding (coming)</a></li><li><a href="/compare/dext-alternative">Compared with Dext</a></li><li><a href="/compare/amaka-alternative">Switching from Amaka</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/nz/">New Zealand</a></li><li><a href="/join">Join</a></li></ul>
+      </details>
+      <details class="f-col" open>
+        <summary class="f-h" id="f-acc">For accountants<svg class="ic f-chev" aria-hidden="true"><use href="#i-arrow"/></svg></summary>
+        <ul aria-labelledby="f-acc"><li><a href="/partners">Become a partner</a></li><li><a href="/partner-terms">Partner terms</a></li></ul>
+      </details>
+      <div class="f-contact">
+        <p class="f-h" id="f-contact">Contact</p>
+        <ul aria-labelledby="f-contact"><li><a href="tel:+61340616223">(03) 4061 6223</a></li><li><a href="mailto:operations@paykicker.com.au">operations@<wbr>paykicker.com.au</a></li><li><span>Melbourne, Victoria</span></li><li><a href="/status">System status</a></li><li><a href="/privacy">Privacy Policy</a></li><li><a href="/terms">Terms</a></li><li><a href="https://app.paykicker.com.au/" rel="noopener">Log in</a></li></ul>
+      </div>
+    </div>
+    <!-- Entity identity. The ABN also appears in the Organization schema on the homepage
+         as a PropertyValue identifier: keep the two in step. -->
+    <div class="legal">
+      <p class="legal-id"><img src="/paykicker-logo.svg" alt="PayKicker" width="108" height="16"><b>PAYKICKER PTY LTD · ABN 91 700 949 944</b></p>
+      <p>Software, not legal, tax, accounting or industrial relations advice. Check EBA pay rules against your FWC-approved agreement. Xero, MYOB, Square and Shopify are trademarks of their owners; no affiliation implied.</p>
+    </div>
+  </div>
+</footer>
+<script src="/js/country-bar.js" defer></script>
+<script src="/js/foot.js" defer></script>
+<!-- /shell:footer -->
+<script src="https://web3forms.com/client/script.js" async defer></script>
+<script src="/js/lead.js?v=4" defer></script>
+</body>
+</html>
