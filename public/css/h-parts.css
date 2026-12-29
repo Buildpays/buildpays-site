@@ -191,7 +191,7 @@
   .form label{gap:.25rem;font-size:.8125rem}
   .form input:not([type=checkbox]):not([type=radio]),.form select{min-height:2.625rem;padding-block:.4375rem}
   .form textarea{min-height:4.5rem}
-  .form .more-grid>label{grid-column:1/-1}
+  .form .f-grid>label:not(:has([name="name"],[name="company"])){grid-column:1/-1}
   .picks legend{margin-bottom:.375rem;font-size:.8125rem}
   .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.4rem,1fr));grid-auto-flow:dense;gap:.375rem}
   .picks.three .opts{grid-template-columns:repeat(3,minmax(0,1fr))}
