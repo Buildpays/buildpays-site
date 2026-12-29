@@ -170,6 +170,7 @@
   .v-pay .phone{width:62%;margin-inline:auto}
   .slip{font-size:.875rem}
   .hs{padding-block:2.75rem}
+  .hs-hero{padding-top:2rem}
   .done ul:not(.rule-list){margin-top:1.25rem}
   .done ul:not(.rule-list) li{grid-template-columns:1.25rem minmax(0,1fr);gap:0 .75rem;padding:.6875rem 0}
   .done ul:not(.rule-list) li .arr{width:1.25rem;height:1.1875rem;margin-top:.1875rem}
